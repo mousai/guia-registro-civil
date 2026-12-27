@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Guía para familias · Registro Civil · Borrador</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#faf8f5}main{display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:24px;box-sizing:border-box}@media(max-width:640px){main{padding:10px}}@media print{body{background:white}main{display:block;min-height:0;padding:0}}</style><style>
+/* Ámbito limitado al bloque. No se cargan estilos, fuentes ni imágenes de terceros. */
+#ch-guia{--paper:#fff;--ink:#30233e;--accent:#673b95;--muted:#655d70;--tint:#f0e9fb;--line:#ded9e4;--soft:#f9f6fc;--focus:#22679f;isolation:isolate;width:100%;margin:0 auto;max-width:1060px;font:400 16px/1.53 "Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:normal;color:var(--ink);text-align:left;overflow-wrap:anywhere;container:guia/inline-size;color-scheme:light}
+#ch-guia *,#ch-guia *::before,#ch-guia *::after{box-sizing:border-box}
+#ch-guia :is(h1,h2,h3,h4,p,form,fieldset,legend,button,ul,li,details,summary,select,label,input,section,footer){font:inherit;letter-spacing:normal;text-align:inherit;border:0;margin:0;padding:0;min-width:0;color:inherit;background:none;box-shadow:none;text-transform:none;text-indent:0}
+#ch-guia [hidden],#ch-guia .cg-js,#ch-guia .cg-printname,#ch-guia .cg-off{display:none!important}
+@supports selector(:has(input:checked)){
+ #ch-guia .cg-fallback{display:none}
+ #ch-guia .cg-main[hidden]{display:block!important}
+}
+#ch-guia button,#ch-guia summary,#ch-guia input,#ch-guia label,#ch-guia select{cursor:pointer;touch-action:manipulation}
+#ch-guia a{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#ch-guia a:hover,#ch-guia summary:hover,#ch-guia .cg-link:hover{color:#40205e;text-decoration:underline;text-underline-offset:4px}
+#ch-guia :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+#ch-guia section[tabindex="-1"]:focus{outline:none}
+#ch-guia svg{width:20px;height:20px;flex:none;vertical-align:middle}
+#ch-guia strong{font-weight:680}
+#ch-guia .cg-ext{font-size:.84em;margin-left:.23em;display:inline-block;text-decoration:none}
+#ch-guia .cg-top,#ch-guia .cg-base,#ch-guia .cg-action,#ch-guia .cg-nav,#ch-guia .cg-stage{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ch-guia .cg-top{margin:0 4px 23px}
+#ch-guia .cg-title{font-size:20px;font-weight:720;letter-spacing:-.7px;display:inline-flex;align-items:center;gap:13px}
+#ch-guia .cg-mark{display:grid;grid-template-columns:16px 16px;grid-template-rows:16px 12px;gap:2px;transform:rotate(-9deg)}
+#ch-guia .cg-mark i{display:block;background:var(--accent);border-radius:3px 12px 3px 12px}
+#ch-guia .cg-mark i:nth-child(2){transform:scaleX(-1);background:#ea86aa}
+#ch-guia .cg-mark i:nth-child(3){transform:scaleY(-1);background:#76cdda}
+#ch-guia .cg-mark i:nth-child(4){background:#ac8cda}
+#ch-guia .cg-draft{font-size:13px;letter-spacing:.1px;font-weight:600;color:#685d76}
+#ch-guia .cg-card{display:grid;grid-template-columns:37% 1fr;border:1px solid #e6deee;border-radius:26px;box-shadow:0 8px 26px #3e285209,0 1px 3px #3e285205;background:var(--paper);overflow:hidden}
+#ch-guia .cg-left{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;background:#eee7fa;padding:clamp(28px,4.4cqw,50px) 0 0}
+#ch-guia .cg-intro{padding:0 9.5% 0 11%}
+#ch-guia .cg-kicker{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:1.55px;font-weight:750;color:#65438a;text-transform:uppercase}
+#ch-guia :is(h1,.cg-wptitle){font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.9cqw,53px);letter-spacing:-.047em;line-height:1.045;font-weight:600;margin:21px 0 20px;text-wrap:balance;color:#342247}
+#ch-guia :is(h1,.cg-wptitle) em{font-family:inherit;font-weight:inherit;letter-spacing:inherit;color:#73459c;font-style:italic;white-space:normal}
+#ch-guia .cg-intro p{line-height:1.56;color:#554662;font-size:17px}
+#ch-guia .cg-art{width:100%;margin:12px 0 0;max-width:420px;align-self:center}
+#ch-guia .cg-art svg{width:100%;height:auto;display:block}
+#ch-guia .cg-right{min-width:0;padding:clamp(27px,4cqw,44px) clamp(28px,4.9cqw,56px);display:flex;flex-direction:column}
+#ch-guia .cg-page{scroll-margin:32px}
+#ch-guia .cg-stage{font-weight:650;font-size:14px;color:var(--accent);margin-bottom:10px}
+#ch-guia .cg-stage span+span{font-weight:500;color:var(--muted)}
+#ch-guia .cg-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 27px}
+#ch-guia .cg-bars i{height:5px;border-radius:5px;background:#ece8f0}
+#ch-guia .cg-bars .cg-lit{background:#8351b0}
+#ch-guia .cg-field{width:100%;display:block;min-inline-size:0}
+#ch-guia .cg-page :is(legend,h3,.cg-q),#ch-guia .cg-plan h2{display:block;font-size:clamp(26px,3cqw,33px);font-weight:710;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
+#ch-guia .cg-page .cg-sub{margin-top:24px}
+#ch-guia .cg-page .cg-sub legend{font-size:21px;letter-spacing:-.5px}
+#ch-guia .cg-page p{color:var(--muted);margin:9px 0 0;font-size:15.5px;line-height:1.5}
+#ch-guia .cg-opts{display:grid;gap:11px;margin:22px 0 0}
+#ch-guia .cg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ch-guia .cg-grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#ch-guia .cg-option{display:flex;width:100%;gap:16px;align-items:center;padding:15px 18px 15px 15px;min-height:77px;border:1.5px solid var(--line);border-radius:15px;background:#fff;transition:border-color .15s,background-color .15s}
+#ch-guia .cg-option:hover{background:#fbf9ff;border-color:#9679b6}
+#ch-guia .cg-option:has(input:checked){background:#f6f1fc;border-color:#7848a4;box-shadow:0 0 0 .7px #7848a4 inset}
+#ch-guia .cg-option:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+#ch-guia .cg-option input:focus-visible{outline:none}
+#ch-guia .cg-txt{display:block;flex:1}
+#ch-guia .cg-txt strong{display:block;line-height:1.28;letter-spacing:-.22px;font-size:17px}
+#ch-guia .cg-txt small{display:block;font-size:14px;color:var(--muted);line-height:1.43;margin-top:3px}
+#ch-guia input[type=radio],#ch-guia input[type=checkbox]{appearance:auto;display:block;position:static;opacity:1;flex:none;width:20px;height:20px;accent-color:var(--accent);margin:0}
+#ch-guia .cg-option input{color:var(--accent)}
+#ch-guia .cg-sym{display:grid;place-items:center;background:var(--tint);color:#7544a5;border-radius:13px;width:44px;height:44px;flex:none}
+#ch-guia .cg-sym svg{width:24px;height:24px}
+#ch-guia .cg-id{background:#fde6ee;color:#aa426c}
+#ch-guia .cg-file{background:#def4fa;color:#216b82}
+#ch-guia .cg-check{background:#fdf0dc;color:#9e5e1b}
+#ch-guia .cg-grid .cg-option{gap:7px;padding:12px 14px;min-height:56px}
+#ch-guia .cg-grid .cg-txt strong{font-size:16px;font-weight:620}
+#ch-guia select{display:block;appearance:auto;width:100%;height:auto;margin:20px 0 12px;padding:14px 12px;border:1.5px solid #9c92aa;border-radius:11px;background:white;line-height:1.5}
+#ch-guia button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:640;font-size:15px;line-height:1.25;min-height:44px;border-radius:10px}
+#ch-guia .cg-btn{background:var(--accent);color:white;padding:13px 22px;min-height:50px;border-radius:13px;font-size:16px;transition:background .15s}
+#ch-guia .cg-btn:hover{background:#4f2a76}
+#ch-guia .cg-link{color:var(--accent)}
+#ch-guia .cg-nav{margin-top:auto;padding-top:26px}
+#ch-guia [data-next]{margin-left:auto;min-width:157px}
+#ch-guia .cg-error:not(:empty){color:#982444;margin-top:16px;font-weight:600}
+#ch-guia.cg-active .cg-js{display:flex!important}
+#ch-guia.cg-active :is(.cg-plain,.cg-results),#ch-guia.cg-active.cg-final .cg-card,#ch-guia.cg-active.cg-start [data-back]{display:none}
+#ch-guia.cg-active.cg-final .cg-results{display:block}
+#ch-guia:not(.cg-active) .cg-page:not([data-n="1"]){margin-top:36px;border-top:1px solid var(--line);padding-top:30px}
+#ch-guia:not(.cg-active) .cg-left{justify-content:flex-start}
+#ch-guia:not(.cg-active) .cg-plan{margin-top:25px}
+#ch-guia .cg-base{padding:12px 4px 8px;color:var(--muted);font-size:14px}
+#ch-guia .cg-base>span,#ch-guia .cg-help{display:flex;align-items:center;gap:8px}
+#ch-guia .cg-base svg,#ch-guia .cg-foot svg{width:17px;height:17px}
+#ch-guia .cg-reset{font-size:14px;font-weight:570}
+#ch-guia.cg-start:not(:has(input:checked)) .cg-reset{visibility:hidden}
+#ch-guia .cg-foot{color:var(--muted);font-size:14px;border-top:1px solid #ddd7e2;display:flex;align-items:flex-start;gap:8px 26px;flex-wrap:wrap;padding:16px 4px 0}
+#ch-guia .cg-foot summary{display:list-item;list-style:revert;font-weight:600;line-height:1.45}
+#ch-guia .cg-foot details[open]{flex-basis:100%}
+#ch-guia .cg-foot details[open] summary{color:var(--accent)}
+#ch-guia .cg-foot p,#ch-guia .cg-plan p{margin:9px 0}
+#ch-guia .cg-foot .cg-help{margin-left:auto}
+#ch-guia .cg-help a{text-decoration:none}
+#ch-guia .cg-template{background:white;border:1px solid var(--line);padding:16px;border-radius:12px;max-width:640px}
+#ch-guia .cg-plan{background:#fff;border-radius:24px;border:1px solid var(--line);padding:34px max(6%,26px);scroll-margin-top:14px}
+#ch-guia .cg-plan .cg-action{margin:0 0 30px}
+#ch-guia .cg-plan .cg-action:last-child{margin:27px 0 0}
+#ch-guia .cg-plan h2{font-size:clamp(30px,4.4cqw,46px);font-family:Georgia,"Times New Roman",serif}
+#ch-guia .cg-summary{margin:14px 0 20px;display:flex;gap:8px;flex-wrap:wrap}
+#ch-guia .cg-summary span{font-size:14px;display:inline-block;border-radius:24px;padding:5px 13px;background:var(--tint);color:#533770;font-weight:620}
+#ch-guia .cg-call,#ch-guia .cg-contact,#ch-guia .cg-note{background:#f2ecfc;color:#443058;padding:17px 20px;border-radius:12px;margin:18px 0}
+#ch-guia .cg-contact{background:#e8f6f7;color:#284f5c}
+#ch-guia .cg-note{background:#fff5e5;color:#6b461e;font-size:15px}
+#ch-guia .cg-page .cg-note{margin-top:0;margin-bottom:21px}
+#ch-guia .cg-phase{margin:35px 0 5px;padding:0 0 12px;color:var(--accent);font-weight:730;font-size:23px;line-height:1.25;letter-spacing:-.6px}
+#ch-guia .cg-task{padding:20px 0 16px;border-top:1px solid var(--line)}
+#ch-guia .cg-task label{display:flex;align-items:flex-start;gap:14px;font-weight:690;font-size:19px;letter-spacing:-.38px;line-height:1.38}
+#ch-guia .cg-task input{margin-top:4px}
+#ch-guia .cg-task input:checked+span{color:#615678;text-decoration:line-through;text-decoration-thickness:1.5px}
+#ch-guia .cg-info{padding-left:34px;color:#494452;line-height:1.57}
+#ch-guia ul{padding-left:21px;list-style:disc}
+#ch-guia li{margin:5px 0;list-style:disc}
+#ch-guia .cg-fine,#ch-guia .cg-plain,#ch-guia .cg-guidance{font-size:14px;color:var(--muted)}
+@container guia (max-width:840px){
+ #ch-guia .cg-card{grid-template-columns:1fr}
+ #ch-guia .cg-left{display:grid;grid-template-columns:1fr 30%;padding:0;align-items:center}
+ #ch-guia .cg-intro{padding:25px 0 25px 28px}
+ #ch-guia :is(h1,.cg-wptitle){font-size:clamp(30px,6.1cqw,42px);margin:10px 0 0}
+ #ch-guia .cg-intro p{display:none}
+ #ch-guia .cg-art{margin:0}
+ #ch-guia .cg-right{padding:26px 30px}
+ #ch-guia .cg-bars{margin-bottom:21px}
+ #ch-guia .cg-base{flex-wrap:wrap}
+ #ch-guia .cg-foot .cg-help{margin-left:0}
+}
+@container guia (max-width:540px){
+ #ch-guia .cg-top{margin:7px 4px 14px;gap:8px}
+ #ch-guia .cg-title{font-size:16px;gap:5px;letter-spacing:-.35px}
+ #ch-guia .cg-mark{transform:scale(.75) rotate(-9deg);margin-left:-3px}
+ #ch-guia .cg-draft{max-width:99px;font-size:11px;text-align:right;line-height:1.3}
+ #ch-guia .cg-card,#ch-guia .cg-plan{border-radius:18px}
+ #ch-guia .cg-intro{padding:17px 0 19px 18px}
+ #ch-guia .cg-kicker{font-size:10px;letter-spacing:.85px;gap:4px}
+ #ch-guia :is(h1,.cg-wptitle){font-size:clamp(23px,6.5cqw,32px);line-height:1.09;margin-top:6px}
+ #ch-guia .cg-left{grid-template-columns:1fr 29%}
+ #ch-guia .cg-art{width:117%;transform:translateX(-11%)}
+ #ch-guia .cg-right,#ch-guia .cg-plan{padding:20px 16px}
+ #ch-guia .cg-stage{font-size:13px;margin-bottom:7px}
+ #ch-guia .cg-bars{margin-bottom:18px}
+ #ch-guia .cg-option{gap:10px;min-height:62px;padding:12px 11px 12px 10px;border-radius:12px}
+ #ch-guia .cg-opts{margin-top:15px;gap:8px}
+ #ch-guia .cg-page :is(legend,h3,.cg-q){font-size:23px}
+ #ch-guia .cg-page .cg-sub legend{font-size:19px}
+ #ch-guia .cg-page p{font-size:14px;line-height:1.45;margin-top:6px}
+ #ch-guia .cg-txt strong,#ch-guia .cg-grid .cg-txt strong{font-size:15px}
+ #ch-guia .cg-txt small{font-size:13px}
+ #ch-guia .cg-sym{width:34px;height:36px;border-radius:10px}
+ #ch-guia .cg-sym svg{width:21px;height:21px}
+ #ch-guia .cg-grid .cg-option{padding:10px;gap:5px}
+ #ch-guia .cg-grid:has(>:nth-child(3):last-child){display:flex;flex-wrap:wrap}
+ #ch-guia .cg-grid:has(>:nth-child(3):last-child) .cg-option{flex:1 0 83px}
+ #ch-guia .cg-nav{padding-top:18px}
+ #ch-guia .cg-btn{font-size:15px;padding:12px 18px;min-height:46px}
+ #ch-guia .cg-base{font-size:13px;padding:15px 3px 10px;gap:3px}
+ #ch-guia.cg-start:not(:has(input:checked)) .cg-reset{display:none}
+ #ch-guia .cg-foot{flex-direction:column;gap:14px;font-size:14px}
+ #ch-guia .cg-task label{font-size:18px;gap:9px}
+ #ch-guia .cg-info{padding:0;font-size:15.5px}
+ #ch-guia .cg-note,#ch-guia .cg-contact,#ch-guia .cg-call{padding:14px}
+ #ch-guia .cg-action{flex-wrap:wrap;gap:4px}
+ #ch-guia .cg-action .cg-btn{width:100%}
+ #ch-guia .cg-plan .cg-action{margin-bottom:18px}
+}
+@container guia (max-width:335px){
+ #ch-guia .cg-sym{display:none}
+ #ch-guia .cg-mark{display:none}
+ #ch-guia .cg-grid{grid-template-columns:1fr}
+ #ch-guia .cg-left{grid-template-columns:1fr 25%}
+ #ch-guia .cg-intro{padding-left:12px}
+ #ch-guia .cg-art{width:100%;transform:none}
+ #ch-guia .cg-nav{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){#ch-guia *{transition:none!important}}
+@media print{
+ #ch-guia{display:block;width:100%;max-width:none;container:none;font:10.5pt/1.33 Arial,sans-serif;color:black}
+ #ch-guia .cg-top,#ch-guia .cg-card,#ch-guia .cg-foot,#ch-guia .cg-base,#ch-guia.cg-active .cg-js,#ch-guia .cg-plain,#ch-guia .cg-guidance,#ch-guia .cg-ext{display:none!important}
+ #ch-guia .cg-printname{display:block;font-weight:700;font-size:10pt;margin-bottom:8pt}
+ #ch-guia .cg-plan,#ch-guia:not(.cg-active) .cg-plan{margin:0;padding:0;border:0}
+ #ch-guia .cg-plan h2{font-size:19pt}
+ #ch-guia .cg-summary{margin:4pt 0;font-weight:600}
+ #ch-guia .cg-summary span{font-size:10pt;padding:0 12pt 0 0}
+ #ch-guia .cg-note,#ch-guia .cg-contact,#ch-guia .cg-call{margin:5pt 0;border-left:2pt solid #76518f;border-radius:0;padding:4pt 9pt;font-size:10.5pt;color:black}
+ #ch-guia .cg-task{padding:6pt 0 4pt;break-inside:avoid}
+ #ch-guia .cg-task label{font-size:12pt}
+ #ch-guia .cg-task input{width:14px;height:14px;margin-top:3px}
+ #ch-guia .cg-phase{font-size:14pt;margin:11pt 0 0;padding:0 0 7pt;break-after:avoid}
+ #ch-guia .cg-info{padding-left:22pt;line-height:1.32}
+ #ch-guia .cg-plan p{margin:4pt 0}
+ #ch-guia .cg-fine{font-size:9pt}
+}
+#ch-guia.cg-active .cg-sample{align-items:flex-start;flex-direction:column;margin:15px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+#ch-guia .cg-sample .cg-link{min-height:36px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#ch-guia .cg-sample small{font-size:14px;line-height:1.45;color:var(--muted)}
+#ch-guia .cg-example{padding-left:14px;border-left:3px solid #6c4598;font-size:15px;color:var(--muted)}
+#ch-guia.cg-demo .cg-example[hidden]{display:block!important}
+@media print{#ch-guia.cg-demo .cg-example[hidden]{font-size:10pt}}
+
+@supports selector(:has(input:checked)){
+#ch-guia:where(:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-es:checked)) .cg-if-1[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked,#cg-hecho:checked)) .cg-if-2[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked):is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked))) .cg-if-3[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a16:checked):is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked))) .cg-if-4[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-hecho:checked)) .cg-if-5[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)),:has(#cg-hecho:checked))) .cg-if-6[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-otro:checked)) .cg-if-7[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-duda:checked)) .cg-if-8[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):has(#cg-hasta11:checked):is(:has(#cg-sexo:checked),:has(#cg-ambos:checked):has(#cg-espera:checked))) .cg-if-9[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked,#cg-hecho:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked,#cg-a16:checked):has(#cg-es:checked,#cg-otro:checked,#cg-duda:checked):is(:not(:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-es:checked)),:has(#cg-ahora:checked,#cg-espera:checked))) .cg-if-10[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked)))) .cg-if-11[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked):is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):has(#cg-opone:checked,#cg-incierto:checked)) .cg-if-12[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-dni:checked)) .cg-if-13[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-nodni:checked):has(#cg-a14:checked,#cg-a16:checked)) .cg-if-14[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked,#cg-hecho:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked,#cg-a16:checked):has(#cg-es:checked,#cg-otro:checked,#cg-duda:checked):is(:not(:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-es:checked)),:has(#cg-ahora:checked,#cg-espera:checked)):is(:not(:has(#cg-es:checked):is(:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)),:has(#cg-hecho:checked))),:has(#cg-acuerdo:checked,#cg-unica:checked,#cg-opone:checked,#cg-incierto:checked))) .cg-if-15[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="AN"]:checked)) .cg-if-16[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="AR"]:checked)) .cg-if-17[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="AS"]:checked)) .cg-if-18[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="IB"]:checked)) .cg-if-19[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CN"]:checked)) .cg-if-20[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CB"]:checked)) .cg-if-21[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CM"]:checked)) .cg-if-22[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CL"]:checked)) .cg-if-23[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CT"]:checked)) .cg-if-24[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="EX"]:checked)) .cg-if-25[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="GA"]:checked)) .cg-if-26[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="MD"]:checked)) .cg-if-27[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="MC"]:checked)) .cg-if-28[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="NC"]:checked)) .cg-if-29[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="PV"]:checked)) .cg-if-30[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="RI"]:checked)) .cg-if-31[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="VC"]:checked)) .cg-if-32[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="CE"]:checked)) .cg-if-33[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="ML"]:checked)) .cg-if-34[hidden]{display:block!important}
+#ch-guia:where(:has(option[data-z="XX"]:checked)) .cg-if-35[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-incierto:checked)) .cg-if-36[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-opone:checked):is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked))) .cg-if-37[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a12:checked)) .cg-if-38[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a14:checked)) .cg-if-39[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-ambos:checked)) .cg-if-40[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-opone:checked):has(#cg-sexo:checked,#cg-ambos:checked):not(:has(#cg-hasta11:checked))) .cg-if-41[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked)) .cg-if-42[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a16:checked)) .cg-if-43[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)) .cg-if-44[hidden]{display:block!important}
+#ch-guia:where(:is(:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked),:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)))) .cg-if-45[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a14:checked):has(#cg-ambos:checked)) .cg-if-46[hidden]{display:block!important}
+#ch-guia:where(:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked))) .cg-if-47[hidden]{display:block!important}
+#ch-guia:where(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked))) .cg-if-48[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-sexo:checked)) .cg-if-49[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nodni:checked)) .cg-if-50[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked)) .cg-if-51[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-sexo:checked,#cg-ambos:checked):not(:has(#cg-hasta11:checked))) .cg-if-52[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-dni:checked)) .cg-if-53[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-hasta11:checked,#cg-a12:checked)) .cg-if-54[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-a14:checked,#cg-a16:checked)) .cg-if-55[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-opone:checked,#cg-incierto:checked)) .cg-if-56[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-unica:checked)) .cg-if-57[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):has(#cg-hasta11:checked):has(#cg-sexo:checked,#cg-ambos:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)) .cg-if-58[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked):has(#cg-unica:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked)) .cg-if-59[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):has(#cg-a16:checked):has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked)) .cg-if-60[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked):is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked))) .cg-if-61[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked)) .cg-if-62[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-a14:checked):has(#cg-sexo:checked,#cg-ambos:checked)) .cg-if-63[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-hecho:checked)) .cg-if-64[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked):has(#cg-acuerdo:checked):has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked)) .cg-if-65[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked))):has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked)) .cg-if-66[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nombre:checked)) .cg-if-67[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-hasta11:checked)) .cg-if-68[hidden]{display:block!important}
+#ch-guia:where(:has(#cg-nombre:checked,#cg-sexo:checked,#cg-ambos:checked,#cg-hecho:checked):has(#cg-hasta11:checked,#cg-a12:checked,#cg-a14:checked,#cg-a16:checked):has(#cg-es:checked,#cg-otro:checked,#cg-duda:checked):is(:not(:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-es:checked)),:has(#cg-ahora:checked,#cg-espera:checked)):is(:not(:has(#cg-es:checked):is(:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)),:has(#cg-hecho:checked))),:has(#cg-acuerdo:checked,#cg-unica:checked,#cg-opone:checked,#cg-incierto:checked)):has(#cg-prov option[data-z]:checked):is(:not(:has(#cg-es:checked):is(:has(#cg-hecho:checked),:is(:is(:has(#cg-nombre:checked),:has(#cg-hasta11:checked):has(#cg-ambos:checked):has(#cg-ahora:checked)),:has(#cg-a12:checked):has(#cg-sexo:checked,#cg-ambos:checked),:has(#cg-a14:checked,#cg-a16:checked):has(#cg-sexo:checked,#cg-ambos:checked)):is(:has(#cg-a16:checked),:has(#cg-acuerdo:checked,#cg-unica:checked)))),:has(#cg-dni:checked,#cg-nodni:checked))) .cg-if-69[hidden]{display:block!important}
+}
+</style></head><body><main><div id="ch-guia" lang="es">
+<div class="cg-fallback">Esta guía necesita un navegador actualizado y estilos activos. Para recibir orientación, escribe a <a href="mailto:legal@chrysallis.org" target="_blank" rel="noopener noreferrer">legal@chrysallis.org<span aria-hidden="true" class="cg-ext">↗</span></a>.</div>
+<div class="cg-main" hidden>
+<div class="cg-top"><span class="cg-title"><span class="cg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Guía para familias</span><span class="cg-draft">Borrador para revisión · v0.1</span></div>
+<form autocomplete="off" method="dialog" class="cg-form">
+<div class="cg-card"><div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
+<h1>Cambio de nombre y <em>sexo registral</em></h1>
+<p>Guía para familias de menores trans. Descubre dónde acudir, qué llevar y qué hacer después de la inscripción.</p></div>
+<div class="cg-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 400 302" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M-23 258C74 264 113 172 64 169C4 166 57 270 145 236C176 224 202 201 219 169" stroke="#8164a1" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="3 8"/>
+  <g transform="translate(222 122) rotate(16)">
+    <g id="cg-ala">
+      <path d="M-3 9C-24-50-123-114-136-82C-149-51-122 5-78 20C-119 22-109 69-80 86C-51 108-14 68-3 9Z" fill="#40285c"/>
+      <path d="M-12 5Q-55-64-117-80C-125-82-128-74-126-65C-123-29-85 5-12 5Z" fill="#fb95b3"/>
+      <path d="M-13 9C-53 10-78 0-98-11C-77 19-40 20-13 9Z" fill="#ffd7cc"/>
+      <path d="M-11 16C-31 16-70 23-86 36C-103 51-77 81-57 77C-38 74-18 40-11 16Z" fill="#78d3e2"/>
+      <path d="M-13 5Q-63-25-103-36M-49-16Q-74-43-80-63M-57-21Q-83-24-109-55M-17 18Q-54 34-70 64M-48 38L-86 44M-32 28L-44 66" stroke="#40285c" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-20 1Q-75-30-63-4Q-38 3-20 1M-19 20Q-73 29-78 37Q-48 35-19 20M-30-21Q-50-45-70-53Q-66-36-30-21" fill="#fff5ec"/>
+      <path d="M-80-48Q-105-74-116-69Q-107-49-80-48M-32 40Q-35 77-22 48L-15 26Z" fill="#cb668b"/>
+      <path d="M-31 39Q-48 71-52 73Q-41 73-25 46Z" fill="#c6a9f7"/>
+      <g fill="#fff8ed">
+      <circle cx="-130" cy="-37" r="3.1"/><circle cx="-122" cy="-23" r="4.3"/><circle cx="-112" cy="-9" r="3.6"/><circle cx="-101" cy="3" r="3.2"/><circle cx="-98" cy="58" r="2.8"/><circle cx="-90" cy="70" r="3.2"/><circle cx="-79" cy="80" r="3.8"/><circle cx="-65" cy="86" r="3.1"/><circle cx="-51" cy="84" r="2.8"/>
+      </g>
+    </g>
+    <use href="#cg-ala" transform="scale(-1 1)"/>
+    <path d="M0-15C-1-37-8-52-23-56M0-15Q3-47 21-55" stroke="#40285c" stroke-width="2.6" stroke-linecap="round"/>
+    <g fill="#40285c"><circle cx="-23" cy="-56" r="3.7"/><circle cx="21" cy="-55" r="3.7"/><circle cy="-12" r="8"/><ellipse cy="15" rx="8" ry="28"/></g>
+  </g>
+  <g fill="#f3a342"><path d="M63 76q0 17 15 18Q63 98 63 113Q60 98 47 94Q63 92 63 76"/><path d="M284 213q0 19 17 23q-17 0-17 22q-5-22-20-22q15-4 20-23"/></g>
+  <path d="M338 30q1 14 12 16q-11 2-12 16q-2-14-13-16q11-2 13-16" fill="#9d7bca"/>
+  <circle cx="118" cy="155" r="4.4" fill="#ae86cb"/><circle cx="366" cy="221" r="5" fill="#fb95b3"/><circle cx="220" cy="250" r="4.5" fill="#62bbc9"/>
+</svg>
+</div></div><div class="cg-right">
+<section class="cg-page" data-n="1" aria-label="Trámite" tabindex="-1">
+<div class="cg-stage"><span>Paso 1 de 4</span><span>Trámite</span></div>
+<div class="cg-bars" aria-hidden="true"><i class="cg-lit"></i><i></i><i></i><i></i></div>
+<fieldset class="cg-field"><legend>¿Qué quiere cambiar?</legend>
+<p>Elige la opción que quiere la persona menor de edad.</p><div class="cg-opts"><label class="cg-option"><span class="cg-sym cg-pen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l4-1L20 7a2.83 2.83 0 0 0-4-4L5 14l-1 5ZM14 5l4 4M3 22h18"/></svg></span><span class="cg-txt"><strong>Solo el nombre</strong><small>Mantener el sexo que figura en el Registro Civil.</small></span>
+<input autocomplete="off" type="radio" name="cg-via" id="cg-nombre" value="nombre"></label>
+<label class="cg-option"><span class="cg-sym cg-id"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0M14 9h5m-5 4h4"/></svg></span><span class="cg-txt"><strong>El nombre y el sexo registral</strong><small>Solicitar los dos cambios a la vez.</small></span>
+<input autocomplete="off" type="radio" name="cg-via" id="cg-ambos" value="ambos"></label>
+<label class="cg-option"><span class="cg-sym cg-file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7Zm0 0v7h7M8 13h8m-8 4h5"/></svg></span><span class="cg-txt"><strong>Solo el sexo registral</strong><small>Conservar el nombre actual.</small></span>
+<input autocomplete="off" type="radio" name="cg-via" id="cg-sexo" value="sexo"></label>
+<label class="cg-option"><span class="cg-sym cg-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10M8 11l4 4 9-11"/></svg></span><span class="cg-txt"><strong>El cambio ya está inscrito</strong><small>Actualizar el DNI, la tarjeta sanitaria y otros datos.</small></span>
+<input autocomplete="off" type="radio" name="cg-via" id="cg-hecho" value="hecho"></label>
+</div></fieldset><div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver el ejemplo de Madrid</button><small>14 o 15 años · Nacionalidad española · Ambos cambios · Acuerdo familiar · Con DNI</small></div></section><div hidden class="cg-if cg-if-2"><section class="cg-page" data-n="2" aria-label="Edad y nacionalidad" tabindex="-1">
+<div class="cg-stage"><span>Paso 2 de 4</span><span>Edad y nacionalidad</span></div>
+<div class="cg-bars" aria-hidden="true"><i class="cg-lit"></i><i class="cg-lit"></i><i></i><i></i></div>
+<fieldset class="cg-field"><legend>¿Qué edad tiene?</legend>
+<p>Indica la edad actual. Si cumple años entre trámites, vuelve a comprobar los pasos pendientes.</p><div class="cg-opts cg-grid"><label class="cg-option"><span class="cg-txt"><strong>Menos de 12 años</strong></span>
+<input autocomplete="off" type="radio" name="cg-edad" id="cg-hasta11" value="hasta11"></label>
+<label class="cg-option"><span class="cg-txt"><strong>12 o 13 años</strong></span>
+<input autocomplete="off" type="radio" name="cg-edad" id="cg-a12" value="a12"></label>
+<label class="cg-option"><span class="cg-txt"><strong>14 o 15 años</strong></span>
+<input autocomplete="off" type="radio" name="cg-edad" id="cg-a14" value="a14"></label>
+<label class="cg-option"><span class="cg-txt"><strong>16 o 17 años</strong></span>
+<input autocomplete="off" type="radio" name="cg-edad" id="cg-a16" value="a16"></label>
+</div></fieldset><fieldset class="cg-field cg-sub"><legend>¿Tiene nacionalidad española?</legend>
+<p>Si tiene doble nacionalidad y una es española, marca «Sí».</p><div class="cg-opts cg-grid"><label class="cg-option"><span class="cg-txt"><strong>Sí</strong></span>
+<input autocomplete="off" type="radio" name="cg-nac" id="cg-es" value="es"></label>
+<label class="cg-option"><span class="cg-txt"><strong>No</strong></span>
+<input autocomplete="off" type="radio" name="cg-nac" id="cg-otro" value="otro"></label>
+<label class="cg-option"><span class="cg-txt"><strong>No lo sé</strong></span>
+<input autocomplete="off" type="radio" name="cg-nac" id="cg-duda" value="duda"></label>
+</div></fieldset><div hidden class="cg-if cg-if-1"><fieldset class="cg-field cg-sub"><legend>¿Quiere cambiar solo el nombre por ahora?</legend>
+<p>Antes de los 12, la Ley 4/2023 no prevé la rectificación del sexo registral por esta vía.</p><div class="cg-opts cg-grid"><label class="cg-option"><span class="cg-txt"><strong>Sí, solo el nombre</strong></span>
+<input autocomplete="off" type="radio" name="cg-ahora" id="cg-ahora" value="ahora"></label>
+<label class="cg-option"><span class="cg-txt"><strong>No o aún hay dudas</strong></span>
+<input autocomplete="off" type="radio" name="cg-ahora" id="cg-espera" value="espera"></label>
+</div></fieldset></div>
+</section></div>
+<div hidden class="cg-if cg-if-10"><section class="cg-page" data-n="3" aria-label="Familia" tabindex="-1">
+<div class="cg-stage"><span>Paso 3 de 4</span><span>Familia</span></div>
+<div class="cg-bars" aria-hidden="true"><i class="cg-lit"></i><i class="cg-lit"></i><i class="cg-lit"></i><i></i></div>
+<div hidden class="cg-if cg-if-6"><div hidden class="cg-if cg-if-3"><p class="cg-note">La custodia, incluso si es exclusiva, no determina por sí sola quién puede decidir. Revisa la patria potestad o la tutela.</p></div>
+<div hidden class="cg-if cg-if-4"><p class="cg-note">A los 16 o 17 años puede hacer esta solicitud en el Registro Civil por sí misma. Esta pregunta solo afecta a trámites posteriores, como el pasaporte.</p></div>
+<div hidden class="cg-if cg-if-5"><p class="cg-note">El cambio ya consta en el Registro. Esta pregunta sirve para el DNI y el pasaporte, que tienen sus propias reglas.</p></div>
+<fieldset class="cg-field"><legend>¿Hay acuerdo con lo que quiere la persona menor?</legend>
+<div class="cg-opts"><label class="cg-option"><span class="cg-txt"><strong>Sí, hay acuerdo</strong><small>Quienes deben intervenir apoyan la decisión de la persona menor.</small></span>
+<input autocomplete="off" type="radio" name="cg-familia" id="cg-acuerdo" value="acuerdo"></label>
+<label class="cg-option"><span class="cg-txt"><strong>Una sola persona puede decidir</strong><small>Tiene esa facultad para este trámite y puede acreditarla.</small></span>
+<input autocomplete="off" type="radio" name="cg-familia" id="cg-unica" value="unica"></label>
+<label class="cg-option"><span class="cg-txt"><strong>Hay oposición</strong><small>Al menos una de las personas que deben intervenir se opone.</small></span>
+<input autocomplete="off" type="radio" name="cg-familia" id="cg-opone" value="opone"></label>
+<label class="cg-option"><span class="cg-txt"><strong>Falta alguien o no está claro</strong><small>No contesta, no se puede contactar o hay dudas sobre quién decide.</small></span>
+<input autocomplete="off" type="radio" name="cg-familia" id="cg-incierto" value="incierto"></label>
+</div></fieldset></div>
+<div hidden class="cg-if cg-if-7"><h3>Documentos de otro país</h3><p>La vía depende del país de nacionalidad y de los documentos que se quieran actualizar. La guía te indicará qué consultar en España. No hace falta detallar la situación familiar aquí.</p></div>
+<div hidden class="cg-if cg-if-8"><h3>Primero, confirma la nacionalidad</h3><p>No hace falta indicar datos de la familia. En la guía encontrarás dónde consultar qué vía corresponde.</p></div>
+<div hidden class="cg-if cg-if-9"><h3>El cambio de sexo registral tendrá que esperar</h3><p>Antes de los 12 años la vía ordinaria no está prevista, incluso si hay acuerdo familiar. Puedes continuar para ver qué opciones habrá más adelante.</p></div>
+</section></div>
+<div hidden class="cg-if cg-if-15"><section class="cg-page" data-n="4" aria-label="Lugar y documentos" tabindex="-1">
+<div class="cg-stage"><span>Paso 4 de 4</span><span>Lugar y documentos</span></div>
+<div class="cg-bars" aria-hidden="true"><i class="cg-lit"></i><i class="cg-lit"></i><i class="cg-lit"></i><i class="cg-lit"></i></div>
+<label class="cg-q" for="cg-prov">¿En qué provincia vivís?</label>
+<p>Usamos la provincia o ciudad autónoma para mostrar los servicios de vuestra comunidad.</p>
+<select autocomplete="off" id="cg-prov"><option value="">Elige una provincia o ciudad</option><option data-z="GA" value="A Coruña">A Coruña</option><option data-z="CM" value="Albacete">Albacete</option><option data-z="VC" value="Alicante / Alacant">Alicante / Alacant</option><option data-z="AN" value="Almería">Almería</option><option data-z="PV" value="Araba / Álava">Araba / Álava</option><option data-z="AS" value="Asturias">Asturias</option><option data-z="CL" value="Ávila">Ávila</option><option data-z="EX" value="Badajoz">Badajoz</option><option data-z="CT" value="Barcelona">Barcelona</option><option data-z="PV" value="Bizkaia">Bizkaia</option><option data-z="CL" value="Burgos">Burgos</option><option data-z="EX" value="Cáceres">Cáceres</option><option data-z="AN" value="Cádiz">Cádiz</option><option data-z="CB" value="Cantabria">Cantabria</option><option data-z="VC" value="Castellón / Castelló">Castellón / Castelló</option><option data-z="CE" value="Ceuta">Ceuta</option><option data-z="CM" value="Ciudad Real">Ciudad Real</option><option data-z="AN" value="Córdoba">Córdoba</option><option data-z="CM" value="Cuenca">Cuenca</option><option data-z="PV" value="Gipuzkoa">Gipuzkoa</option><option data-z="CT" value="Girona">Girona</option><option data-z="AN" value="Granada">Granada</option><option data-z="CM" value="Guadalajara">Guadalajara</option><option data-z="AN" value="Huelva">Huelva</option><option data-z="AR" value="Huesca">Huesca</option><option data-z="IB" value="Illes Balears">Illes Balears</option><option data-z="AN" value="Jaén">Jaén</option><option data-z="RI" value="La Rioja">La Rioja</option><option data-z="CN" value="Las Palmas">Las Palmas</option><option data-z="CL" value="León">León</option><option data-z="CT" value="Lleida">Lleida</option><option data-z="GA" value="Lugo">Lugo</option><option data-z="MD" value="Madrid">Madrid</option><option data-z="AN" value="Málaga">Málaga</option><option data-z="ML" value="Melilla">Melilla</option><option data-z="MC" value="Murcia">Murcia</option><option data-z="NC" value="Navarra">Navarra</option><option data-z="GA" value="Ourense">Ourense</option><option data-z="CL" value="Palencia">Palencia</option><option data-z="GA" value="Pontevedra">Pontevedra</option><option data-z="CL" value="Salamanca">Salamanca</option><option data-z="CN" value="Santa Cruz de Tenerife">Santa Cruz de Tenerife</option><option data-z="CL" value="Segovia">Segovia</option><option data-z="AN" value="Sevilla">Sevilla</option><option data-z="CL" value="Soria">Soria</option><option data-z="CT" value="Tarragona">Tarragona</option><option data-z="AR" value="Teruel">Teruel</option><option data-z="CM" value="Toledo">Toledo</option><option data-z="VC" value="Valencia / València">Valencia / València</option><option data-z="CL" value="Valladolid">Valladolid</option><option data-z="CL" value="Zamora">Zamora</option><option data-z="AR" value="Zaragoza">Zaragoza</option><option data-z="XX" value="Prefiero no indicarla">Prefiero no indicarla</option></select><div hidden class="cg-if cg-if-11"><fieldset class="cg-field cg-sub"><legend>¿Tiene ya DNI español?</legend>
+<p>Así distinguimos la renovación de la primera expedición.</p><div class="cg-opts cg-grid"><label class="cg-option"><span class="cg-txt"><strong>Sí, ya tiene</strong></span>
+<input autocomplete="off" type="radio" name="cg-doc" id="cg-dni" value="dni"></label>
+<label class="cg-option"><span class="cg-txt"><strong>Todavía no</strong></span>
+<input autocomplete="off" type="radio" name="cg-doc" id="cg-nodni" value="nodni"></label>
+</div></fieldset></div>
+<div hidden class="cg-if cg-if-12"><p class="cg-note">La guía se centrará en cómo resolver la situación familiar antes de preparar la solicitud.</p></div>
+<div hidden class="cg-if cg-if-13"><p class="cg-note">No hace falta indicar el número de DNI.</p></div>
+<div hidden class="cg-if cg-if-14"><p class="cg-note">Desde los 14 años el DNI es obligatorio para quien tiene nacionalidad española y reside en España. Consulta con la Policía si aún no lo tiene.</p></div>
+</section></div>
+<p class="cg-error" role="alert"></p>
+<div class="cg-nav cg-js"><button type="button" data-back class="cg-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Atrás</button>
+<button type="button" class="cg-btn" data-next><span>Continuar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div></div>
+<div class="cg-results"><div hidden class="cg-if cg-if-69"><section class="cg-plan" tabindex="-1" aria-label="Guía personalizada">
+<div class="cg-printname">Guía para familias · Registro Civil · España · Borrador v0.1</div><div class="cg-action cg-js"><button class="cg-link" type="button" data-edit><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Revisar respuestas</button>
+<button class="cg-btn" type="button" data-print><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H2v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8h-4M6 14h12v8H6zM17 11h1"/></svg> Imprimir o guardar PDF</button></div>
+<h2>Vuestros próximos pasos</h2><div class="cg-summary"><div hidden class="cg-if cg-if-67"><span>Solo nombre</span></div>
+<div hidden class="cg-if cg-if-40"><span>Nombre y sexo registral</span></div>
+<div hidden class="cg-if cg-if-49"><span>Solo sexo registral</span></div>
+<div hidden class="cg-if cg-if-5"><span>Cambio inscrito</span></div>
+<div hidden class="cg-if cg-if-68"><span>Menos de 12 años</span></div>
+<div hidden class="cg-if cg-if-38"><span>12 o 13 años</span></div>
+<div hidden class="cg-if cg-if-39"><span>14 o 15 años</span></div>
+<div hidden class="cg-if cg-if-43"><span>16 o 17 años</span></div>
+<div hidden class="cg-if cg-if-16"><span>Andalucía</span></div>
+<div hidden class="cg-if cg-if-17"><span>Aragón</span></div>
+<div hidden class="cg-if cg-if-18"><span>Principado de Asturias</span></div>
+<div hidden class="cg-if cg-if-19"><span>Illes Balears</span></div>
+<div hidden class="cg-if cg-if-20"><span>Canarias</span></div>
+<div hidden class="cg-if cg-if-21"><span>Cantabria</span></div>
+<div hidden class="cg-if cg-if-22"><span>Castilla-La Mancha</span></div>
+<div hidden class="cg-if cg-if-23"><span>Castilla y León</span></div>
+<div hidden class="cg-if cg-if-24"><span>Cataluña</span></div>
+<div hidden class="cg-if cg-if-25"><span>Extremadura</span></div>
+<div hidden class="cg-if cg-if-26"><span>Galicia</span></div>
+<div hidden class="cg-if cg-if-27"><span>Comunidad de Madrid</span></div>
+<div hidden class="cg-if cg-if-28"><span>Región de Murcia</span></div>
+<div hidden class="cg-if cg-if-29"><span>Comunidad Foral de Navarra</span></div>
+<div hidden class="cg-if cg-if-30"><span>País Vasco</span></div>
+<div hidden class="cg-if cg-if-31"><span>La Rioja</span></div>
+<div hidden class="cg-if cg-if-32"><span>Comunitat Valenciana</span></div>
+<div hidden class="cg-if cg-if-33"><span>Ceuta</span></div>
+<div hidden class="cg-if cg-if-34"><span>Melilla</span></div>
+</div>
+<p class="cg-example" hidden>Ejemplo de Madrid para revisión. La persona tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el sexo registral y hay acuerdo familiar. Para adaptar la guía a vuestro caso, pulsa «Revisar respuestas».</p>
+<p class="cg-guidance">Marca lo que ya hayáis hecho. La guía no guarda las marcas al salir.</p>
+<p class="cg-plain">Si cambias las respuestas, revisa las marcas o pulsa «Empezar de nuevo». Puedes imprimir la guía desde el navegador.</p>
+<div hidden class="cg-if cg-if-58"><p class="cg-note">De momento, la guía cubre solo el nombre. A los 12 o 13 años la rectificación del sexo requiere aprobación judicial. A partir de los 14 cambia la vía.</p></div>
+<div hidden class="cg-if cg-if-59"><p class="cg-note">Aporta el documento que acredita que puedes intervenir en solitario en este trámite. Confirma su alcance si hay una resolución judicial.</p></div>
+<div hidden class="cg-if cg-if-60"><div class="cg-call"><strong>Puede solicitarlo por sí misma.</strong> A los 16 y 17 años la persona menor no necesita autorización parental para esta solicitud en el Registro. El DNI y el pasaporte tienen requisitos distintos.</div></div>
+<div hidden class="cg-if cg-if-61"><div class="cg-call"><strong>Empezad por el Registro Civil.</strong> Para cambiar solo el nombre no hay que esperar a los 12 años ni iniciar la rectificación del sexo.</div></div>
+<div hidden class="cg-if cg-if-62"><div class="cg-call"><strong>El primer paso es judicial.</strong> A los 12 o 13 años se necesita la aprobación del tribunal antes de rectificar el sexo en el Registro.</div></div>
+<div hidden class="cg-if cg-if-63"><div class="cg-call"><strong>Empezad por el Registro Civil.</strong> La persona de 14 o 15 años hace la solicitud con asistencia de su representación legal.</div></div>
+<div hidden class="cg-if cg-if-64"><div class="cg-call"><strong>Ya podéis revisar los documentos.</strong> Comprobad cada organismo por separado. El orden que sigue es orientativo.</div></div>
+<div hidden class="cg-if cg-if-65"><p class="cg-note">Si hay acuerdo pero alguien no puede asistir, pregunta cómo acreditar su intervención antes de acudir.</p></div>
+<div hidden class="cg-if cg-if-66"><h3 class="cg-phase">Antes de la inscripción</h3><div hidden class="cg-if cg-if-48"><section class="cg-task" id="cg-modelo-nombre">
+<h4><label><input type="checkbox" autocomplete="off"><span>Prepara la solicitud de cambio de nombre</span></label></h4>
+<div class="cg-info"><div hidden class="cg-if cg-if-42"><p>Quienes representan legalmente a la persona menor presentan la solicitud por razón de identidad sexual. La instrucción sexta permite este cambio sin exigir que se demuestre el uso previo del nombre elegido.</p><p><a href="https://chrysallis.org/wp-content/uploads/2023/06/Modelo-solicitud-cambio-de-nombre-Menor-de-16-Instruccion.pdf" target="_blank" rel="noopener noreferrer">Modelo de Chrysallis para menores de 16 (PDF)<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-43"><p>La persona de 16 o 17 años presenta y firma su solicitud. Puede invocar el art. 48. Chrysallis entiende que tampoco se debe exigir uso previo a esta edad. La instrucción sexta menciona expresamente a los representantes de menores de 16. Si la oficina pide pruebas, solicita el fundamento por escrito.</p><p><a href="https://chrysallis.org/wp-content/uploads/2023/06/Modelo-solicitud-cambio-de-nombre-Mayor-de-16-Instruccion.pdf" target="_blank" rel="noopener noreferrer">Modelo de Chrysallis para 16 y 17 años (PDF)<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<p>Indica el nombre que figura en la inscripción y el que quiere usar. No hay que pedir también la rectificación del sexo.</p><p><strong>Elección del nombre.</strong> Se admiten hasta dos nombres simples o uno compuesto. Debe respetar la dignidad, evitar confusiones de identidad y no repetir el de un hermano o hermana con idénticos apellidos que viva. La falta de correspondencia con el sexo registral no basta para rechazarlo.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2" target="_blank" rel="noopener noreferrer">Instrucción sexta<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a51" target="_blank" rel="noopener noreferrer">Límites del nombre<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-oficina-nombre">
+<h4><label><input type="checkbox" autocomplete="off"><span>Contacta con el Registro Civil</span></label></h4>
+<div class="cg-info"><p>Puedes presentar la solicitud y los documentos en cualquier oficina. La oficina que recibe los documentos y la que resuelve pueden ser distintas. Para evitar desplazamientos, Chrysallis recomienda empezar por la del domicilio. Pregunta por «cambio de nombre de una persona menor por razón de identidad sexual, artículo 48 de la Ley 4/2023».</p><p>Confirma si necesitan la certificación literal de nacimiento, los documentos de identidad disponibles y, en su caso, la acreditación de la representación. Guarda el justificante de presentación.</p><div hidden class="cg-if cg-if-16"><p><a href="https://www.juntadeandalucia.es/justicia/citaprevia/?idCliente=4" target="_blank" rel="noopener noreferrer">Cita previa de la Junta de Andalucía<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-17"><p><a href="https://sedejudicial.aragon.es/registro-civil/" target="_blank" rel="noopener noreferrer">Oficinas y trámites de Aragón<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-44"><p><a href="https://sedejudicial.aragon.es/registro-civil/rectificacion-mencion-sexo/" target="_blank" rel="noopener noreferrer">Indicaciones de Aragón para la rectificación del sexo<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-18"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-19"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-20"><p><a href="https://www.gobiernodecanarias.org/justicia/registrocivil/Cita/index.html" target="_blank" rel="noopener noreferrer">Cita y formularios de Canarias<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba qué formulario debes preparar antes de reservar.</p></div>
+<div hidden class="cg-if cg-if-21"><p><a href="https://sedejudicial.cantabria.es/tramites-y-servicios" target="_blank" rel="noopener noreferrer">Trámites y citas de Cantabria<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba si la oficina elegida admite cita en línea. Si no aparece, consulta su teléfono en el directorio.</p></div>
+<div hidden class="cg-if cg-if-22"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-23"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-24"><p><a href="https://seujudicial.gencat.cat/es/que-cal-fer-si/vull-fer-gestions-al-registre-civil/altres-tramits/canvi-de-sexe-io-nom-llei-42023-de-28-de-febrer" target="_blank" rel="noopener noreferrer">Modelos y cita de la Generalitat de Catalunya<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-45"><p>Si no figura un modelo para su edad y trámite, consultad con la oficina antes de reservar.</p></div>
+</div>
+<div hidden class="cg-if cg-if-25"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-26"><p><a href="https://www.xustiza.gal/servizos/para-a-cidadania/rexistro-civil/cita-previa-no-rexistro-civil" target="_blank" rel="noopener noreferrer">Cita previa de la Xunta de Galicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-27"><p><a href="https://www.comunidad.madrid/justicia/cita-previa-registros-civiles" target="_blank" rel="noopener noreferrer">Citas por oficina en la Comunidad de Madrid<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>El Registro Civil Único de Madrid y el Registro Civil Central son oficinas distintas. Comprueba el nombre de la oficina, la dirección y el trámite en el justificante. Si no aparece la opción que necesitas, pregunta a la oficina antes de reservar otra categoría.</p><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Cita del Ministerio de Justicia para las oficinas disponibles<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-46"><p>Si el formulario pide los datos de quien solicita el cambio, indica los de la persona menor tal como figuran en su DNI actual. En el campo «Motivo» puedes escribir <strong>Rectificación registral del sexo y cambio de nombre de una persona de 14 o 15 años (Ley 4/2023)</strong>. Guarda el justificante y confirma si la cita es para entregar el escrito o también para comparecer.</p></div>
+</div>
+<div hidden class="cg-if cg-if-28"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-29"><p><a href="https://www.navarra.es/es/tramites/on/-/line/cita-previa-para-las-oficinas-del-registro-civil-en-navarra" target="_blank" rel="noopener noreferrer">Cita previa de Navarra<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-30"><div hidden class="cg-if cg-if-47"><p><a href="https://www.justizia.eus/registro-civil-cita-previa/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Cita previa en Euskadi<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-44"><p>Para la primera comparecencia, pide cita por correo electrónico en la dirección de la oficina elegida. <a href="https://www.justizia.eus/comparecencia-inicial-rectificacion-registral-sexo-acuerdo-ley-4-2023/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Correos oficiales de JustiziaEus<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-31"><p><a href="https://www.larioja.org/registro-civil/es" target="_blank" rel="noopener noreferrer">Oficinas y citas en La Rioja<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-32"><p><a href="https://registrocivil.gva.es/es/cita-previa" target="_blank" rel="noopener noreferrer">Cita previa de la Generalitat Valenciana<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-33"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-34"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-35"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<p>Si no aparece el trámite, consulta directamente con la oficina antes de elegir otra categoría. <a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es&amp;tipo=RC" target="_blank" rel="noopener noreferrer">Localizar el Registro Civil<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento" target="_blank" rel="noopener noreferrer">Certificado de nacimiento<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-oir">
+<h4><label><input type="checkbox" autocomplete="off"><span>Acudid a la audiencia</span></label></h4>
+<div class="cg-info"><p>El Registro debe escuchar a la persona menor, adaptando la conversación a su edad y madurez. Confirmad quién debe acudir y esperad la resolución. Para cambiar solo el nombre no se aplica el calendario de dos comparecencias de la rectificación del sexo.</p></div></section></div>
+<div hidden class="cg-if cg-if-51"><section class="cg-task" id="cg-juzgado">
+<h4><label><input type="checkbox" autocomplete="off"><span>Prepara el expediente de jurisdicción voluntaria</span></label></h4>
+<div class="cg-info"><p>A los 12 o 13 años la persona menor solicita la aprobación judicial con asistencia de su representación legal. Se presenta ante el Tribunal de Instancia de su domicilio, en la sección civil o de familia que corresponda. Si no tiene domicilio en España, se atiende a su residencia aquí. No se exige abogado ni procurador para este expediente.</p><div hidden class="cg-if cg-if-40"><p>Incluid en la petición el nuevo nombre. Usad el modelo «y cambio de nombre».</p><p><strong>Elección del nombre.</strong> Se admiten hasta dos nombres simples o uno compuesto. Debe respetar la dignidad, evitar confusiones de identidad y no repetir el de un hermano o hermana con idénticos apellidos que viva. La falta de correspondencia con el sexo registral no basta para rechazarlo.</p></div>
+<div hidden class="cg-if cg-if-49"><p>Indicad expresamente que quiere conservar el nombre. Usad el modelo «conservando nombre».</p></div>
+<p><a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es" target="_blank" rel="noopener noreferrer">Buscar tribunal por municipio<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://chrysallis.org/procedimiento-de-jurisdiccion-voluntaria-para-personas-de-12-a-14/" target="_blank" rel="noopener noreferrer">Modelos judiciales de Chrysallis al pie de la página<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-pruebas">
+<h4><label><input type="checkbox" autocomplete="off"><span>Adjunta documentación o propone testigos</span></label></h4>
+<div class="cg-info"><p>Hay que mostrar que la disconformidad con el sexo inscrito se ha mantenido en el tiempo. Sirven, por ejemplo, documentos escolares o testimonios de personas adultas, incluidas amistades o familiares. No se exige un diagnóstico ni un tratamiento.</p><p>Prepara la literal de nacimiento, el padrón que acredite el domicilio, la identificación de los representantes y el DNI de la persona menor si lo tiene. Comprueba la lista del modelo elegido. <a href="https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento" target="_blank" rel="noopener noreferrer">Solicitar la literal<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-resolucion">
+<h4><label><input type="checkbox" autocomplete="off"><span>Acudid a la audiencia judicial</span></label></h4>
+<div class="cg-info"><p>El tribunal oirá a la persona menor, valorará su madurez y la estabilidad de su voluntad, y podrá pedir otras pruebas. Interviene el Ministerio Fiscal. Esperad la resolución antes de iniciar la actualización de documentos.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-2" target="_blank" rel="noopener noreferrer">Ley 15/2015, arts. 26 bis a 26 quinquies<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-testimonio">
+<h4><label><input type="checkbox" autocomplete="off"><span>Confirma que el Registro ha recibido la resolución</span></label></h4>
+<div class="cg-info"><p>Si la resolución es favorable, el tribunal enviará testimonio al Registro Civil. Pide una copia y confirma con la oficina si falta una solicitud, identificación o comparecencia para completar la inscripción. La instrucción registral contempla el testimonio de la resolución para esta edad.</p><div hidden class="cg-if cg-if-50"><p>Si todavía no tiene DNI, consulta cómo identificarla ante el Registro antes de acudir.</p></div>
+<div hidden class="cg-if cg-if-16"><p><a href="https://www.juntadeandalucia.es/justicia/citaprevia/?idCliente=4" target="_blank" rel="noopener noreferrer">Cita previa de la Junta de Andalucía<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-17"><p><a href="https://sedejudicial.aragon.es/registro-civil/" target="_blank" rel="noopener noreferrer">Oficinas y trámites de Aragón<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-44"><p><a href="https://sedejudicial.aragon.es/registro-civil/rectificacion-mencion-sexo/" target="_blank" rel="noopener noreferrer">Indicaciones de Aragón para la rectificación del sexo<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-18"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-19"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-20"><p><a href="https://www.gobiernodecanarias.org/justicia/registrocivil/Cita/index.html" target="_blank" rel="noopener noreferrer">Cita y formularios de Canarias<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba qué formulario debes preparar antes de reservar.</p></div>
+<div hidden class="cg-if cg-if-21"><p><a href="https://sedejudicial.cantabria.es/tramites-y-servicios" target="_blank" rel="noopener noreferrer">Trámites y citas de Cantabria<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba si la oficina elegida admite cita en línea. Si no aparece, consulta su teléfono en el directorio.</p></div>
+<div hidden class="cg-if cg-if-22"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-23"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-24"><p><a href="https://seujudicial.gencat.cat/es/que-cal-fer-si/vull-fer-gestions-al-registre-civil/altres-tramits/canvi-de-sexe-io-nom-llei-42023-de-28-de-febrer" target="_blank" rel="noopener noreferrer">Modelos y cita de la Generalitat de Catalunya<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-45"><p>Si no figura un modelo para su edad y trámite, consultad con la oficina antes de reservar.</p></div>
+</div>
+<div hidden class="cg-if cg-if-25"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-26"><p><a href="https://www.xustiza.gal/servizos/para-a-cidadania/rexistro-civil/cita-previa-no-rexistro-civil" target="_blank" rel="noopener noreferrer">Cita previa de la Xunta de Galicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-27"><p><a href="https://www.comunidad.madrid/justicia/cita-previa-registros-civiles" target="_blank" rel="noopener noreferrer">Citas por oficina en la Comunidad de Madrid<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>El Registro Civil Único de Madrid y el Registro Civil Central son oficinas distintas. Comprueba el nombre de la oficina, la dirección y el trámite en el justificante. Si no aparece la opción que necesitas, pregunta a la oficina antes de reservar otra categoría.</p><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Cita del Ministerio de Justicia para las oficinas disponibles<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-46"><p>Si el formulario pide los datos de quien solicita el cambio, indica los de la persona menor tal como figuran en su DNI actual. En el campo «Motivo» puedes escribir <strong>Rectificación registral del sexo y cambio de nombre de una persona de 14 o 15 años (Ley 4/2023)</strong>. Guarda el justificante y confirma si la cita es para entregar el escrito o también para comparecer.</p></div>
+</div>
+<div hidden class="cg-if cg-if-28"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-29"><p><a href="https://www.navarra.es/es/tramites/on/-/line/cita-previa-para-las-oficinas-del-registro-civil-en-navarra" target="_blank" rel="noopener noreferrer">Cita previa de Navarra<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-30"><div hidden class="cg-if cg-if-47"><p><a href="https://www.justizia.eus/registro-civil-cita-previa/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Cita previa en Euskadi<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-44"><p>Para la primera comparecencia, pide cita por correo electrónico en la dirección de la oficina elegida. <a href="https://www.justizia.eus/comparecencia-inicial-rectificacion-registral-sexo-acuerdo-ley-4-2023/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Correos oficiales de JustiziaEus<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-31"><p><a href="https://www.larioja.org/registro-civil/es" target="_blank" rel="noopener noreferrer">Oficinas y citas en La Rioja<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-32"><p><a href="https://registrocivil.gva.es/es/cita-previa" target="_blank" rel="noopener noreferrer">Cita previa de la Generalitat Valenciana<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-33"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-34"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-35"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<p><a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es&amp;tipo=RC" target="_blank" rel="noopener noreferrer">Localizar el Registro Civil<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se" target="_blank" rel="noopener noreferrer">Documentación registral<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-44"><section class="cg-task" id="cg-modelo-sexo">
+<h4><label><input type="checkbox" autocomplete="off"><span>Prepara la solicitud de rectificación del sexo</span></label></h4>
+<div class="cg-info"><div hidden class="cg-if cg-if-39"><p>A los 14 o 15 años la persona menor solicita el cambio con asistencia de sus representantes legales. Deben acompañarla en el procedimiento.</p><p><a href="https://chrysallis.org/wp-content/uploads/2023/06/Modelo-solicitud-rectificacion-sexo-registral-14-a-16-Instruccion.pdf" target="_blank" rel="noopener noreferrer">Modelo de Chrysallis para 14 y 15 años (PDF)<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-43"><p>A los 16 o 17 años la persona interesada solicita y firma el cambio por sí misma. Puede ir acompañada si lo desea.</p><p><a href="https://chrysallis.org/wp-content/uploads/2023/06/Modelo-solicitud-rectificacion-sexo-registral-mayor-16-Instruccion.pdf" target="_blank" rel="noopener noreferrer">Modelo de Chrysallis para 16 y 17 años (PDF)<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-40"><p>Incluye el nuevo nombre en la misma solicitud. No necesitáis abrir un expediente separado de cambio de nombre.</p><p><strong>Elección del nombre.</strong> Se admiten hasta dos nombres simples o uno compuesto. Debe respetar la dignidad, evitar confusiones de identidad y no repetir el de un hermano o hermana con idénticos apellidos que viva. La falta de correspondencia con el sexo registral no basta para rechazarlo.</p></div>
+<div hidden class="cg-if cg-if-49"><p>Indica que quiere conservar su nombre actual, siempre que respete los límites legales. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a51" target="_blank" rel="noopener noreferrer">Artículo 51 de la Ley del Registro Civil<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<ul><li>Escrito con los datos de identidad y la petición.</li><li>DNI de la persona solicitante.<div hidden class="cg-if cg-if-39">También los documentos de identidad de quienes la asisten.</div>
+</li><li>Certificación literal de nacimiento, salvo que la oficina la pueda obtener. <a href="https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento" target="_blank" rel="noopener noreferrer">Pedir certificado<span aria-hidden="true" class="cg-ext">↗</span></a></li></ul><div hidden class="cg-if cg-if-50"><p class="cg-note">La instrucción pide DNI. Si aún no lo tiene, consulta con el Registro y la Policía cómo obtenerlo antes de presentar la solicitud. A partir de 14 años es obligatorio para residentes españoles. <a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/documentacion-necesaria-para-su-tramitacion/" target="_blank" rel="noopener noreferrer">Primer DNI<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<p>No se exige empadronamiento, informe médico o psicológico ni tratamiento. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se" target="_blank" rel="noopener noreferrer">Documentación según la instrucción segunda<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-cita">
+<h4><label><input type="checkbox" autocomplete="off"><span>Elige la oficina y presenta la solicitud</span></label></h4>
+<div class="cg-info"><p>Podéis acudir a cualquier oficina del Registro Civil. La que reciba la solicitud tramitará el expediente. Elegid una a la que sea fácil volver. El escrito se puede entregar en persona o por correo certificado. Conservad el justificante.</p><div hidden class="cg-if cg-if-16"><p><a href="https://www.juntadeandalucia.es/justicia/citaprevia/?idCliente=4" target="_blank" rel="noopener noreferrer">Cita previa de la Junta de Andalucía<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-17"><p><a href="https://sedejudicial.aragon.es/registro-civil/" target="_blank" rel="noopener noreferrer">Oficinas y trámites de Aragón<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-44"><p><a href="https://sedejudicial.aragon.es/registro-civil/rectificacion-mencion-sexo/" target="_blank" rel="noopener noreferrer">Indicaciones de Aragón para la rectificación del sexo<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-18"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-19"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-20"><p><a href="https://www.gobiernodecanarias.org/justicia/registrocivil/Cita/index.html" target="_blank" rel="noopener noreferrer">Cita y formularios de Canarias<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba qué formulario debes preparar antes de reservar.</p></div>
+<div hidden class="cg-if cg-if-21"><p><a href="https://sedejudicial.cantabria.es/tramites-y-servicios" target="_blank" rel="noopener noreferrer">Trámites y citas de Cantabria<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>Comprueba si la oficina elegida admite cita en línea. Si no aparece, consulta su teléfono en el directorio.</p></div>
+<div hidden class="cg-if cg-if-22"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-23"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-24"><p><a href="https://seujudicial.gencat.cat/es/que-cal-fer-si/vull-fer-gestions-al-registre-civil/altres-tramits/canvi-de-sexe-io-nom-llei-42023-de-28-de-febrer" target="_blank" rel="noopener noreferrer">Modelos y cita de la Generalitat de Catalunya<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-45"><p>Si no figura un modelo para su edad y trámite, consultad con la oficina antes de reservar.</p></div>
+</div>
+<div hidden class="cg-if cg-if-25"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-26"><p><a href="https://www.xustiza.gal/servizos/para-a-cidadania/rexistro-civil/cita-previa-no-rexistro-civil" target="_blank" rel="noopener noreferrer">Cita previa de la Xunta de Galicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-27"><p><a href="https://www.comunidad.madrid/justicia/cita-previa-registros-civiles" target="_blank" rel="noopener noreferrer">Citas por oficina en la Comunidad de Madrid<span aria-hidden="true" class="cg-ext">↗</span></a></p><p>El Registro Civil Único de Madrid y el Registro Civil Central son oficinas distintas. Comprueba el nombre de la oficina, la dirección y el trámite en el justificante. Si no aparece la opción que necesitas, pregunta a la oficina antes de reservar otra categoría.</p><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Cita del Ministerio de Justicia para las oficinas disponibles<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-46"><p>Si el formulario pide los datos de quien solicita el cambio, indica los de la persona menor tal como figuran en su DNI actual. En el campo «Motivo» puedes escribir <strong>Rectificación registral del sexo y cambio de nombre de una persona de 14 o 15 años (Ley 4/2023)</strong>. Guarda el justificante y confirma si la cita es para entregar el escrito o también para comparecer.</p></div>
+</div>
+<div hidden class="cg-if cg-if-28"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-29"><p><a href="https://www.navarra.es/es/tramites/on/-/line/cita-previa-para-las-oficinas-del-registro-civil-en-navarra" target="_blank" rel="noopener noreferrer">Cita previa de Navarra<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-30"><div hidden class="cg-if cg-if-47"><p><a href="https://www.justizia.eus/registro-civil-cita-previa/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Cita previa en Euskadi<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-44"><p>Para la primera comparecencia, pide cita por correo electrónico en la dirección de la oficina elegida. <a href="https://www.justizia.eus/comparecencia-inicial-rectificacion-registral-sexo-acuerdo-ley-4-2023/webjus00-contentgen/es/" target="_blank" rel="noopener noreferrer">Correos oficiales de JustiziaEus<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div>
+<div hidden class="cg-if cg-if-31"><p><a href="https://www.larioja.org/registro-civil/es" target="_blank" rel="noopener noreferrer">Oficinas y citas en La Rioja<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-32"><p><a href="https://registrocivil.gva.es/es/cita-previa" target="_blank" rel="noopener noreferrer">Cita previa de la Generalitat Valenciana<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-33"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-34"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-35"><p><a href="https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil" target="_blank" rel="noopener noreferrer">Consultar cita en la sede de Justicia<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<p>Buscad «Rectificación de la mención registral del sexo». Si no aparece, contactad con la oficina para saber cómo presentarla. <a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es&amp;tipo=RC" target="_blank" rel="noopener noreferrer">Localizar el Registro Civil<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-primera">
+<h4><label><input type="checkbox" autocomplete="off"><span>Acude a la primera comparecencia</span></label></h4>
+<div class="cg-info"><p>La persona menor expresa su voluntad en privado. Deben dirigirse a ella por el nombre solicitado y explicarle los efectos del cambio, la reversión y los apoyos disponibles. Antes de firmar, revisad el nombre y la petición en el acta.</p><p>Si el modelo menciona el «traslado total del folio registral», preguntad si procede. Es opcional y solo se aplica cuando la inscripción de nacimiento se rige por la Ley de 1957. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#te" target="_blank" rel="noopener noreferrer">Instrucción tercera<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-segunda">
+<h4><label><input type="checkbox" autocomplete="off"><span>Vuelve para ratificar la solicitud</span></label></h4>
+<div class="cg-info"><p>El Registro debe volver a citar a la persona solicitante en un máximo de <strong>tres meses desde la primera comparecencia</strong>. Tras ratificar, el plazo para resolver es de <strong>un mes desde la segunda</strong>. Estos plazos no incluyen la espera para la primera cita ni garantizan la fecha de inscripción.</p></div></section></div>
+<p class="cg-note">Si falta documentación o hay una denegación, pide la decisión por escrito y guarda la fecha de notificación. Comprueba cuanto antes la vía y el plazo para recurrir. Una queja no sustituye al recurso.</p></div>
+<div hidden class="cg-if cg-if-12"><div hidden class="cg-if cg-if-36"><div class="cg-call"><strong>Antes de pedir cita, confirma quién puede actuar.</strong> El silencio de la otra persona no equivale por sí solo a una autorización.</div><section class="cg-task" id="cg-revisar">
+<h4><label><input type="checkbox" autocomplete="off"><span>Reúne la documentación familiar</span></label></h4>
+<div class="cg-info"><p>Busca la resolución vigente, el convenio aprobado o el título de tutela. Revisa quién tiene la facultad de decidir sobre este trámite. La custodia exclusiva por sí sola no basta para saberlo.</p></div></section><section class="cg-task" id="cg-aclarar">
+<h4><label><input type="checkbox" autocomplete="off"><span>Consulta cómo acreditar la representación</span></label></h4>
+<div class="cg-info"><p>Explica si falta una respuesta, hay una imposibilidad de contacto o no se conoce el paradero. Pide orientación jurídica para saber si puedes actuar, si hace falta una resolución o si hay un conflicto que deba resolverse. No presentes una firma en nombre de otra persona.</p><p><strong>Si hay violencia, riesgo o una prohibición de contacto,</strong> no intentes negociar ni localizar a la otra persona por tu cuenta. Pide ayuda jurídica por un canal seguro.</p></div></section></div>
+<div hidden class="cg-if cg-if-37"><div class="cg-call"><strong>Una sola firma puede no bastar.</strong> Si la patria potestad es compartida y hay oposición, no cuentes con que el Registro tramite el cambio de nombre a petición de un solo progenitor.</div><section class="cg-task" id="cg-facultad">
+<h4><label><input type="checkbox" autocomplete="off"><span>Comprueba si ya existe una decisión judicial</span></label></h4>
+<div class="cg-info"><p>Revisa la sentencia y el convenio aprobado. Busca si se atribuyó a una persona el ejercicio de la patria potestad o la decisión sobre este cambio concreto. La custodia exclusiva no lo demuestra por sí sola.</p></div></section><section class="cg-task" id="cg-desacuerdo">
+<h4><label><input type="checkbox" autocomplete="off"><span>Pide orientación sobre el desacuerdo</span></label></h4>
+<div class="cg-info"><p>En el régimen común, cualquiera de los progenitores puede pedir al tribunal que atribuya a uno la facultad de decidir sobre este asunto. Escuchará a ambos y a la persona menor si tiene suficiente madurez y, en todo caso, a partir de los 12. <strong>No se puede anticipar a quién atribuirá la decisión</strong> ni garantizar el cambio.</p><p>Antes de iniciar el expediente, consulta si hay que acreditar una negociación previa, qué derecho civil se aplica y si debe intervenir el tribunal que ya dictó las medidas familiares. Si se trata de una tutela, pide que revisen el nombramiento.</p><p><strong>Si hay violencia, riesgo o una prohibición de contacto,</strong> no intentes negociar ni localizar a la otra persona por tu cuenta. Pide ayuda jurídica por un canal seguro.</p><p><a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es" target="_blank" rel="noopener noreferrer">Buscar tribunal por municipio<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art156" target="_blank" rel="noopener noreferrer">Código Civil, art. 156<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a86" target="_blank" rel="noopener noreferrer">Ley 15/2015, art. 86<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#a5" target="_blank" rel="noopener noreferrer">Ley Orgánica 1/2025, art. 5<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-41"><div class="cg-call"><strong>El primer paso es pedir un defensor judicial.</strong> Cuando hay desacuerdo, la ley prevé que una persona designada judicialmente asista a la persona menor. El nombramiento no garantiza que se apruebe la rectificación.</div><section class="cg-task" id="cg-defensor">
+<h4><label><input type="checkbox" autocomplete="off"><span>Consulta dónde solicitar el nombramiento</span></label></h4>
+<div class="cg-info"><p>Puede promoverlo la propia persona menor o alguien que actúe en su interés. Dirígete al Tribunal de Instancia del domicilio de la persona menor o, en su defecto, al de su residencia. Si el asunto ya está en un tribunal, consulta allí. Para este nombramiento no es obligatorio contar con abogado ni procurador. Explica qué quiere la persona menor, cuál es el desacuerdo y qué asistencia necesita. Prepara la documentación familiar y las resoluciones vigentes.</p><p><strong>Si hay violencia, riesgo o una prohibición de contacto,</strong> no intentes negociar ni localizar a la otra persona por tu cuenta. Pide ayuda jurídica por un canal seguro.</p><p><a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es" target="_blank" rel="noopener noreferrer">Buscar tribunal por municipio<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a28" target="_blank" rel="noopener noreferrer">Ley 15/2015, art. 28<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-alcance">
+<h4><label><input type="checkbox" autocomplete="off"><span>Comprueba qué permite la resolución</span></label></h4>
+<div class="cg-info"><div hidden class="cg-if cg-if-38"><p>Con la asistencia acordada, a los 12 o 13 años hace falta además la aprobación judicial de la rectificación. El nombramiento por sí solo no cambia la inscripción. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3" target="_blank" rel="noopener noreferrer">Art. 26 ter<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-39"><p>A los 14 o 15 años la persona menor podrá presentar su solicitud en el Registro Civil con la asistencia que se haya acordado. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-5" target="_blank" rel="noopener noreferrer">Ley 4/2023, art. 43<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-40"><p>Si hay acuerdo solo para el nombre y la persona menor quiere cambiarlo por separado, vuelve a la primera pregunta y selecciona «Solo el nombre».</p></div>
+</div></section></div>
+<section class="cg-task" id="cg-consulta">
+<h4><label><input type="checkbox" autocomplete="off"><span>Prepara la consulta antes de seguir</span></label></h4>
+<div class="cg-info"><p>Pregunta qué documento acredita quién puede intervenir y con qué alcance. Cuando lo sepas, vuelve a esta guía. Si se ha nombrado un defensor, sigue el alcance de su nombramiento y consulta cómo adaptar los modelos.</p><p>Puedes escribir a <a href="mailto:legal@chrysallis.org" target="_blank" rel="noopener noreferrer">legal@chrysallis.org<span aria-hidden="true" class="cg-ext">↗</span></a>. En el primer mensaje evita nombres, DNI e informes.</p></div></section></div>
+<div hidden class="cg-if cg-if-9"><div class="cg-call"><strong>Antes de los 12 años no hay una vía ordinaria para rectificar el sexo registral por la Ley 4/2023.</strong> El acuerdo de la familia no elimina este límite.</div><section class="cg-task" id="cg-opciones">
+<h4><label><input type="checkbox" autocomplete="off"><span>Hablad de lo que quiere hacer ahora</span></label></h4>
+<div class="cg-info"><p>Puede conservar su nombre. Si quiere cambiarlo por separado, vuelve al inicio y elige «Solo el nombre». También podéis preguntar en el centro educativo y en el de salud qué opciones hay para usar el nombre elegido antes de la inscripción.</p></div></section><section class="cg-task" id="cg-luego">
+<h4><label><input type="checkbox" autocomplete="off"><span>Revisad la vía cuando cumpla años</span></label></h4>
+<div class="cg-info"><p>Con 12 o 13 años puede pedir aprobación judicial. Con 14 o 15 puede acudir al Registro con asistencia. Si hay desacuerdo en esas edades, la ley prevé un defensor judicial. Desde los 16 puede solicitar la rectificación por sí misma. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-5" target="_blank" rel="noopener noreferrer">Ver art. 43<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-8"><div class="cg-call"><strong>Confirma la nacionalidad antes de elegir la vía.</strong> El lugar de nacimiento o el empadronamiento por sí solos no la determinan.</div><section class="cg-task" id="cg-nacionalidad">
+<h4><label><input type="checkbox" autocomplete="off"><span>Consulta la documentación y el Registro Civil</span></label></h4>
+<div class="cg-info"><p>Revisa si tiene nacionalidad española, incluida la doble nacionalidad. Si hay dudas, pide orientación sobre cómo acreditarla y vuelve a la guía con la respuesta.</p><p><a href="https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?apartado=buscadorGeneral&amp;lang=es_es&amp;tipo=RC" target="_blank" rel="noopener noreferrer">Localizar el Registro Civil<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-7"><div class="cg-call"><strong>La vía ordinaria española puede no corresponderos.</strong> Conviene revisar la nacionalidad, el país de inscripción y los documentos que queréis modificar antes de pedir cita.</div><section class="cg-task" id="cg-origen">
+<h4><label><input type="checkbox" autocomplete="off"><span>Aclara qué cambio se ha inscrito y dónde</span></label></h4>
+<div class="cg-info"><p>Si ya se rectificaron los datos en el país de origen y la situación administrativa en España es regular, pide a cada autoridad española que adapte los documentos que ha expedido. Comprueba los requisitos de cada documento.</p><p>Si el cambio aún está pendiente, consulta con un servicio jurídico especializado en extranjería. Si hay asilo o riesgo de persecución, asesórate antes de contactar con el consulado.</p></div></section><section class="cg-task" id="cg-extranjeria">
+<h4><label><input type="checkbox" autocomplete="off"><span>Pregunta por la adaptación de documentos españoles</span></label></h4>
+<div class="cg-info"><p>Si se acredita que es imposible de hecho o de derecho rectificar el sexo en el país de origen y se reúnen los demás requisitos, el art. 50 permite solicitar la adecuación del sexo y, en su caso, del nombre ante la autoridad que expide el documento. Para un cambio solo de nombre, pide que estudien la vía aplicable por separado.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-2" target="_blank" rel="noopener noreferrer">Ley 4/2023, art. 50<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="mailto:legal@chrysallis.org" target="_blank" rel="noopener noreferrer">legal@chrysallis.org<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-11"><h3 class="cg-phase">Documentos y servicios</h3><section class="cg-task" id="cg-inscripcion">
+<h4><label><input type="checkbox" autocomplete="off"><span>Comprueba la inscripción y pide el certificado</span></label></h4>
+<div class="cg-info"><p>Verifica que los datos ya figuran corregidos en el Registro Civil. Para el DNI pide un certificado actualizado que refleje el cambio, indicando para qué lo necesitas.</p><p>En la sede de Justicia, usa la solicitud general de certificado de nacimiento para otra persona o para un fin concreto. La opción de un solo clic sirve para el certificado propio. <a href="https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento" target="_blank" rel="noopener noreferrer">Solicitar certificado de nacimiento<span aria-hidden="true" class="cg-ext">↗</span></a></p><div hidden class="cg-if cg-if-48"><p>Tras la inscripción, la documentación debe recoger el nuevo nombre aunque no cambie el sexo registral. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3" target="_blank" rel="noopener noreferrer">Ley 4/2023, art. 51<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-52"><p>La rectificación tiene efectos desde su inscripción. Se puede pedir la reexpedición de documentos, títulos y certificados. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-11" target="_blank" rel="noopener noreferrer">Ley 4/2023, art. 49<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div></section><div hidden class="cg-if cg-if-53"><section class="cg-task" id="cg-renovacion">
+<h4><label><input type="checkbox" autocomplete="off"><span>Renueva el DNI por variación de datos</span></label></h4>
+<div class="cg-info"><p>No esperéis a que caduque. Preparad el DNI anterior, una fotografía reciente en color de 32 × 26 mm sobre fondo blanco y un certificado del Registro Civil que acredite el cambio, expedido como máximo seis meses antes de la cita.</p><p>El número se mantiene. La renovación por cambio de datos es gratuita si el DNI está vigente. <a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/tasas/dni/index.html" target="_blank" rel="noopener noreferrer">Consultar tasas<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+<div hidden class="cg-if cg-if-50"><section class="cg-task" id="cg-primero">
+<h4><label><input type="checkbox" autocomplete="off"><span>Prepara el primer DNI</span></label></h4>
+<div class="cg-info"><div hidden class="cg-if cg-if-54"><p>Antes de los 14 años es voluntario. Si preferís esperar, podéis continuar con las demás comprobaciones.</p></div>
+<div hidden class="cg-if cg-if-55"><p>Desde los 14 años es obligatorio para las personas españolas residentes en España. Si sigue pendiente, tramitadlo cuanto antes.</p></div>
+<p>Llevad una fotografía reciente en color de 32 × 26 mm sobre fondo blanco. Confirmad si la Policía puede consultar el Registro y el padrón. Si no puede, preparad la certificación literal específica para primer DNI (máximo seis meses) y un volante o certificado de empadronamiento (máximo tres meses). Si obtuvo el primer DNI mientras se resolvía el expediente, vuelve a la guía y selecciona «El cambio ya está inscrito» y «Sí, ya tiene».</p></div></section></div>
+<section class="cg-task" id="cg-policia">
+<h4><label><input type="checkbox" autocomplete="off"><span>Acudid a la cita de la Policía</span></label></h4>
+<div class="cg-info"><p>La persona menor debe acudir en persona, también con 16 o 17 años. Debe acompañarla quien ejerza la patria potestad o tutela, o una persona apoderada. Llevad la identificación y la acreditación correspondiente.</p><div hidden class="cg-if cg-if-56"><p>Si está emancipada o nadie puede acompañarla con esa facultad, consultad con la unidad de documentación y pedid asesoramiento antes de la cita.</p></div>
+<p><a href="https://www.citapreviadnie.es/" target="_blank" rel="noopener noreferrer">Cita para DNI o pasaporte<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/documentacion-necesaria-para-su-tramitacion/" target="_blank" rel="noopener noreferrer">Requisitos de Interior<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-tgss">
+<h4><label><input type="checkbox" autocomplete="off"><span>Revisa los datos de afiliación en la TGSS</span></label></h4>
+<div class="cg-info"><p>Si ya tiene número de la Seguridad Social y siguen los datos antiguos, solicita una variación de datos en la Tesorería General. En el modelo TA.1, marca «Variación de datos» y explica el cambio en el apartado 2.1. Rellena los apartados 1.1, 1.3, 1.4 y 1.5 con el mismo número de la Seguridad Social. Si ha cambiado el sexo, completa también el 1.2. Adjunta el documento de identidad actualizado. Si no tiene DNI ni pasaporte, pregunta cómo acreditar su identidad.</p><p><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/Afiliacion/10817/31190/572/?changeLanguage=es" target="_blank" rel="noopener noreferrer">Modelo TA.1 de la Seguridad Social<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-inss">
+<h4><label><input type="checkbox" autocomplete="off"><span>Comprueba la asistencia sanitaria en el INSS</span></label></h4>
+<div class="cg-info"><p>Si figura como beneficiaria, pide a la persona titular que compruebe los datos. Si aún son incorrectos, consulta al Instituto Nacional de la Seguridad Social para rectificarlos. No hace falta solicitar una nueva alta solo para corregir estos datos.</p><p>Si figura como beneficiaria y ya tiene DNI pero aún no consta en el INSS, la persona titular puede comunicarlo antes de los 14 años y debe hacerlo a partir de esa edad. Esa comunicación solo añade el DNI. La corrección del nombre o del sexo se pide aparte. <a href="https://www.seg-social.es/wps/portal/wss/internet/HerramientasWeb/8ab57381-fb6f-4b5e-a081-1d0832c94107/inss_as21" target="_blank" rel="noopener noreferrer">Cómo comunicar el DNI<span aria-hidden="true" class="cg-ext">↗</span></a> · <a href="https://www.seg-social.es/wps/portal/wss/internet/OficinaSeguridadSocial" target="_blank" rel="noopener noreferrer">Oficinas y citas<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section><section class="cg-task" id="cg-tarjeta">
+<h4><label><input type="checkbox" autocomplete="off"><span>Pide la actualización de la tarjeta sanitaria</span></label></h4>
+<div class="cg-info"><p>En administración del centro de salud, pide que revisen la ficha y emitan otra tarjeta si procede. Ten a mano la actual, el DNI actualizado si lo tiene y la certificación registral. Comprueba también las citas pendientes y las recetas.</p><div hidden class="cg-if cg-if-27"><p>En Madrid, elige «Modificación de datos» y acredita la representación o el vínculo familiar si haces el trámite en su nombre. El anexo I se reserva para un nombre distinto del inscrito. Si la inscripción ya recoge el nuevo nombre, pide que la tarjeta coincida con ella.</p><p><a href="https://sede.comunidad.madrid/prestacion-social/tarjeta-sanitaria" target="_blank" rel="noopener noreferrer">Modificar datos de la tarjeta sanitaria en Madrid<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-16"><p>Servicio Andaluz de Salud (SAS). <a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ciudadania/consulta-y-cambio-de-datos-personales" target="_blank" rel="noopener noreferrer">Cambio de datos personales<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-17"><p>Servicio Aragonés de Salud (SALUD). <a href="https://www.saludinforma.es/portalsi/web/salud/servicios-prestaciones/derecho-tarjeta/tarjeta-sanitaria-en-aragon" target="_blank" rel="noopener noreferrer">Tarjeta sanitaria en Aragón<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-18"><p>Servicio de Salud del Principado de Asturias (SESPA). <a href="https://www.astursalud.es/noticias/-/noticias/obtencion-de-la-tarjeta-sanitaria-individu-3" target="_blank" rel="noopener noreferrer">Trámites de la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-19"><p>Servicio de Salud de las Islas Baleares (IB-SALUT). <a href="https://www.ibsalut.es/es/tramites/tramites-usuarios/tarjeta-sanitaria-individual" target="_blank" rel="noopener noreferrer">Actualizar la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-20"><p>Servicio Canario de la Salud (SCS). <a href="https://www3.gobiernodecanarias.org/sanidad/scs/contenidoGenerico.jsp?idCarpeta=0a97c0ca-4bc2-11ee-aac4-1da46e630abe&amp;idDocument=9090ca1f-a9bb-11de-ae50-15aa3b9230b7" target="_blank" rel="noopener noreferrer">Información sobre la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-21"><p>Servicio Cántabro de Salud (SCS). <a href="https://www.scsalud.es/tarjeta-sanitaria-faq" target="_blank" rel="noopener noreferrer">Preguntas sobre la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-22"><p>Servicio de Salud de Castilla-La Mancha (SESCAM). <a href="https://sanidad.castillalamancha.es/ciudadanos/tarjetasanitaria/informacion/como-conseguir-la-tarjeta-sanitaria" target="_blank" rel="noopener noreferrer">Obtención y modificación de la tarjeta<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-23"><p>Sanidad de Castilla y León (SACYL). <a href="https://www.saludcastillayleon.es/ciudadanos/es/serviciosonline/tarjeta-sanitaria/informacion-procedimiento" target="_blank" rel="noopener noreferrer">Trámites y formularios de la tarjeta<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-24"><p>Servei Català de la Salut (CatSalut). <a href="https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/la-tsi/gestions-relacionades-tsi-dades-personals/index.html" target="_blank" rel="noopener noreferrer">Datos personales de la TSI (en catalán)<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-25"><p>Servicio Extremeño de Salud (SES). <a href="https://saludextremadura.ses.es/web/preguntas-frecuentes.html" target="_blank" rel="noopener noreferrer">Preguntas frecuentes sobre salud y tarjeta<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-26"><p>Servizo Galego de Saúde (SERGAS). <a href="https://www.sergas.gal/Tarxeta-sanitaria?idioma=es" target="_blank" rel="noopener noreferrer">Trámites de la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-27"><p>Servicio Madrileño de Salud (SERMAS). <a href="https://www.comunidad.madrid/salud/tarjeta-sanitaria" target="_blank" rel="noopener noreferrer">Tarjeta sanitaria y actualización de datos<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-28"><p>Servicio Murciano de Salud (SMS). <a href="https://sac.carm.es/momentos-vitales/necesito-asistencia-sanitaria" target="_blank" rel="noopener noreferrer">Tarjeta sanitaria y centro de salud<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-29"><p>Servicio Navarro de Salud (Osasunbidea). <a href="https://www.navarra.es/es/tramites/on/-/line/Solicitud-de-la-tarjeta-individual-sanitaria-TIS" target="_blank" rel="noopener noreferrer">Tarjeta sanitaria y puntos de atención<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-30"><p>Servicio Vasco de Salud (Osakidetza). <a href="https://www.euskadi.eus/informacion/tarjeta-individual-sanitaria/web01-a2inform/es/" target="_blank" rel="noopener noreferrer">Modificar los datos de la TIS<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-31"><p>Servicio Riojano de Salud (SERIS). <a href="https://www.riojasalud.es/ciudadanos/informacion/tarjeta-sanitaria" target="_blank" rel="noopener noreferrer">Información sobre la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-32"><p>Conselleria de Sanidad. <a href="https://www.san.gva.es/es/web/tarjeta-sanitaria/preguntas-frecuentes" target="_blank" rel="noopener noreferrer">Preguntas sobre la tarjeta SIP<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-33"><p>Instituto Nacional de Gestión Sanitaria (INGESA). <a href="https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios" target="_blank" rel="noopener noreferrer">Centros de salud de Ceuta<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-34"><p>Instituto Nacional de Gestión Sanitaria (INGESA). <a href="https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios" target="_blank" rel="noopener noreferrer">Centros de salud de Melilla<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+<div hidden class="cg-if cg-if-35"><p>Sistema Nacional de Salud. <a href="https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm" target="_blank" rel="noopener noreferrer">Información sobre la tarjeta sanitaria<span aria-hidden="true" class="cg-ext">↗</span></a></p></div>
+</div></section><section class="cg-task" id="cg-colegio">
+<h4><label><input type="checkbox" autocomplete="off"><span>Revisa el centro educativo y otros registros</span></label></h4>
+<div class="cg-info"><p>Acordad con la persona menor cómo comunicar el cambio con discreción. En secretaría, pedid revisar el expediente, listas, correo, aula virtual, títulos y certificados. Indicad que no se difunda el nombre anterior.</p><p>Según corresponda, comprobad también el padrón municipal, Hacienda, transporte, actividades, seguros y banco. Preguntad qué justificante necesitan antes de enviar documentos.</p></div></section><section class="cg-task" id="cg-pasaporte">
+<h4><label><input type="checkbox" autocomplete="off"><span>Actualiza el pasaporte si lo necesita</span></label></h4>
+<div class="cg-info"><p><strong>El pasaporte tiene una regla propia, también a los 16 y 17 años.</strong> Si está sujeta a patria potestad o tutela, hace falta el consentimiento expreso de todas las personas que la ejerzan. Se puede prestar por separado. Si falta, se requiere autorización judicial.</p><div hidden class="cg-if cg-if-57"><p>Comprueba que la facultad de decidir en solitario alcanza también al pasaporte.</p></div>
+<div hidden class="cg-if cg-if-56"><p>Que la inscripción se haya obtenido no resuelve por sí solo el desacuerdo sobre el pasaporte. Consulta este punto antes de organizar viajes.</p></div>
+<p>La persona menor debe acudir. Llevad el DNI actualizado, el pasaporte vigente si lo tiene, la identificación de quienes consienten y la prueba de filiación o tutela. Llevad una fotografía salvo si el DNI se expidió o renovó ese día. Si es menor de 14 años y no tiene DNI, consulta cómo pedir la literal específica para pasaporte.</p><p><a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/procedimiento-de-expedicion/index.html" target="_blank" rel="noopener noreferrer">Requisitos para el pasaporte<span aria-hidden="true" class="cg-ext">↗</span></a></p></div></section></div>
+
+<div class="cg-contact"><strong>¿Necesitáis ayuda?</strong> Para una consulta individual, escribid a <a href="mailto:legal@chrysallis.org" target="_blank" rel="noopener noreferrer">legal@chrysallis.org<span aria-hidden="true" class="cg-ext">↗</span></a> sin adjuntar documentación personal de entrada.</div>
+<p class="cg-fine">Borrador para revisión · 27/12/2026. Orientación general para España. Confirmad el procedimiento en la oficina que corresponda.</p>
+<div class="cg-action cg-js"><button type="button" class="cg-link" data-edit><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Revisar respuestas</button><button type="button" class="cg-btn" data-print><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H2v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8h-4M6 14h12v8H6zM17 11h1"/></svg> Imprimir o guardar PDF</button></div>
+</section></div>
+</div>
+<div class="cg-base"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg> La guía no guarda ni envía tus respuestas.</span>
+<button type="reset" class="cg-link cg-reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg> Empezar de nuevo</button></div>
+</form>
+<footer class="cg-foot"><details class="cg-sources"><summary>Alcance y fuentes</summary>
+<p>Orientación para familias de personas trans menores de 18 años en España. Parte de la voluntad de la persona menor y cubre una primera solicitud o los trámites posteriores. Si hay una reversión, un expediente anterior pendiente, una tutela compleja o residencia en el extranjero, pide asesoramiento individual. Para recuperar la mención anterior han de transcurrir seis meses desde la inscripción. Una nueva rectificación después de esa reversión exige aprobación judicial (art. 47).</p>
+<p>El trámite se rige por la normativa estatal. El derecho civil aplicable a la familia puede variar. La provincia sirve para localizar oficinas y servicios de salud. La disponibilidad de citas y formularios cambia según la oficina.</p>
+<ul><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-5" target="_blank" rel="noopener noreferrer">Ley 4/2023, arts. 43 a 51<span aria-hidden="true" class="cg-ext">↗</span></a> · Edad, procedimiento y documentos</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287" target="_blank" rel="noopener noreferrer">Instrucción de 26 de mayo de 2023<span aria-hidden="true" class="cg-ext">↗</span></a> · Criterios del Registro Civil</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a20" target="_blank" rel="noopener noreferrer">Ley del Registro Civil, arts. 20, 51, 52 y 57<span aria-hidden="true" class="cg-ext">↗</span></a> · Presentación y nombre</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-2" target="_blank" rel="noopener noreferrer">Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86<span aria-hidden="true" class="cg-ext">↗</span></a> · Vía judicial</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art156" target="_blank" rel="noopener noreferrer">Código Civil, arts. 156, 235 y 236<span aria-hidden="true" class="cg-ext">↗</span></a> · Familia y representación</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#a5" target="_blank" rel="noopener noreferrer">Ley Orgánica 1/2025, arts. 4 y 5<span aria-hidden="true" class="cg-ext">↗</span></a> · Negociación previa y excepciones</li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6601#a6" target="_blank" rel="noopener noreferrer">Real Decreto 255/2025, arts. 4, 6 y 8<span aria-hidden="true" class="cg-ext">↗</span></a> · DNI</li><li><a href="https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/" target="_blank" rel="noopener noreferrer">Chrysallis, modelos de rectificación registral<span aria-hidden="true" class="cg-ext">↗</span></a></li><li><a href="https://chrysallis.org/procedimiento-de-cambio-de-nombre/" target="_blank" rel="noopener noreferrer">Chrysallis, solicitudes de cambio de nombre<span aria-hidden="true" class="cg-ext">↗</span></a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-13978#a4" target="_blank" rel="noopener noreferrer">Real Decreto 896/2003, art. 4<span aria-hidden="true" class="cg-ext">↗</span></a> · Pasaporte</li></ul>
+<p>Información consultada el 27 de diciembre de 2026. Prototipo independiente pendiente de revisión jurídica. Empezamos por Madrid. Las demás rutas son preliminares.</p></details><details class="cg-feedback"><summary>Notas para la revisión</summary>
+<p>Probamos la guía con casos ficticios. Para proponer una mejora al equipo, copia esta ficha en vuestro canal habitual. No incluyas datos de menores, documentos ni capturas con información personal.</p>
+<div class="cg-template">Guía v0.1 · Paso o título del apartado<br>Caso ficticio probado<br>Qué aparece y qué debería aparecer<br>Fuente o enlace, si lo hay</div>
+<button type="button" class="cg-js cg-link" data-copy>Copiar ficha en blanco</button><span class="cg-copymsg" role="status"></span></details>
+<div class="cg-help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></svg><a href="https://chrysallis.org/contacto_chrysallis_familias_menores_trans/" target="_blank" rel="noopener noreferrer">Contacto de Chrysallis<span aria-hidden="true" class="cg-ext">↗</span></a></div></footer>
+</div></div></main><script>
+/* Navegación opcional. El contenido y las decisiones también funcionan sin JS. */
+(function () {
+  'use strict';
+  function iniciar() {
+    const root = document.getElementById('ch-guia');
+    if (!root || root.classList.contains('cg-active') || !window.CSS ||
+        !CSS.supports('selector(:has(input:checked))')) return;
+    const one = selector => root.querySelector(selector);
+    const all = selector => Array.from(root.querySelectorAll(selector));
+    const form = one('form');
+    const pages = all('.cg-page');
+    const plan = one('.cg-plan');
+    const error = one('.cg-error');
+    const visible = el => el.getClientRects().length > 0;
+    if (!form || pages.length !== 4 || !plan || !one('[data-next]') ||
+        !one('#cg-nombre') || !one('#cg-prov') || !visible(pages[0])) return;
+    let pos = 0;
+    function show(i, focus = true) {
+      pos = i;
+      if (i !== pages.length) root.classList.remove('cg-demo');
+      const end = pos === pages.length;
+      root.classList.toggle('cg-final',end);
+      root.classList.toggle('cg-start',pos === 0);
+      pages.forEach((section,j) => section.classList.toggle('cg-off',pos !== j));
+      one('[data-next] span').textContent = pos === 3 ? 'Ver mi guía' : 'Continuar';
+      error.textContent = '';
+      if (!focus) return;
+      const panel = end ? plan : pages[pos];
+      if (!visible(panel)) {
+        // Si un editor ha modificado la estructura, volver a la versión continua.
+        root.classList.remove('cg-active','cg-start','cg-final');
+        pages.forEach(el => el.classList.remove('cg-off'));
+        return;
+      }
+      panel.focus({preventScroll:true});
+      const box = panel.getBoundingClientRect();
+      if (end || box.top < 8 || box.bottom > window.innerHeight - 80)
+        panel.scrollIntoView({block:'start'});
+    }
+    function next() {
+      if (pos >= pages.length) return;
+      const fields=Array.from(pages[pos].querySelectorAll('fieldset,select')).filter(visible);
+      for (const field of fields) {
+        const select=field.tagName === 'SELECT';
+        if (select ? !field.value : !field.querySelector('input:checked')) {
+          error.textContent=select ? 'Elige una provincia o «Prefiero no indicarla».' :
+            'Elige una opción para continuar. '+field.querySelector('legend').textContent;
+          (select ? field : field.querySelector('input')).focus();
+          return;
+        }
+      }
+      show(pos+1);
+    }
+    form.addEventListener('submit',e=>e.preventDefault());
+    form.addEventListener('change',e=>{
+      if (e.target.type === 'checkbox') return;
+      error.textContent = '';
+      all('.cg-task input').forEach(el => {el.checked=false});
+      if (['cg-via','cg-edad','cg-nac'].includes(e.target.name)) {
+        all('[name="cg-ahora"]').forEach(el=>{el.checked=false});
+      }
+      if (['cg-via','cg-edad','cg-nac','cg-ahora'].includes(e.target.name)) {
+        all('[name="cg-familia"]').forEach(el=>{el.checked=false});
+      }
+    });
+    const sample = one('[data-sample]');
+    if (sample) sample.addEventListener('click', () => {
+      all('input').forEach(el => {el.checked=false});
+      ['ambos','a14','es','acuerdo','dni'].forEach(id => {one('#cg-'+id).checked=true});
+      one('#cg-prov').value = 'Madrid';
+      root.classList.add('cg-demo');
+      show(pages.length);
+    });
+    one('[data-next]').addEventListener('click',next);
+    one('[data-back]').addEventListener('click',()=>show(Math.max(0,pos-1)));
+    all('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>show(0)));
+    all('[data-print]').forEach(btn=>btn.addEventListener('click',()=>window.print()));
+    form.addEventListener('reset',()=>{setTimeout(()=>show(0),0)});
+    const copy = one('[data-copy]');
+    if (copy) copy.addEventListener('click',async ()=>{
+      const msg=one('.cg-copymsg');
+      try {
+        await navigator.clipboard.writeText(one('.cg-template').innerText);
+        msg.textContent='Ficha copiada. No incluye respuestas.';
+      } catch {
+        msg.textContent='Selecciona y copia el texto de la ficha.';
+      }
+    });
+    root.classList.add('cg-active');
+    show(0,false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',iniciar,{once:true});
+  else iniciar();
+})();
+
+</script></body></html>
