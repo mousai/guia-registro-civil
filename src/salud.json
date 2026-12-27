@@ -1,0 +1,97 @@
+{
+  "AN": [
+    "Servicio Andaluz de Salud (SAS)",
+    "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ciudadania/consulta-y-cambio-de-datos-personales",
+    "Cambio de datos personales"
+  ],
+  "AR": [
+    "Servicio Aragonés de Salud (SALUD)",
+    "https://www.saludinforma.es/portalsi/web/salud/servicios-prestaciones/derecho-tarjeta/tarjeta-sanitaria-en-aragon",
+    "Tarjeta sanitaria en Aragón"
+  ],
+  "AS": [
+    "Servicio de Salud del Principado de Asturias (SESPA)",
+    "https://www.astursalud.es/noticias/-/noticias/obtencion-de-la-tarjeta-sanitaria-individu-3",
+    "Trámites de la tarjeta sanitaria"
+  ],
+  "IB": [
+    "Servicio de Salud de las Islas Baleares (IB-SALUT)",
+    "https://www.ibsalut.es/es/tramites/tramites-usuarios/tarjeta-sanitaria-individual",
+    "Actualizar la tarjeta sanitaria"
+  ],
+  "CN": [
+    "Servicio Canario de la Salud (SCS)",
+    "https://www3.gobiernodecanarias.org/sanidad/scs/contenidoGenerico.jsp?idCarpeta=0a97c0ca-4bc2-11ee-aac4-1da46e630abe&idDocument=9090ca1f-a9bb-11de-ae50-15aa3b9230b7",
+    "Información sobre la tarjeta sanitaria"
+  ],
+  "CB": [
+    "Servicio Cántabro de Salud (SCS)",
+    "https://www.scsalud.es/tarjeta-sanitaria-faq",
+    "Preguntas sobre la tarjeta sanitaria"
+  ],
+  "CM": [
+    "Servicio de Salud de Castilla-La Mancha (SESCAM)",
+    "https://sanidad.castillalamancha.es/ciudadanos/tarjetasanitaria/informacion/como-conseguir-la-tarjeta-sanitaria",
+    "Obtención y modificación de la tarjeta"
+  ],
+  "CL": [
+    "Sanidad de Castilla y León (SACYL)",
+    "https://www.saludcastillayleon.es/ciudadanos/es/serviciosonline/tarjeta-sanitaria/informacion-procedimiento",
+    "Trámites y formularios de la tarjeta"
+  ],
+  "CT": [
+    "Servei Català de la Salut (CatSalut)",
+    "https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/la-tsi/gestions-relacionades-tsi-dades-personals/index.html",
+    "Datos personales de la TSI (en catalán)"
+  ],
+  "EX": [
+    "Servicio Extremeño de Salud (SES)",
+    "https://saludextremadura.ses.es/web/preguntas-frecuentes.html",
+    "Preguntas frecuentes sobre salud y tarjeta"
+  ],
+  "GA": [
+    "Servizo Galego de Saúde (SERGAS)",
+    "https://www.sergas.gal/Tarxeta-sanitaria?idioma=es",
+    "Trámites de la tarjeta sanitaria"
+  ],
+  "MD": [
+    "Servicio Madrileño de Salud (SERMAS)",
+    "https://www.comunidad.madrid/salud/tarjeta-sanitaria",
+    "Tarjeta sanitaria y actualización de datos"
+  ],
+  "MC": [
+    "Servicio Murciano de Salud (SMS)",
+    "https://sac.carm.es/momentos-vitales/necesito-asistencia-sanitaria",
+    "Tarjeta sanitaria y centro de salud"
+  ],
+  "NC": [
+    "Servicio Navarro de Salud (Osasunbidea)",
+    "https://www.navarra.es/es/tramites/on/-/line/Solicitud-de-la-tarjeta-individual-sanitaria-TIS",
+    "Tarjeta sanitaria y puntos de atención"
+  ],
+  "PV": [
+    "Servicio Vasco de Salud (Osakidetza)",
+    "https://www.euskadi.eus/informacion/tarjeta-individual-sanitaria/web01-a2inform/es/",
+    "Modificar los datos de la TIS"
+  ],
+  "RI": [
+    "Servicio Riojano de Salud (SERIS)",
+    "https://www.riojasalud.es/ciudadanos/informacion/tarjeta-sanitaria",
+    "Información sobre la tarjeta sanitaria"
+  ],
+  "VC": [
+    "Conselleria de Sanidad",
+    "https://www.san.gva.es/es/web/tarjeta-sanitaria/preguntas-frecuentes",
+    "Preguntas sobre la tarjeta SIP"
+  ],
+  "CE": [
+    "Instituto Nacional de Gestión Sanitaria (INGESA)",
+    "https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios",
+    "Centros de salud de Ceuta"
+  ],
+  "ML": [
+    "Instituto Nacional de Gestión Sanitaria (INGESA)",
+    "https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios",
+    "Centros de salud de Melilla"
+  ]
+}
