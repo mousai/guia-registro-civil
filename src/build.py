@@ -2,13 +2,17 @@
 from pathlib import Path
 import json, unicodedata
 from html import escape
-from local import zonas, CITA, REGISTRO, EUS, AR_SEXO, DIRECTORIO
+from local import zonas, CITA, REGISTRO, EUS, AR_SEXO, DIRECTORIO, ine, directorio, delegaciones, citas, ejemplos
 src = Path(__file__).resolve().parent
 dest = src.parent/'dist'
 dest.mkdir(exist_ok=True)
 read = lambda file: (src/file).read_text(encoding="utf-8")
 salud = json.loads(read('salud.json'))
-salud['XX'] = ['Sistema Nacional de Salud','https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm','Información sobre la tarjeta sanitaria']
+salud['XX'] = ['Sistema Nacional de Salud','https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm','Información sobre la tarjeta sanitaria','En el mostrador de vuestro centro de salud podéis preguntar dónde hacer el cambio y qué documentos llevar.']
+educacion=json.loads(read('educacion.json'))
+assert educacion.keys()==zonas.keys()-{'XX'}
+assert set(delegaciones) <= educacion.keys()
+assert citas.keys()==zonas.keys()
 assert zonas.keys()==salud.keys()
 
 def link(url, label):
@@ -85,15 +89,16 @@ def panel(n,tag,body):
 {body}</section>'''
 def sortkey(s):return unicodedata.normalize("NFD",s[0]).encode("ascii","ignore").lower()
 provinces=sorted([(p,c) for c,(_,ps,*_) in zonas.items() if c!='XX' for p in ps.split('|')],key=sortkey)
-assert len(provinces)==len(set(p for p,_ in provinces))==52
-options=''.join(f'<option data-z="{c}" value="{p}">{p}</option>' for p,c in provinces+[('Prefiero no indicarla','XX')])
+assert len(provinces)==len(ine)==52 and {p for p,_ in provinces}==ine.keys()
+sampleoptions=''.join(f'<option value="{p}">{p}</option>' for p,_ in provinces)
+options=''.join(f'<option data-z="{c}" data-p="{ine.get(p,"")}" value="{p}">{p}</option>' for p,c in provinces+[('Prefiero no indicarla','XX')])
 p1=panel(1,'Por dónde empezar',group('¿Qué quiere cambiar tu hijo, hija o hije?',
     opt('via','nombre','Solo el nombre','Mantener el marcador de género que figura en el Registro Civil.','pen')+
     opt('via','ambos','El nombre y el marcador de género','Pedir los dos cambios a la vez.','id')+
     opt('via','sexo','Solo el marcador de género','Mantener el nombre que ya tiene.','file')+
     opt('via','hecho','El Registro ya ha anotado el cambio','Ya está confirmado. Ahora toca cambiar el DNI y otros documentos.','check'),
     'El marcador de género es el dato que aparece como «Sexo» en el certificado de nacimiento.')+
-    '<div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver el ejemplo de Madrid</button><small>14 o 15 años · Nacionalidad española · Ambos cambios · Acuerdo familiar · Con DNI</small></div>')
+    '<div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver un ejemplo</button><small>14 o 15 años · Ambos cambios · Con DNI<br>Podrás elegir la provincia o ciudad del ejemplo.</small></div>')
 p2=when(stage2,panel(2,'Edad y nacionalidad',
     group('¿Cuántos años tiene?',opt('edad','hasta11','Menos de 12 años')+opt('edad','a12','12 o 13 años')+opt('edad','a14','14 o 15 años')+opt('edad','a16','16 o 17 años'),'Elige la edad que tiene hoy. Los pasos cambian al cumplir 12, 14 o 16 años.',True)+
     group('¿Tiene nacionalidad española?',opt('nac','es','Sí')+opt('nac','otro','No')+opt('nac','duda','No lo sé'),'Si tiene dos nacionalidades y una es la española, marca «Sí».',True,True)+
@@ -123,8 +128,8 @@ p3=when(stage3+family,panel(3,'En familia',
 p4=when(stage4+eligible,panel(4,'Dónde vivís y DNI',
     when(older+request,call('<strong>Desde los 16 años puede pedir el cambio sin permiso de la familia.</strong> Puede ir al Registro por su cuenta. Para el DNI sí tendrá que ir con alguien. Te explicamos con quién en el siguiente paso.'))+
     when(done,call('<strong>Ya habéis pasado por el Registro.</strong> Vamos a ver qué documentos os quedan por actualizar.'))+
-    f'''<label class="cg-q" for="cg-prov">¿En qué provincia vivís?</label>
-<p>Así verás los enlaces de tu comunidad. También puedes elegir «Prefiero no indicarla».</p>
+    f'''<label class="cg-q" for="cg-prov">¿En qué provincia o ciudad autónoma vivís?</label>
+<p>Así podemos enseñarte dónde pedir cita y cómo actualizar la tarjeta sanitaria en vuestra zona. Si prefieres ver solo los pasos generales, elige «Prefiero no indicarla».</p>
 <select autocomplete="off" id="cg-prov"><option value="">Elige una provincia o ciudad</option>{options}</select>'''+
     group('¿Tiene ya DNI español?',opt('doc','dni','Sí, ya tiene')+opt('doc','nodni','Todavía no'),'Los pasos son distintos si es su primer DNI. No te pediremos el número.',True,True)+
     when(noid+checked('a14','a16'),note('A partir de los 14 años, el DNI es obligatorio si tiene nacionalidad española y vive en España. Consultad con la Policía cómo pedirlo cuanto antes.'))))
@@ -149,25 +154,99 @@ citapol='https://www.citapreviadnie.es/'
 ss='https://www.seg-social.es/wps/portal/wss/internet/'
 inss=ss+'OficinaSeguridadSocial'
 def model(path,txt):return link(forms+path+'-Instruccion.pdf',txt+' (PDF)')
-def loclinks():
-    s=''
-    for k,(_,_,url,etiqueta) in zonas.items():
-        local=par(link(url,etiqueta))
-        if k=='PV':
-            local=when(either(namepath,court),local)+when(registry,par('Para la primera cita, escribid a la oficina que hayáis elegido. '+link(EUS,'Correos de las oficinas de Euskadi')))
-        if k=='AR':local+=when(registry,par(link(AR_SEXO,'Cómo pedir el cambio en Aragón')))
-        if k=='CT':local+=when(either(registry,namepath),par('Si no encontráis el formulario para su edad, preguntad en la oficina antes de reservar.'))
-        if k=='CN':local+=par('Comprobad qué formulario os piden antes de reservar.')
+def place(code):
+    return ':has(option[data-p="'+code+'"]:checked)'
+
+def localbox(title, body):
+    return '<div class="cg-local"><strong class="cg-local-title">'+escape(title)+'</strong>'+body+'</div>'
+
+def offices(code):
+    parts=[]
+    if code=='XX':
+        return par(localrc)
+    for label in zonas[code][1].split('|'):
+        n=ine[label]
+        prefix='Teléfonos del Registro Civil de ' if code in ('CE','ML') else 'Buscar oficina por municipio · '
+        example=''
+        if n in ejemplos:
+            pueblo,sede=ejemplos[n]
+            example=par(f'Por ejemplo, si buscáis {pueblo}, veréis la oficina de {sede}.')
+        parts.append(when(place(n),example+par(link(directorio(n),prefix+label))))
+    return ''.join(parts)
+
+def loclinks(route):
+    # La oficina puede variar por provincia. Nunca pedir una segunda solicitud
+    # de cambio cuando ya ha intervenido el juzgado.
+    boxes=[]
+    marker_request = route=='registro'
+    for k,(zona,_,url,etiqueta) in zonas.items():
+        name='Registro Civil · '+zona if k!='XX' else 'Cómo localizar la oficina'
+        if route=='juzgado':
+            boxes.append(when(region(k),localbox(name,offices(k))))
+            continue
+        description=citas[k]
+        tip=''
+        if marker_request and k=='PV':
+            description='Para la primera cita, escribid al correo de la oficina que elijáis. Buscad el municipio en la lista de Justizia. Os responderán por teléfono o por correo electrónico.'
+            url,etiqueta=EUS,'Correos de las oficinas de Euskadi'
+            tip=par('En el asunto podéis poner «Cita para la primera comparecencia. Ley 4/2023». Preguntad cómo entregar la solicitud antes de enviar documentación personal.')
+        if k=='AN' and marker_request:
+            tip=par('En la información de la Junta, este trámite se llama «Rectificación registral de sexo».')
+        if k=='AR':
+            if marker_request:
+                tip=par('En la ficha del trámite, bajad hasta «Solicitar cita». Aragón indica que llevéis los originales y una fotocopia. Si vais a llevar el certificado de nacimiento, comprobad la fecha. La ficha indica tres meses.')+par(link(AR_SEXO,'Cómo pedir el cambio en Aragón'))
+            else:
+                tip=par('Si en «Cambio de nombre y/o apellidos» solo veis el cambio por «uso habitual», preguntad cómo pedir el de la Ley 4/2023 antes de reservar.')
+        if k=='CN':
+            if marker_request:
+                tip=par('En «Otros trámites» hay un formulario para 14 y 15 años y otro a partir de los 16. Elegid el que corresponde a su edad.')+par(link('https://www.gobiernodecanarias.org/justicia/registrocivil/OtrosTramites/','Formularios de Canarias por edad'))+helptext('¿Y si la web me pide el padrón?',
+                    par('La página de Canarias lo menciona si ha cambiado el domicilio. Para este cambio, la instrucción estatal dice que no hace falta el padrón y permite presentar la solicitud en cualquier Registro Civil. Si tenéis dudas, preguntad a la oficina antes de ir. '+link(instr+'#se','Instrucción segunda del Registro Civil')))
+            else:
+                tip=par('Si veis «Cambio de nombre propio por uso habitual», preguntad en la oficina qué formulario usar para el cambio de nombre de la Ley 4/2023.')
+        if k=='CT':
+            if marker_request:
+                tip=par('Abrid «Rectificación registral de la mención relativa al sexo». Ahí encontraréis la solicitud. La Generalitat indica que llevéis el original y una fotocopia del DNI.')
+            else:
+                tip=par('Buscad «Cambio de nombre de personas menores». Si no encontráis el formulario para su edad, consultadlo con la oficina antes de reservar.')
+        if k=='GA':
+            tip=when(place('15'),par('En la oficina de la ciudad de A Coruña, la cita para este cambio se pide por correo. En la web de la Xunta buscad «Cambio de nome e/ou sexo» para ver las instrucciones y la hoja de datos. En otros municipios, comprobad la forma de pedir cita.'))
         if k=='MD':
-            local+=par('En Madrid hay dos oficinas con nombres parecidos. El Registro Civil Único y el Registro Civil Central están en lugares distintos. Mirad la dirección que aparece en vuestra cita.')+par(link(CITA,'Pedir cita en las oficinas que aparecen en la web del Ministerio de Justicia'))
-            local+=when(registry+both,par('Por ejemplo, en '+link('https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz','Torrejón de Ardoz')+' la opción «Apertura de otros expedientes» incluye el «cambio de nombre y sexo». En otra oficina puede llamarse de otra forma.'))
-            local+=when(teen+both,
-                par('Si os preguntan quién pide el cambio, poned los datos de tu hijo, hija o hije tal y como aparecen en su DNI actual.')+
-                par('En la casilla «Motivo» podéis escribir <strong>«Rectificación registral de la mención del sexo y cambio de nombre (14 o 15 años, Ley 4/2023)»</strong>.'))
-        if k=='CB':local+=par('Si vuestra oficina no aparece en la web de citas, buscad el teléfono en el directorio.')
-        s+=when(region(k),local)
-    return s
-healthlinks=''.join(when(region(k),par(f'{serv}. '+link(url,title))) for k,(serv,url,title) in salud.items())
+            tip=par(link(CITA,'Consultar también las citas del Ministerio de Justicia'))
+            if marker_request:
+                tip+=when(both,par('Por ejemplo, en '+link('https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz','Torrejón de Ardoz')+' la opción «Apertura de otros expedientes» incluye el «cambio de nombre y sexo». En otra oficina puede llamarse de otra forma.'))
+        if k=='VC':
+            tip=when(place('46'),par('Si vais al Registro Civil n.º 2 de València, la oficina agrupa estos trámites en la misma cita. '+link('https://registrocivil.gva.es/documents/62834898/0/NOTA%2BACLARATORIA%2BRC2%2BVALENCIA.pdf/288c5c94-65ed-454c-a4ef-5576f5abef1b#page=1','Opciones de la oficina n.º 2 de València (PDF)')))
+        if url==CITA and k not in ('XX','CE','ML'):
+            tip+=par('En la web del Ministerio, pulsad «Tramitación On-line sin Certificado Digital». Si no aparece la oficina o vuestro trámite, llamad al número del directorio.')
+        lines=par(description)
+        if url==CITA:
+            lines+=offices(k)+par(link(url,etiqueta))+tip
+        else:
+            lines+=par(link(url,etiqueta))+tip+offices(k)
+        boxes.append(when(region(k),localbox(name,lines)))
+    return ''.join(boxes)
+
+def healthbox(code, info):
+    service,url,title,advice,*extra=info
+    lines=par(escape(advice))
+    if code=='MD':
+        lines+=helptext('¿Y si lo hacemos por internet en Madrid?',
+             par('Elegid «Modificación de datos». La web pide un volante de empadronamiento de hace menos de 90 días. Si haces el trámite en su nombre, necesitarás demostrar que eres de su familia o que puedes representarle.')+
+             par('Si el nombre que queréis en la tarjeta ya figura en el Registro Civil, no necesitáis el anexo I. Es para pedir que aparezca un nombre distinto.'))
+    lines+=par(link(url,title))
+    if extra:
+        lines+=par(link(*extra))
+    return when(region(code),localbox(service,lines))
+
+healthlinks=''.join(healthbox(k,info) for k,info in salud.items())
+schoollinks=''.join(when(region(k),par('Si vuestro centro lo usa, podéis consultar este recurso. '+link(url,title))) for k,(url,title) in educacion.items())
+def contact_area(code):
+    address=delegaciones.get(code,'contacto')+'@chrysallis.org'
+    label='Para hablar con familias de tu zona, escribe a ' if code in delegaciones else 'Para hablar con otras familias, escribe a '
+    return par(label+link('mailto:'+address,address)+'.')
+# Una ruta que no ha solicitado provincia no hereda la de un recorrido anterior.
+local_contacts=''.join(when(eligible+region(k),contact_area(k)) for k in zonas)
+local_contacts+=when(inv(eligible),contact_area('XX'))
 ubicacion=''.join(when(eligible+region(k),f'<span>{t[0]}</span>') for k,t in zonas.items() if k!='XX')
 # No se dan instrucciones ordinarias de presentación ante un conflicto sin resolver.
 safety=par('<strong>Si hay violencia, peligro o una orden que prohíbe el contacto,</strong> no intentes hablar con la otra persona por tu cuenta. Busca ayuda jurídica de forma segura.')
@@ -233,7 +312,7 @@ nameflow=when(namepath,
          par('Chrysallis recomienda empezar por el Registro Civil de donde vivís. Podéis entregar los papeles en cualquier oficina, aunque otra se encargue de decidir.')+
          par('Podéis decir «Queremos pedir un cambio de nombre por identidad sexual, sin cambiar el sexo que figura en el Registro. ¿Qué cita tenemos que pedir?». Si os preguntan por la ley, es el artículo 48 de la Ley 4/2023.')+
          par('Preguntad si hace falta llevar el certificado literal de nacimiento, los documentos de identidad y algún papel que demuestre que podéis hacer el trámite. Al entregar la solicitud, guardad el justificante.')+
-         loclinks()+par(localrc+' · '+link(cert,'Pedir el certificado de nacimiento')))+
+         loclinks('nombre')+par(link(cert,'Pedir el certificado de nacimiento')))+
     task('oir','La cita para hablar del cambio de nombre',
          par('En el Registro tienen que escuchar a tu hijo, hija o hije y hablarle de forma que lo entienda. Preguntad quién tiene que ir. Después tendréis que esperar a que os comuniquen la decisión.')+
          par('Si solo cambia el nombre, no hacen falta las dos citas que se piden para cambiar el marcador de género.')))
@@ -252,7 +331,7 @@ judicialflow=when(court,
          par(link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies')))+
     task('testimonio','Comprobad que el Registro ha recibido la decisión',
          par('Si el juzgado aprueba el cambio, enviará una copia oficial al Registro Civil. En los formularios la llaman «testimonio». Pedid una copia para vosotros y preguntad en el Registro si tenéis que ir o entregar algo más.')+
-         when(noid,par('Si todavía no tiene DNI, preguntad antes de ir cómo puede identificarse.'))+loclinks()+par(localrc+' · '+link(instr+'#se','Documentos que pide el Registro'))))
+         when(noid,par('Si todavía no tiene DNI, preguntad antes de ir cómo puede identificarse.'))+loclinks('juzgado')+par(link(instr+'#se','Documentos que pide el Registro'))))
 sexflow=when(registry,
     task('modelo-sexo','Rellenad la solicitud y reunid los documentos',
          when(teen,par('<strong>Tu hijo, hija o hije firma la solicitud.</strong> Le acompañáis al Registro quienes podéis tomar las decisiones importantes en su nombre. En el formulario os llaman «representantes legales».')+par(model('rectificacion-sexo-registral-14-a-16','Solicitud de Chrysallis para 14 y 15 años')))+
@@ -269,7 +348,13 @@ sexflow=when(registry,
          par('Para este cambio en el Registro no hace falta llevar el padrón ni informes médicos o psicológicos. Tampoco hace falta haber seguido un tratamiento. '+link(instr+'#se','Lista oficial de documentos')))+
     task('cita','Elegid el Registro Civil y entregad la solicitud',
          par('Podéis elegir cualquier oficina del Registro Civil. Buscad una a la que os resulte fácil volver. Podéis entregar la solicitud en persona o enviarla por correo certificado. Guardad el justificante.')+
-         par('El nombre de la cita varía según la oficina. Buscad las palabras «rectificación» y «sexo». Si no veis una opción clara, llamad y preguntad cuál elegir. '+localrc)+loclinks()+
+         par('El nombre de la cita varía según la oficina. Si no podéis reservar o no veis una opción clara, llamad a la oficina. Podéis decir «Queremos pedir la rectificación del sexo que figura en el Registro Civil, según la Ley 4/2023. ¿Qué cita elegimos?».')+
+         loclinks('registro')+
+         helptext('¿Qué escribimos si nos piden el motivo de la cita?',
+              par('Si os preguntan quién pide el cambio, poned los datos de tu hijo, hija o hije tal como aparecen ahora en su documento de identidad.')+
+              when(both,par('Podéis escribir «Rectificación registral de la mención del sexo y cambio de nombre (Ley 4/2023)».'))+
+              when(sex,par('Podéis escribir «Rectificación registral de la mención del sexo sin cambio de nombre (Ley 4/2023)».'))+
+              when(teen,par('Podéis añadir su edad para que sepan que vais a acompañarle.')))+
          par('Preguntad si ese día solo vais a entregar papeles o si también vais a hablar con la persona que lleva el trámite. Esa conversación es la primera «comparecencia».'))+
     task('primera','La primera cita para hablar del cambio',
          par('En el Registro le preguntarán a tu hijo, hija o hije qué quiere cambiar. La conversación debe ser en un lugar donde no os oigan otras personas. Deben llamarle por el nombre que ha elegido y explicarle qué supone el cambio, qué apoyos hay y qué podría hacer si más adelante quisiera volver atrás.')+
@@ -318,13 +403,10 @@ post=phase('Después del cambio en el Registro Civil')+task('inscripcion','Pedid
     helptext('¿Y si el INSS aún no tiene su número de DNI?',
         par('Si ya tiene DNI, la persona titular puede comunicarlo antes de los 14 años y debe hacerlo a partir de esa edad. Comunicar el DNI solo añade ese número. Si el nombre o el marcador de género están mal, hay que pedir que los corrijan aparte. '+link(ss+'HerramientasWeb/8ab57381-fb6f-4b5e-a081-1d0832c94107/inss_as21','Cómo comunicar el DNI')))+
     par(link(inss,'Oficinas y citas de la Seguridad Social')))+task('tarjeta','Pasad por vuestro centro de salud',
-    par('En el mostrador podéis decir «El Registro Civil ya ha anotado el cambio. ¿Podéis revisar su ficha y decirnos si hace falta una tarjeta nueva?». Llevad la tarjeta actual, el certificado del Registro y el DNI actualizado si ya lo tiene. Revisad también las citas pendientes y las recetas.')+
-    when(region('MD'),par('<strong>En Madrid</strong>, si vais al centro de salud, allí os dirán qué papeles llevar. No hace falta llevar el formulario relleno.')+
-        helptext('¿Y si lo hacemos por internet en Madrid?',
-             par('Elegid «Modificación de datos». La web pide un volante de empadronamiento de hace menos de 90 días. Si haces el trámite en su nombre, necesitarás demostrar que eres de su familia o que puedes representarle.')+
-             par('Si el nombre que queréis en la tarjeta ya figura en el Registro Civil, no necesitáis el anexo I. Es para pedir que aparezca un nombre distinto.'))+
-        par(link('https://sede.comunidad.madrid/prestacion-social/tarjeta-sanitaria','Cambiar los datos de la tarjeta sanitaria en Madrid')))+healthlinks)+task('colegio','Hablad con el cole o el instituto',
+    par('Podéis decir «El Registro Civil ya ha anotado el cambio. ¿Podéis revisar su ficha y decirnos si hace falta una tarjeta nueva?». Tened a mano la tarjeta actual, el certificado del Registro y su DNI actualizado si ya lo tiene. Revisad también las citas pendientes y las recetas.')+
+    healthlinks)+task('colegio','Hablad con el cole o el instituto',
     par('Pregúntale primero a tu hijo, hija o hije cómo quiere contarlo y a quién. En secretaría, pedid que revisen las listas de clase, el correo, el aula virtual, el expediente, los títulos y los certificados. Pedid que no se comparta su nombre anterior.')+
+    when(inv(region('XX')),par('Cuando secretaría os confirme el cambio, revisad también el nombre en la aplicación o la web que usáis para el cole. Si sigue saliendo el anterior, avisad al centro.')+schoollinks)+
     par('Repasad también dónde sigue apareciendo el dato anterior. Puede ser en el padrón, Hacienda, el abono de transporte, las actividades, el seguro o el banco. Preguntad qué necesitan antes de enviar documentación.'))+task('pasaporte','Si necesita pasaporte, comprobad quién tiene que dar permiso',
     par('Para el pasaporte, incluso con 16 o 17 años, tienen que dar permiso todas las personas que tengan la patria potestad o la tutela. Podéis darlo por separado. Si falta algún permiso, hace falta autorización del juzgado.')+
     when(family+only,par('Comprobad que el documento que te permite hacer el cambio en el Registro también te permite pedir el pasaporte sin otra firma.'))+
@@ -350,18 +432,18 @@ overview=(
 sources=f'''<details class="cg-sources"><summary>Sobre esta guía y sus fuentes</summary>
 <p>Esta guía es para familias de peques y adolescentes trans en España que vais a hacer el cambio por primera vez o ya habéis pasado por el Registro Civil. Lo primero es escuchar qué quiere hacer tu hijo, hija o hije y respetar sus tiempos.</p>
 <p>Si ya hay una solicitud en marcha, vivís fuera de España, hay dudas sobre la tutela o queréis deshacer un cambio anterior, pedid ayuda para vuestro caso. Para volver al marcador de género que figuraba antes en el Registro hay que esperar seis meses desde que se anotó el cambio. Si después se quiere volver a cambiar, hace falta permiso del juzgado (art. 47 de la Ley 4/2023).</p>
-<p>La ley es estatal. Las normas que se aplican a la familia pueden variar. Los enlaces sirven para localizar oficinas y centros de salud. Las citas y los formularios pueden cambiar.</p>
+<p>La ley es estatal. La forma de pedir cita puede cambiar de una oficina a otra. Usamos la provincia para mostrarte oficinas cercanas, el servicio de salud y un recurso para familias del centro educativo. Consultad en la oficina si tenéis dudas sobre qué cita pedir. Las normas de familia que se aplican a vuestro caso pueden variar.</p>
 {listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
-<p>Información consultada el 27 de diciembre de 2026. Prototipo independiente pendiente de revisión jurídica. Empezamos por Madrid. Las demás rutas son preliminares.</p></details>'''
+<p>Información consultada el 27 de diciembre de 2026. Prototipo independiente pendiente de revisión jurídica. Incluye las 17 comunidades autónomas, Ceuta y Melilla. Los enlaces llevan a las páginas de cada servicio. Los formularios y las citas pueden cambiar.</p></details>'''
 feedback='''<details class="cg-feedback"><summary>Notas para la revisión</summary>
 <p>Probamos la guía con casos ficticios. Para proponer una mejora al equipo, copia esta ficha en vuestro canal habitual. No incluyas datos de menores, documentos ni capturas con información personal.</p>
-<div class="cg-template">Guía v0.2 · Paso o título del apartado<br>Caso ficticio probado<br>Qué aparece y qué debería aparecer<br>Fuente o enlace, si lo hay</div>
+<div class="cg-template">Guía v0.3 · Paso o título del apartado<br>Caso ficticio probado<br>Qué aparece y qué debería aparecer<br>Fuente o enlace, si lo hay</div>
 <button type="button" class="cg-js cg-link" data-copy>Copiar ficha en blanco</button><span class="cg-copymsg" role="status"></span></details>'''
 intro=f'''<div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
 <h1>Cambio de nombre y <em>marcador de género</em></h1>
 <p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta el cambio de documentos.</p></div>
 <div class="cg-art">{read("alas.svg")}</div></div>'''
-printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · Borrador v0.2</div>'''
+printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · Borrador v0.3</div>'''
 panelnav=f'''<p class="cg-error" role="alert"></p>
 <div class="cg-nav cg-js"><button type="button" data-back class="cg-link">{icon('back')} Atrás</button>
 <button type="button" class="cg-btn" data-next><span>Continuar</span>{icon('arrow')}</button></div>'''
@@ -370,19 +452,21 @@ planlabels=when(spanish+kid+both+checked('ahora'),'<span>Solo el nombre por ahor
 result=when(ready,f'''<section class="cg-plan" tabindex="-1" aria-label="Guía personalizada">
 {printname}<div class="cg-action cg-js"><button class="cg-link" type="button" data-edit>{icon('back')} Revisar respuestas</button>
 <button class="cg-btn" type="button" data-print>{icon('print')} Imprimir o guardar PDF</button></div>
-<h2>Por dónde empezar</h2><div class="cg-summary">{planlabels}{ubicacion}</div>
-<p class="cg-example" hidden><strong>Un ejemplo de Madrid.</strong> Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere hacer los dos cambios y en casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
+<h2>Por dónde empezar</h2><div class="cg-summary" aria-live="polite">{planlabels}{ubicacion}</div>
+<div class="cg-example" hidden><strong>Un ejemplo para orientarte</strong>
+<p>Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere hacer los dos cambios y en casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
+<div class="cg-js cg-switch"><label for="cg-demo-prov">Provincia o ciudad del ejemplo</label><select autocomplete="off" id="cg-demo-prov">{sampleoptions}</select></div></div>
 <p class="cg-guidance">Marca cada paso cuando lo hayáis hecho. Para conservar la lista, imprímela o guárdala como PDF antes de salir.</p>
 <p class="cg-plain">Si cambias las respuestas, revisa las marcas o pulsa «Empezar de nuevo». Puedes imprimir la guía desde el navegador.</p>
 {overview}
-{when(inv(blocked),'<div class="cg-contact"><strong>¿Te han quedado dudas?</strong> Puedes escribir al equipo jurídico de Chrysallis en '+contact+'. En el primer mensaje cuéntales qué te preocupa sin incluir nombres, números de DNI ni documentos.</div>')}
+{when(inv(blocked),'<div class="cg-contact"><strong>¿Te han quedado dudas?</strong>'+local_contacts+par('Para dudas legales, puedes escribir a '+contact+'. En el primer mensaje cuéntales qué te preocupa sin incluir nombres, números de DNI ni documentos.')+'</div>')}
 <p class="cg-fine">Borrador para revisión · 27/12/2026. Orientación general para España. Confirmad el procedimiento en la oficina que corresponda.</p>
 <div class="cg-action cg-js"><button type="button" class="cg-link" data-edit>{icon("back")} Revisar respuestas</button><button type="button" class="cg-btn" data-print>{icon("print")} Imprimir o guardar PDF</button></div>
 </section>''')
 fragment=f'''<div id="ch-guia" lang="es">
 <div class="cg-fallback">Esta guía necesita un navegador actualizado y estilos activos. Si necesitas ayuda, escribe a {contact}.</div>
 <div class="cg-main" hidden>
-<div class="cg-top"><span class="cg-title"><span class="cg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Guía para familias</span><span class="cg-draft">Borrador para revisión · v0.2</span></div>
+<div class="cg-top"><span class="cg-title"><span class="cg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Guía para familias</span><span class="cg-draft">Borrador para revisión · v0.3</span></div>
 <form autocomplete="off" method="dialog" class="cg-form">
 <div class="cg-card">{intro}<div class="cg-right">
 {p1}{p2}{p3}{p4}{panelnav}

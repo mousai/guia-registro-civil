@@ -67,6 +67,9 @@
     form.addEventListener('submit',e=>e.preventDefault());
     form.addEventListener('change',e=>{
       if (e.target.type === 'checkbox') return;
+      if (e.target.id === 'cg-demo-prov' && root.classList.contains('cg-demo')) {
+        one('#cg-prov').value=e.target.value;
+      }
       error.textContent = '';
       all('.cg-task input').forEach(el => {el.checked=false});
       if (['cg-via','cg-edad','cg-nac'].includes(e.target.name)) {
@@ -81,7 +84,10 @@
     if (sample) sample.addEventListener('click', () => {
       all('input').forEach(el => {el.checked=false});
       ['ambos','a14','es','acuerdo','dni'].forEach(id => {one('#cg-'+id).checked=true});
-      one('#cg-prov').value = 'Madrid';
+      const demo=one('#cg-demo-prov');
+      const province=one('#cg-prov');
+      demo.value = province.selectedOptions[0]?.dataset.p ? province.value : 'Madrid';
+      province.value = demo.value;
       root.classList.add('cg-demo');
       show(pages.length);
     });

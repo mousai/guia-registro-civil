@@ -218,3 +218,22 @@
  #ch-guia .cg-task:has(.cg-tip){break-inside:auto}
  #ch-guia h4,#ch-guia .cg-info p:has(+ul){break-after:avoid}
 }
+#ch-guia .cg-local{margin:16px 0;padding:16px 19px;border-radius:12px;background:var(--soft);border:1px solid #e6deee}
+#ch-guia .cg-local-title{color:#523577;display:block;font-weight:700;line-height:1.35}
+#ch-guia .cg-local p,#ch-guia .cg-contact p{margin:8px 0 0}
+#ch-guia .cg-local .cg-tip{margin:10px 0 0}
+#ch-guia .cg-switch{align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+#ch-guia .cg-switch label{font-weight:620;color:var(--ink)}
+#ch-guia .cg-switch select{margin:0;width:auto;max-width:100%;padding:10px;min-height:44px;font-size:16px}
+#ch-guia .cg-example>p{margin:5px 0}
+@container guia (max-width:540px){
+ #ch-guia .cg-local{padding:14px}
+ #ch-guia .cg-switch{gap:6px}
+ #ch-guia .cg-switch select{width:100%}
+}
+@media print{
+ #ch-guia .cg-local{padding:5pt 8pt;margin:5pt 0;border:0;border-left:2pt solid #76518f;border-radius:0;background:white;break-inside:avoid}
+ #ch-guia .cg-local p,#ch-guia .cg-contact p{margin:3pt 0}
+ #ch-guia .cg-task:has(.cg-local){break-inside:auto}
+ #ch-guia .cg-task h4{break-after:avoid}
+}

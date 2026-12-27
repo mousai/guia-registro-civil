@@ -63,11 +63,13 @@ def compile_rule(css):
     return parse()
 
 
-def answers(province, *radios):
+def answers(province, *radios, ine=None):
     state = {f"#cg-{r}:checked" for r in radios if r}
     if province:
         state.add("#cg-prov option[data-z]:checked")
         state.add(f'option[data-z="{province}"]:checked')
+        if ine:
+            state.add(f'option[data-p="{ine}"]:checked')
     return state
 
 
@@ -210,7 +212,11 @@ class RouteTests(unittest.TestCase):
                     self.assertNotIn(a["id"], parser.ids)
                     parser.ids.add(a["id"])
                 if tag == "a":
-                    self.assertTrue(a["href"].startswith(("https://", "mailto:legal@chrysallis.org")))
+                    if a["href"].startswith("mailto:"):
+                        allowed = {"legal", "contacto", *guide["delegaciones"].values()}
+                        self.assertIn(a["href"], {"mailto:"+alias+"@chrysallis.org" for alias in allowed})
+                    else:
+                        self.assertTrue(a["href"].startswith("https://"))
                     self.assertIn("noreferrer", a["rel"])
                 if tag == "script":
                     parser.scripts += 1

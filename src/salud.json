@@ -2,96 +2,123 @@
   "AN": [
     "Servicio Andaluz de Salud (SAS)",
     "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ciudadania/consulta-y-cambio-de-datos-personales",
-    "Cambio de datos personales"
+    "Cómo actualizar los datos en el centro de salud",
+    "Pedid en el centro de salud que actualicen la ficha en la Base de Datos de Usuarios (BDU). En el formulario, elegid la opción A del apartado 1 y poned sus datos nuevos en el 2. Si hacéis el trámite en su nombre, completad también el 4 y llevad el documento que os permite hacerlo.",
+    "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/sites/default/files/sincfiles/wsas-media-mediafile_sasdocumento/2026/solicitud_de_tarjeta_bdu.pdf",
+    "Formulario para modificar la ficha y pedir la tarjeta (PDF)"
   ],
   "AR": [
     "Servicio Aragonés de Salud (SALUD)",
     "https://www.saludinforma.es/portalsi/web/salud/servicios-prestaciones/derecho-tarjeta/tarjeta-sanitaria-en-aragon",
-    "Tarjeta sanitaria en Aragón"
+    "Dónde modificar la tarjeta y qué documentos llevar",
+    "Id a Admisión o a Información y Atención al Usuario del centro de salud donde le atienden. Pedid que actualicen sus datos. Para emitir otra tarjeta os pedirán un documento de identidad y otro que demuestre el cambio, como el certificado del Registro Civil."
   ],
   "AS": [
     "Servicio de Salud del Principado de Asturias (SESPA)",
     "https://www.astursalud.es/noticias/-/noticias/obtencion-de-la-tarjeta-sanitaria-individu-3",
-    "Trámites de la tarjeta sanitaria"
+    "Documentos y recogida de la nueva tarjeta",
+    "En el centro de salud que os corresponde por domicilio, pedid la nueva tarjeta por modificación de datos. Si tiene menos de 14 años y aún no tiene DNI, llevad su certificado literal de nacimiento actualizado y vuestro documento de identidad. Podéis elegir entre recibirla en casa o recogerla allí."
   ],
   "IB": [
     "Servicio de Salud de las Islas Baleares (IB-SALUT)",
     "https://www.ibsalut.es/es/tramites/tramites-usuarios/tarjeta-sanitaria-individual",
-    "Actualizar la tarjeta sanitaria"
+    "Cómo pedir cita y actualizar la tarjeta",
+    "Llamad a Infosalut Connecta al 971 220 000 para pedir cita en vuestro centro de salud. Explicad que queréis actualizar los datos personales de la tarjeta y preguntad si hace falta una foto reciente. En la llamada solo pueden actualizar el teléfono y el correo electrónico."
   ],
   "CN": [
     "Servicio Canario de la Salud (SCS)",
-    "https://www3.gobiernodecanarias.org/sanidad/scs/contenidoGenerico.jsp?idCarpeta=0a97c0ca-4bc2-11ee-aac4-1da46e630abe&idDocument=9090ca1f-a9bb-11de-ae50-15aa3b9230b7",
-    "Información sobre la tarjeta sanitaria"
+    "https://www3.gobiernodecanarias.org/sanidad/scs/contenidoGenerico.jsp?idCarpeta=8f94f980-d052-11e7-836b-953b40afb30b&idDocument=d0c1b91e-cd01-11eb-bed3-7b5eff7913ff",
+    "Dónde cambiar los datos personales según miSCS",
+    "Pedid en vuestro centro de salud que actualicen los datos de identificación de su tarjeta sanitaria. Si en miSCS todavía aparece el dato anterior, comentadlo allí también. La aplicación no permite hacer este cambio."
   ],
   "CB": [
     "Servicio Cántabro de Salud (SCS)",
     "https://www.scsalud.es/tarjeta-sanitaria-faq",
-    "Preguntas sobre la tarjeta sanitaria"
+    "Dónde comunicar un error en la tarjeta sanitaria",
+    "En la Unidad Administrativa del centro de salud que os corresponde por domicilio, pedid que corrijan sus datos. Allí os dirán qué documentos necesitan en vuestro caso. La opción «Datos Contacto Tarjeta Sanitaria» de MiSalud@SCS solo sirve para los datos de contacto."
   ],
   "CM": [
     "Servicio de Salud de Castilla-La Mancha (SESCAM)",
-    "https://sanidad.castillalamancha.es/ciudadanos/tarjetasanitaria/informacion/como-conseguir-la-tarjeta-sanitaria",
-    "Obtención y modificación de la tarjeta"
+    "https://sanidad.castillalamancha.es/printpdf/173#page=1",
+    "Dónde modificar la tarjeta y qué llevar (PDF)",
+    "Podéis pedir la modificación en la Unidad Administrativa de vuestro centro de salud o consultorio local. Si aún no tiene DNI, el SESCAM indica que llevéis el libro de familia. Si no lo tenéis, preguntad antes si podéis presentar su certificado de nacimiento."
   ],
   "CL": [
     "Sanidad de Castilla y León (SACYL)",
     "https://www.saludcastillayleon.es/ciudadanos/es/serviciosonline/tarjeta-sanitaria/informacion-procedimiento",
-    "Trámites y formularios de la tarjeta"
+    "Cuándo pedir una tarjeta nueva y dónde entregar la anterior",
+    "Pedid en el mostrador de Administración de vuestro centro de salud que actualicen su ficha. Si solicitáis una tarjeta nueva, llevad la anterior para entregarla. El formulario en línea permite corregir el nombre, pero no tiene casilla para el marcador de género.",
+    "https://fota.saludcastillayleon.es/FOTA/cambio-datos-personales",
+    "Formulario para corregir el nombre en la tarjeta"
   ],
   "CT": [
     "Servei Català de la Salut (CatSalut)",
     "https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/la-tsi/gestions-relacionades-tsi-dades-personals/index.html",
-    "Datos personales de la TSI (en catalán)"
+    "Cambios de datos personales en la tarjeta sanitaria (en catalán)",
+    "Acudid a vuestro centro de atención primaria (CAP) o llamad al 061 Salut Respon. Pedid la modificación de datos personales. El cambio de nombre de uso es un trámite distinto. Si cambia el código de identificación personal (CIP), CatSalut os enviará una tarjeta nueva sin coste."
   ],
   "EX": [
     "Servicio Extremeño de Salud (SES)",
-    "https://saludextremadura.ses.es/web/preguntas-frecuentes.html",
-    "Preguntas frecuentes sobre salud y tarjeta"
+    "https://saludextremadura.ses.es/filescms/web/uploaded_files/CustomContentResources/Gu%C3%ADa-protocolo-trans-en-el-SES.pdf#page=6",
+    "Actualizar la tarjeta del SES (PDF, página 6)",
+    "En el centro de salud, pedid el formulario para actualizar el nombre o el marcador de género de la tarjeta. Indicad que el cambio ya consta en el Registro Civil. El SES pide una copia del DNI. Si aún no lo tiene, preguntad qué documento podéis presentar."
   ],
   "GA": [
     "Servizo Galego de Saúde (SERGAS)",
     "https://www.sergas.gal/Tarxeta-sanitaria?idioma=es",
-    "Trámites de la tarjeta sanitaria"
+    "Trámites y centros de atención de la tarjeta sanitaria",
+    "En vuestro centro de salud, pedid que actualicen los datos de la tarjeta. Si también le atienden en el hospital, pedid allí que revisen su ficha por separado. Podéis consultar qué documentos llevar en el 981 569 540.",
+    "https://www.sergas.gal/Humanizacion/Documents/27/PREGUNTAS%20FRECUENTES_cas_V6_Febrero%202024.pdf#page=40",
+    "Cambios en la tarjeta y en el hospital (PDF, página 40)"
   ],
   "MD": [
     "Servicio Madrileño de Salud (SERMAS)",
     "https://www.comunidad.madrid/salud/tarjeta-sanitaria",
-    "Tarjeta sanitaria y actualización de datos"
+    "Tarjeta sanitaria y actualización de datos",
+    "En vuestro centro de salud os dirán qué documentos llevar. Si lo hacéis allí, no hace falta llevar el formulario relleno.",
+    "https://sede.comunidad.madrid/prestacion-social/tarjeta-sanitaria",
+    "Cambiar los datos de la tarjeta sanitaria en Madrid"
   ],
   "MC": [
     "Servicio Murciano de Salud (SMS)",
     "https://sac.carm.es/momentos-vitales/necesito-asistencia-sanitaria",
-    "Tarjeta sanitaria y centro de salud"
+    "Tarjeta sanitaria y buscador de centros de salud",
+    "Pedid el cambio en la unidad administrativa de vuestro centro de salud. Preguntad si en vuestro caso hace falta la autorización para modificar datos de menores. Si ya tenéis tarjeta, el trámite por internet 9363 solo permite cambiar el domicilio o el teléfono."
   ],
   "NC": [
     "Servicio Navarro de Salud (Osasunbidea)",
     "https://www.navarra.es/es/tramites/on/-/line/Solicitud-de-la-tarjeta-individual-sanitaria-TIS",
-    "Tarjeta sanitaria y puntos de atención"
+    "Oficina de la tarjeta sanitaria y atención presencial en Navarra",
+    "Antes de pedir un duplicado, consultad en vuestro centro de salud o en la oficina de la tarjeta sanitaria de Pamplona si ya figuran los nuevos datos. Podéis llamar al 848 429 007 para confirmar qué llevar si hacéis el trámite en su nombre."
   ],
   "PV": [
     "Servicio Vasco de Salud (Osakidetza)",
     "https://www.euskadi.eus/informacion/tarjeta-individual-sanitaria/web01-a2inform/es/",
-    "Modificar los datos de la TIS"
+    "Cómo modificar los datos de la tarjeta sanitaria de Osakidetza",
+    "En el centro de salud más cercano a vuestra casa, pedid el formulario de la Tarjeta Individual Sanitaria (TIS). Explicad qué ha cambiado en el Registro Civil para que os indiquen qué documentos presentar con la solicitud."
   ],
   "RI": [
     "Servicio Riojano de Salud (SERIS)",
     "https://www.riojasalud.es/ciudadanos/informacion/tarjeta-sanitaria",
-    "Información sobre la tarjeta sanitaria"
+    "Tarjeta sanitaria de La Rioja y teléfono de Salud Responde",
+    "En vuestro centro de salud, pedid que comprueben los datos antes de solicitar otra tarjeta. Si queréis saber qué llevar para acreditar el cambio, podéis llamar a Salud Responde al 941 298 333."
   ],
   "VC": [
     "Conselleria de Sanidad",
-    "https://www.san.gva.es/es/web/tarjeta-sanitaria/preguntas-frecuentes",
-    "Preguntas sobre la tarjeta SIP"
+    "https://www.san.gva.es/es/web/tarjeta-sanitaria/tramites-tarjeta-sip",
+    "Trámites de la tarjeta SIP y cita en el centro de salud",
+    "En el mostrador del centro de salud, pedid que actualicen los datos de identificación en el SIP, el registro de la tarjeta sanitaria. El trámite por internet para actualizar los datos de contacto no permite cambiar el nombre ni el marcador de género."
   ],
   "CE": [
     "Instituto Nacional de Gestión Sanitaria (INGESA)",
-    "https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios",
-    "Centros de salud de Ceuta"
+    "https://ingesa.sanidad.gob.es/ceuta/Ciudadano/Atenci-n-Primaria/Centros-de-salud.html",
+    "Direcciones y teléfonos de los centros de salud de Ceuta",
+    "Consultad en el mostrador de vuestro centro de salud de Ceuta dónde presentar el cambio del Registro Civil para actualizar la tarjeta. Si os corresponde el Tarajal, llamad antes para confirmar la dirección. El directorio indica una ubicación provisional."
   ],
   "ML": [
     "Instituto Nacional de Gestión Sanitaria (INGESA)",
-    "https://ingesa.sanidad.gob.es/ingesa/Ciudadan-a/Centros-Sanitarios",
-    "Centros de salud de Melilla"
+    "https://ingesa.sanidad.gob.es/melilla/Area-Sanitaria/Gu-a-Telef-nica.html",
+    "Teléfonos de Administración de los centros de salud de Melilla",
+    "Preguntad en Administración de vuestro centro de salud dónde presentar los documentos para actualizar la ficha y la tarjeta. Si preferís llamar antes, buscad vuestro centro en la guía y usad el número de «Administración», distinto del de «Citas»."
   ]
 }

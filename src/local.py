@@ -26,3 +26,61 @@ zonas = {
 'ML': ('Melilla','Melilla',CITA,'Consultar cita en la sede de Justicia'),
 'XX': ('Sin provincia','Prefiero no indicarla',CITA,'Consultar cita en la sede de Justicia')
 }
+
+# Orden provincial del directorio del Ministerio. No deducirlo de la lista
+# alfabética de la pantalla (hay nombres bilingües).
+provincias_ine = (
+    'Araba / Álava', 'Albacete', 'Alicante / Alacant', 'Almería', 'Ávila',
+    'Badajoz', 'Illes Balears', 'Barcelona', 'Burgos', 'Cáceres',
+    'Cádiz', 'Castellón / Castelló', 'Ciudad Real', 'Córdoba', 'A Coruña',
+    'Cuenca', 'Girona', 'Granada', 'Guadalajara', 'Gipuzkoa',
+    'Huelva', 'Huesca', 'Jaén', 'León', 'Lleida',
+    'La Rioja', 'Lugo', 'Madrid', 'Málaga', 'Murcia',
+    'Navarra', 'Ourense', 'Asturias', 'Palencia', 'Las Palmas',
+    'Pontevedra', 'Salamanca', 'Santa Cruz de Tenerife', 'Cantabria', 'Segovia',
+    'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo',
+    'Valencia / València', 'Valladolid', 'Bizkaia', 'Zamora', 'Zaragoza', 'Ceuta', 'Melilla',
+)
+ine = {p: f'{i:02d}' for i, p in enumerate(provincias_ine, 1)}
+def directorio(codigo):
+    return ('https://www.mjusticia.gob.es/BUSCADIR/ServletControlador?URL_ORIGEN='
+            '&apartado=buscadorMunicipios&lang=es_es&origen=G&provincia='+codigo+'&tipo=RC')
+
+# Contenido de contacto público de Chrysallis. Para las demás zonas, el
+# canal general de la asociación. No reproducir teléfonos personales.
+delegaciones = {
+    'AN': 'andalucia', 'AR': 'aragon', 'CL': 'castillayleon', 'CM': 'castillalamancha',
+    'VC': 'valencia', 'GA': 'galicia', 'CN': 'canarias', 'RI': 'larioja',
+    'MD': 'madrid', 'ML': 'melilla', 'MC': 'murcia',
+}
+
+# Indicaciones para pedir cita. Las instrucciones que dependen del tipo de
+# solicitud, la edad o una oficina concreta se añaden en el generador.
+citas = {
+    'AN': 'En la web de la Junta, elegid la oficina y el trámite. Después veréis las fechas. Tened a mano un correo electrónico para confirmar la cita. Revisad los datos de quien la pide antes de terminar.',
+    'AR': 'En la página de Aragón buscad «Citas Registros Civiles de Zaragoza, Huesca y Teruel». Debajo de los trámites explican cuándo se abren las citas en cada ciudad. Para otras localidades, consultad el directorio.',
+    'AS': 'Buscad vuestro concejo y mirad el campo «Localidad». Por ejemplo, al elegir Allande sale la oficina de Tineo. Buscad esa oficina en la web de citas del Ministerio.',
+    'IB': 'En el directorio, Ibiza y Mahón aparecen como Eivissa y Maó. Mirad dónde está la oficina y buscadla en la web de citas del Ministerio. Confirmad la dirección antes de desplazaros.',
+    'CN': 'Antes de reservar, la web de Canarias pide que leáis las instrucciones y descarguéis el formulario. En «Ámbitos disponibles», elegid Las Palmas o Santa Cruz de Tenerife. Después buscad la oficina y el trámite.',
+    'CB': 'La web de Cantabria ofrece cita por internet para Torrelavega y Laredo. Si vais a otra oficina, por ejemplo a la de Santander, buscad su teléfono en el directorio y preguntad cómo pedir cita.',
+    'CM': 'Elegid vuestro municipio en el directorio. La oficina puede estar en otro pueblo. Mirad qué pone en «Localidad» y buscad esa oficina en la web de citas.',
+    'CL': 'En el directorio, elegid vuestro municipio. La oficina puede estar en otra localidad. Buscad la localidad de la oficina en la web de citas del Ministerio y comprobad la dirección antes de salir.',
+    'CT': 'En la página de la Generalitat, abrid el apartado que os corresponde y pulsad «Pedir día y hora». La cita es personal. Comprobad a nombre de quién se reserva.',
+    'EX': 'Elegid vuestro municipio en el directorio y mirad «Localidad» para saber dónde está la oficina. Buscad la localidad de la oficina en la web de citas.',
+    'GA': 'En la página de la Xunta, buscad vuestra oficina en «Rexistro Civil». Leed sus instrucciones antes de pulsar «Solicitar cita previa». Algunas oficinas piden que les escribáis por correo electrónico.',
+    'MD': 'Elegid la oficina en la lista de la Comunidad de Madrid y comprobad para qué trámites da cita. En la capital, el Registro Civil Único y el Registro Civil Central están en sitios distintos. Revisad la dirección.',
+    'MC': 'Buscad vuestro municipio en el directorio y mirad dónde está la oficina. Por ejemplo, si elegís Abanilla veréis la de Cieza. Buscad esa localidad en la web de citas del Ministerio.',
+    'NC': 'En la web de Navarra, abrid «Hacer la solicitud» y pulsad «Solicitar cita». También podéis consultar los teléfonos y correos de las oficinas de Pamplona, Aoiz, Estella, Tafalla y Tudela.',
+    'PV': 'En Justizia, consultad qué tipo de cita da vuestra oficina. Si no veis una opción para el cambio de nombre por identidad sexual, preguntad antes de reservar.',
+    'RI': 'En la web de La Rioja, buscad Logroño, Calahorra o Haro. Cada oficina tiene su horario y su forma de atender. Si necesitáis cita, seguid el enlace «Petición on-line de cita previa».',
+    'VC': 'Buscad vuestra oficina en el portal de la Generalitat. Fijaos en el nombre del trámite. Si no lo encontráis, llamad a la oficina antes de reservar otra cita.',
+    'CE': 'La ficha de la oficina de la plaza de España incluye los teléfonos y, en «Información adicional», el correo electrónico. Si no veis el trámite en la web de citas, preguntad a la oficina cómo pedirla.',
+    'ML': 'En la ficha del edificio V Centenario, torre norte, buscad el teléfono que dice «Registro». Si no encontráis el trámite en la web de citas, llamad a ese número.',
+    'XX': 'En el directorio podéis escribir el municipio. En la web de citas del Ministerio elegid «Tramitación On-line sin Certificado Digital». Si no aparece la oficina o el trámite, preguntad a la oficina cómo pedir cita.',
+}
+
+# Ejemplos dentro de la provincia seleccionada, comprobados en el directorio.
+ejemplos = {
+    '02': ('Abengibre', 'Casas-Ibáñez'), '09': ('Abajas', 'Briviesca'),
+    '06': ('Acedera', 'Villanueva de la Serena'), '10': ('Abadía', 'Plasencia'),
+}

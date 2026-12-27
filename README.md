@@ -6,9 +6,37 @@ Prototipo independiente en español para revisar con familias y profesionales. E
 
 En las preguntas usamos **marcador de género** y explicamos cómo identificar ese dato en el certificado de nacimiento. En el paso de rellenar la solicitud mostramos también la etiqueta «Sexo registral» que aparece en los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
 
-## Primera revisión en Madrid
+## Pruebas por territorio
 
-En la portada, pulsa **Ver el ejemplo de Madrid**. Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el marcador de género en el Registro Civil. En casa estáis de acuerdo. La guía explica cómo pedirlo, qué pasará en las dos citas y qué documentos habrá que cambiar después. Los enlaces de otras comunidades y las situaciones más complejas son preliminares.
+En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el marcador de género. En casa estáis de acuerdo.
+
+Cambia **Provincia o ciudad del ejemplo** para ver el mismo caso en otro lugar. Se actualizan las instrucciones, los enlaces y el contacto de apoyo. Las casillas se desmarcan al cambiar de provincia. Para probar otra edad u otro trámite, pulsa **Revisar respuestas**. En la versión sin JavaScript, responde directamente a las preguntas.
+
+Para la revisión, elegid una provincia que conozcáis. Comprobad si se entiende a qué oficina llamar, cuál es el primer paso y qué hacer si la web no ofrece el trámite. La tabla propone una comprobación por territorio. Los enlaces a las fuentes aparecen junto a cada paso de la guía.
+
+| Comunidad o ciudad | Ejemplo | Qué comprobar |
+| --- | --- | --- |
+| Andalucía | Málaga | La web de la Junta pide elegir primero la oficina. ¿Se entiende qué poner en el formulario del SAS? |
+| Aragón | Huesca | Comparad la cita para ambos cambios con la de solo nombre. ¿Se distingue el cambio por uso habitual? |
+| Asturias | Asturias | Buscad Allande en el directorio. ¿Se entiende por qué aparece Tineo? |
+| Illes Balears | Illes Balears | Buscad Eivissa o Maó. ¿Se distingue lo que se puede hacer por teléfono en Infosalut? |
+| Canarias | Las Palmas | Consultad los modelos por edad y la explicación sobre el padrón. |
+| Cantabria | Cantabria | Comparad las indicaciones para Torrelavega o Laredo con las de Santander. |
+| Castilla-La Mancha | Albacete | Buscad Abengibre y comprobad la localidad de la oficina. Revisad la opción del consultorio local. |
+| Castilla y León | Burgos | Comprobad qué datos se pueden corregir con el formulario de SACYL. |
+| Cataluña | Girona | Revisad los dos apartados de la Generalitat y la diferencia entre corregir datos y pedir un nombre de uso en CatSalut. |
+| Extremadura | Cáceres | Consultad la ficha del municipio y el apartado sobre la tarjeta del SES. |
+| Galicia | A Coruña | Comparad la oficina de la ciudad con otra. Comprobad el aviso sobre los datos del hospital. |
+| Comunidad de Madrid | Madrid | Revisad la opción de Torrejón de Ardoz y cuándo hace falta el anexo I de la tarjeta sanitaria. |
+| Región de Murcia | Murcia | Buscad Abanilla y revisad qué permite el trámite en línea de la tarjeta. |
+| Comunidad Foral de Navarra | Navarra | Buscad los datos de contacto de la oficina elegida y el punto de atención de la tarjeta sanitaria. |
+| País Vasco | Bizkaia | Comparad la primera cita por correo con el recorrido de solo nombre. |
+| La Rioja | La Rioja | Consultad las opciones de Logroño, Calahorra y Haro. |
+| Comunitat Valenciana | Valencia / València | Buscad la nota de la oficina n.º 2. Al elegir Alicante o Castellón debe desaparecer. |
+| Ceuta | Ceuta | Comprobad la ficha de la plaza de España y el enlace a los centros de salud de Ceuta. |
+| Melilla | Melilla | Buscad el teléfono de Registro y el de Administración del centro de salud. |
+
+**Alcance de la revisión.** Se han consultado fuentes públicas y se han probado recorridos simulados. Las agendas de las oficinas cambian. No se ha reservado cita ni enviado documentación. Las plataformas educativas dependen del centro. Para actualizar el expediente escolar, la guía remite a secretaría. Si la familia prefiere no indicar provincia, conserva las instrucciones generales.
 
 ## Pruebas con familias ficticias
 
@@ -31,7 +59,7 @@ Para proponer correcciones, utiliza la ficha de **Notas para la revisión**. Usa
 
 ## Privacidad
 
-La página no pide nombres, fechas de nacimiento ni números de documento. Las respuestas y las marcas se mantienen en el formulario de la pestaña. La guía no las guarda en el navegador, en la URL ni en un servidor. No incorpora analítica, fuentes remotas ni recursos externos de carga automática. El alojamiento y los sitios enlazados aplican sus propias políticas. Un PDF guardado o impreso puede revelar el itinerario elegido.
+La página no pide nombres, fechas de nacimiento ni números de documento. Las respuestas y las marcas se mantienen en el formulario de la pestaña. La guía no las guarda en el navegador, en la URL ni en un servidor. No incorpora analítica, fuentes remotas ni recursos externos de carga automática. Al abrir un enlace al directorio provincial del Ministerio, la dirección de destino incluye el código de la provincia elegida. El alojamiento y los sitios enlazados aplican sus propias políticas. Un PDF guardado o impreso puede revelar el itinerario elegido.
 
 ## Generar y comprobar
 
@@ -42,9 +70,9 @@ python3 src/build.py
 python3 -m unittest -v
 ```
 
-Abre `dist/index.html` en un navegador moderno. El archivo funciona también sin conexión salvo los enlaces externos. El contenido y las decisiones se generan en `src/build.py`. Los datos territoriales se mantienen en `src/local.py` y `src/salud.json`. La navegación de `src/steps.js` es opcional. Los estilos usan el selector CSS `:has()`.
+Abre `dist/index.html` en un navegador moderno. El archivo funciona también sin conexión salvo los enlaces externos. El contenido y las decisiones se generan en `src/build.py`. Las citas, los códigos de provincia y los contactos de las delegaciones están en `src/local.py`. Los datos de salud y los enlaces educativos están en `src/salud.json` y `src/educacion.json`. La navegación de `src/steps.js` es opcional. Los estilos usan el selector CSS `:has()`.
 
-Las pruebas comparan las reglas de visibilidad con una tabla de decisiones independiente, comprueban las tareas, las opciones territoriales y la selección de modelos. No certifican la vigencia de las normas ni la disponibilidad de las citas. Revisa los enlaces y los cambios de criterio antes de cada publicación.
+Las pruebas comparan las reglas de visibilidad con una tabla de decisiones independiente. Cubren 9.000 combinaciones de respuestas completas y parciales. Las [pruebas territoriales](test_territorios.py) comprueban cinco recorridos en cada una de las 50 provincias y las dos ciudades autónomas, además de casos sin provincia y cambios de respuesta. No certifican la vigencia de las normas ni la disponibilidad de las citas. Revisa los enlaces y los cambios de criterio antes de cada publicación.
 
 ## Publicación y WordPress
 
