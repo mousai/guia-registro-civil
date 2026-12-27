@@ -15,6 +15,19 @@
     if (!form || pages.length !== 4 || !plan || !one('[data-next]') ||
         !one('#cg-nombre') || !one('#cg-prov') || !visible(pages[0])) return;
     let pos = 0;
+    // Los contenedores CSS deciden qué preguntas hacen falta. La navegación
+    // solo busca la siguiente o la anterior que corresponda a esta familia.
+    function adjacent(delta) {
+      let i = pos + delta;
+      while (i > 0 && i < pages.length &&
+             getComputedStyle(pages[i].parentElement).display === 'none') i += delta;
+      return Math.max(0,i);
+    }
+    function updateNext() {
+      const ready = getComputedStyle(plan.parentElement).display !== 'none';
+      const last = pos === pages.length-1 || (ready && adjacent(1) === pages.length);
+      one('[data-next] span').textContent = last ? 'Ver mi guía' : 'Continuar';
+    }
     function show(i, focus = true) {
       pos = i;
       if (i !== pages.length) root.classList.remove('cg-demo');
@@ -22,7 +35,7 @@
       root.classList.toggle('cg-final',end);
       root.classList.toggle('cg-start',pos === 0);
       pages.forEach((section,j) => section.classList.toggle('cg-off',pos !== j));
-      one('[data-next] span').textContent = pos === 3 ? 'Ver mi guía' : 'Continuar';
+      updateNext();
       error.textContent = '';
       if (!focus) return;
       const panel = end ? plan : pages[pos];
@@ -49,7 +62,7 @@
           return;
         }
       }
-      show(pos+1);
+      show(adjacent(1));
     }
     form.addEventListener('submit',e=>e.preventDefault());
     form.addEventListener('change',e=>{
@@ -62,6 +75,7 @@
       if (['cg-via','cg-edad','cg-nac','cg-ahora'].includes(e.target.name)) {
         all('[name="cg-familia"]').forEach(el=>{el.checked=false});
       }
+      updateNext();
     });
     const sample = one('[data-sample]');
     if (sample) sample.addEventListener('click', () => {
@@ -72,10 +86,13 @@
       show(pages.length);
     });
     one('[data-next]').addEventListener('click',next);
-    one('[data-back]').addEventListener('click',()=>show(Math.max(0,pos-1)));
+    one('[data-back]').addEventListener('click',()=>show(adjacent(-1)));
     all('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>show(0)));
     all('[data-print]').forEach(btn=>btn.addEventListener('click',()=>window.print()));
-    form.addEventListener('reset',()=>{setTimeout(()=>show(0),0)});
+    form.addEventListener('reset',()=>{
+      all('details').forEach(el=>{el.open=false});
+      setTimeout(()=>show(0),0);
+    });
     const copy = one('[data-copy]');
     if (copy) copy.addEventListener('click',async ()=>{
       const msg=one('.cg-copymsg');

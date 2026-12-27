@@ -117,15 +117,15 @@ def expected(via, age, nation, now, family, doc, place):
     pending = name or court or registry
     done = via == "hecho"
     es = nation == "es"
-    needs_family = es and (pending or done)
+    needs_family = es and pending and age in ("hasta11", "a12", "a14")
     independent = age == "a16" or done
     can_act = independent or family in ("acuerdo", "unica")
-    eligible = needs_family and can_act
+    eligible = es and (done or (pending and can_act))
     blocked = bool(age) and needs_family and not independent and family in ("opone", "incierto")
     age_ok = bool(via and age and nation and (not (es and choice) or now))
     family_ok = age_ok and (not needs_family or bool(family))
     return dict(stage2=bool(via), stage3=age_ok, stage4=family_ok,
-                ready=family_ok and bool(place) and (not eligible or bool(doc)),
+                ready=family_ok and (not eligible or bool(place and doc)),
                 family=needs_family, eligible=eligible, blocked=blocked,
                 namepath=name, court=court, registry=registry, change=pending,
                 defer=age == "hasta11" and (via == "sexo" or (choice and now == "espera")))
@@ -193,10 +193,8 @@ class RouteTests(unittest.TestCase):
                     groups_shown.add("ahora")
             if path["stage3"] and path["family"]:
                 groups_shown.add("familia")
-            if path["stage4"]:
-                groups_shown.add("prov")
-                if path["eligible"]:
-                    groups_shown.add("doc")
+            if path["stage4"] and path["eligible"]:
+                groups_shown.update(("prov", "doc"))
             self.assertEqual(set(self.visible(self.form.controls, state)), groups_shown, case)
 
     def test_privacidad(self):
@@ -240,6 +238,18 @@ class RouteTests(unittest.TestCase):
             for term in ("localStorage", "sessionStorage", "sendBeacon", "fetch(",
                          "XMLHttpRequest", "document.cookie", "indexedDB", "@import"):
                 self.assertNotIn(term, html)
+
+    def test_lenguaje_familiar(self):
+        portada = guide["intro"] + guide["p1"]
+        self.assertIn("marcador de género", portada)
+        self.assertIn("«Sexo» en el certificado de nacimiento", portada)
+        self.assertNotIn("sexo registral", portada.lower())
+        self.assertIn("marcador de género", guide["planlabels"])
+        self.assertIn("«Sexo registral»", guide["sexflow"])
+        self.assertIn("«rectificación del sexo»", guide["sexflow"])
+        self.assertIn("¿Estáis de acuerdo con este cambio?", guide["p3"])
+        self.assertIn("no puede ir a la cita", guide["p3"])
+        self.assertIn("No me contestan o tengo dudas", guide["p3"])
 
     def test_controles(self):
         self.assertCountEqual(self.form.radios, [
