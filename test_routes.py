@@ -77,7 +77,7 @@ class Markup(HTMLParser):
     """Registra para cada bloque todos los filtros ancestros, incluidos los anidados."""
     def __init__(self, html):
         super().__init__()
-        self.stack, self.tasks, self.links = [], [], []
+        self.stack, self.tasks, self.links, self.texts = [], [], [], []
         self.options, self.radios, self.controls = [], [], []
         self.feed(html)
         self.close()
@@ -102,6 +102,10 @@ class Markup(HTMLParser):
             self.controls.append((a["name"][3:], chain))
         if tag == "select" and a.get("id") == "cg-prov":
             self.controls.append(("prov", chain))
+
+    def handle_data(self, data):
+        if data.strip():
+            self.texts.append((data.strip(), tuple(key for key in self.stack if key)))
 
     def handle_endtag(self, tag):
         if tag == "div":
@@ -198,6 +202,47 @@ class RouteTests(unittest.TestCase):
             if path["stage4"] and path["eligible"]:
                 groups_shown.update(("prov", "doc"))
             self.assertEqual(set(self.visible(self.form.controls, state)), groups_shown, case)
+
+    def test_solo_nombre_sin_cambio_posterior(self):
+        """El derecho y el criterio de uso son comunes. Cambia quién lo pide."""
+        for age in GROUPS["edad"]:
+            for place in ("XX", "AR", "CN", "MD"):
+                with self.subTest(age=age, place=place):
+                    # También cubre una respuesta familiar que quedó marcada al cambiar la edad.
+                    state = answers(place, "nombre", age, "es", "dni",
+                                    "opone" if age == "a16" else "acuerdo")
+                    text = " ".join(self.visible(self.result.texts, state))
+                    links = self.visible(self.result.links, state)
+                    self.assertIn("ni comprometerse a hacerlo más adelante", text)
+                    self.assertIn("Una persona no binaria", text)
+                    self.assertIn("No hace falta demostrar que ya usa ese nombre.", text)
+                    self.assertNotIn("por ahora", text)
+                    self.assertNotIn("tampoco deberían", text)
+                    for anchor in ("#a4-10", "#a5-3"):
+                        self.assertIn(guide["ley"] + anchor, links)
+                    self.assertIn(guide["instr"] + "#se-2", links)
+                    self.assertIn(guide["lrc"] + "#a52", links)
+                    self.assertEqual("Solicito el cambio de nombre" in text, age == "a16")
+                    self.assertEqual("Pedimos el cambio de nombre" in text, age != "a16")
+                    self.assertEqual(guide["lrc"] + "#a57" in links, age == "a16")
+                    self.assertEqual("hacer el trámite en su nombre" in text, age != "a16")
+
+    def test_limites_del_cambio_de_nombre(self):
+        for route, solo, proof in (
+                ("nombre a12 es opone", True, False),
+                ("nombre hasta11 es incierto", True, False),
+                ("ambos hasta11 es ahora acuerdo dni", False, True),
+                ("ambos a12 es acuerdo dni", False, False),
+                ("sexo a14 es acuerdo dni", False, False),
+                ("nombre a16 otro", False, False),
+                ("nombre a16 duda", False, False),
+                ("hecho a16 es dni", False, False)):
+            with self.subTest(route=route):
+                state = answers("MD", *route.split())
+                text = " ".join(self.visible(self.result.texts, state))
+                self.assertEqual("Una persona no binaria" in text, solo)
+                self.assertEqual("No hace falta demostrar que ya usa ese nombre." in text, proof)
+                self.assertEqual("Solo el nombre por ahora" in text, "ahora" in route)
 
     def test_privacidad(self):
         class Privacy(HTMLParser):

@@ -6,6 +6,12 @@ Prototipo independiente en español para revisar con familias y profesionales. E
 
 En las preguntas usamos **marcador de género** y explicamos cómo identificar ese dato en el certificado de nacimiento. En el paso de rellenar la solicitud mostramos también la etiqueta «Sexo registral» que aparece en los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
 
+## Cambiar solo el nombre
+
+Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que iniciar el cambio de marcador ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el marcador. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
+
+La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/) sobre la prueba de uso previo para todas las edades hasta los 18. El [art. 52 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a52) regula el cambio por uso habitual. La [instrucción sexta](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2) explica el criterio para menores trans y menciona expresamente a los representantes de menores de 16 años. Con 16 o 17 años, la propia persona puede presentar la solicitud según el [art. 57.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a57).
+
 ## Pruebas por territorio
 
 En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el marcador de género. En casa estáis de acuerdo.
