@@ -242,7 +242,11 @@ def healthbox(code, info):
     return when(region(code),localbox(service,lines))
 
 healthlinks=''.join(healthbox(k,info) for k,info in salud.items())
-schoollinks=''.join(when(region(k),par('Si vuestro centro lo usa, podéis consultar este recurso. '+link(url,title))) for k,(url,title) in educacion.items())
+schooltips={
+    'IB': 'Si usáis GestIB, podéis ver el nombre en «Dades personals» (datos personales).',
+    'MC': 'Si usáis Mirador y no podéis entrar, pedid a secretaría que compruebe qué nombre aparece en la ficha.'
+}
+schoollinks=''.join(when(region(k),par(schooltips.get(k,'Si vuestro centro lo usa, podéis consultar este recurso.')+' '+link(url,title))) for k,(url,title) in educacion.items())
 def contact_area(code):
     address=delegaciones.get(code,'contacto')+'@chrysallis.org'
     label='Para hablar con familias de tu zona, escribe a ' if code in delegaciones else 'Para hablar con otras familias, escribe a '
@@ -463,12 +467,12 @@ sources=f'''<details class="cg-sources"><summary>Sobre esta guía y sus fuentes<
 <p>Si ya hay una solicitud en marcha, vivís fuera de España, hay dudas sobre la tutela o queréis deshacer un cambio anterior, pedid ayuda para vuestro caso. Para volver al sexo registral anterior hay que esperar seis meses desde que se anotó el cambio. Si después se quiere volver a cambiar, hace falta permiso del juzgado (art. 47 de la Ley 4/2023).</p>
 <p>La ley es estatal. La forma de pedir cita puede cambiar de una oficina a otra. Usamos la provincia para mostrarte oficinas cercanas, el servicio de salud y un recurso para familias del centro educativo. Consultad en la oficina si tenéis dudas sobre qué cita pedir. Las normas de familia que se aplican a vuestro caso pueden variar.</p>
 {listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
-<p>Versión 1.0.0 · 28 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de cada servicio. Los formularios y las citas pueden cambiar.</p></details>'''
+<p>Versión 1.0.1 · 28 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de los servicios y a guías de ayuda. Los formularios y las citas pueden cambiar.</p></details>'''
 intro=f'''<div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
 <h1>Cambio de nombre y <em>sexo registral</em></h1>
 <p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta el cambio de documentos.</p></div>
 <div class="cg-art">{read("alas.svg")}</div></div>'''
-printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.0</div>'''
+printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.1</div>'''
 panelnav=f'''<p class="cg-error" role="alert"></p>
 <div class="cg-nav cg-js"><button type="button" data-back class="cg-link">{icon('back')} Atrás</button>
 <button type="button" class="cg-btn" data-next><span>Continuar</span>{icon('arrow')}</button></div>'''

@@ -127,6 +127,18 @@ class Territorios(unittest.TestCase):
             self.assertFalse(any('/printpdf/173' in u or 'Manual%2BFenicia' in u for u in links))
         self.assertNotIn('PDF', guide['salud']['CM'][2])
 
+    def test_ayuda_escolar_por_territorio(self):
+        destinos = {
+            'AR': 'https://educa.aragon.es/-/video-sigad-didactica-familias',
+            'IB': 'https://www.iessarenal.net/wp-content/uploads/sites/182/2024/03/MANUAL-DUS-DEL-GESTIB-Families.pdf#page=18',
+            'MC': 'https://tiernogalvan.com/acceso-mirador/#accesomirador',
+        }
+        for area, num in PROVINCIAS.values():
+            links = enlaces(area, num, 'hecho a14 es dni')
+            for zona, destino in destinos.items():
+                self.assertEqual(links.count(destino), int(area == zona))
+            self.assertFalse(any('suportgestib.caib.es/' in u or 'EDUCARM_MIRADOR' in u for u in links))
+
     def test_casos_de_oficinas(self):
         for label,(area,num) in PROVINCIAS.items():
             links=enlaces(area,num,'ambos a14 es acuerdo dni')
