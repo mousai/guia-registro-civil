@@ -99,16 +99,6 @@
       all('details').forEach(el=>{el.open=false});
       setTimeout(()=>show(0),0);
     });
-    const copy = one('[data-copy]');
-    if (copy) copy.addEventListener('click',async ()=>{
-      const msg=one('.cg-copymsg');
-      try {
-        await navigator.clipboard.writeText(one('.cg-template').innerText);
-        msg.textContent='Ficha copiada. No incluye respuestas.';
-      } catch {
-        msg.textContent='Selecciona y copia el texto de la ficha.';
-      }
-    });
     root.classList.add('cg-active');
     show(0,false);
   }

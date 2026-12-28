@@ -463,16 +463,12 @@ sources=f'''<details class="cg-sources"><summary>Sobre esta guía y sus fuentes<
 <p>Si ya hay una solicitud en marcha, vivís fuera de España, hay dudas sobre la tutela o queréis deshacer un cambio anterior, pedid ayuda para vuestro caso. Para volver al sexo registral anterior hay que esperar seis meses desde que se anotó el cambio. Si después se quiere volver a cambiar, hace falta permiso del juzgado (art. 47 de la Ley 4/2023).</p>
 <p>La ley es estatal. La forma de pedir cita puede cambiar de una oficina a otra. Usamos la provincia para mostrarte oficinas cercanas, el servicio de salud y un recurso para familias del centro educativo. Consultad en la oficina si tenéis dudas sobre qué cita pedir. Las normas de familia que se aplican a vuestro caso pueden variar.</p>
 {listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
-<p>Información consultada el 28 de diciembre de 2026. Prototipo independiente pendiente de revisión jurídica. Incluye las 17 comunidades autónomas, Ceuta y Melilla. Los enlaces llevan a las páginas de cada servicio. Los formularios y las citas pueden cambiar.</p></details>'''
-feedback='''<details class="cg-feedback"><summary>Notas para la revisión</summary>
-<p>Probamos la guía con casos ficticios. Para proponer una mejora al equipo, copia esta ficha en vuestro canal habitual. No incluyas datos de menores, documentos ni capturas con información personal.</p>
-<div class="cg-template">Guía v0.3.3 · Paso o título del apartado<br>Caso ficticio probado<br>Qué aparece y qué debería aparecer<br>Fuente o enlace, si lo hay</div>
-<button type="button" class="cg-js cg-link" data-copy>Copiar ficha en blanco</button><span class="cg-copymsg" role="status"></span></details>'''
+<p>Versión 1.0.0 · 28 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de cada servicio. Los formularios y las citas pueden cambiar.</p></details>'''
 intro=f'''<div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
 <h1>Cambio de nombre y <em>sexo registral</em></h1>
 <p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta el cambio de documentos.</p></div>
 <div class="cg-art">{read("alas.svg")}</div></div>'''
-printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · Borrador v0.3.3</div>'''
+printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.0</div>'''
 panelnav=f'''<p class="cg-error" role="alert"></p>
 <div class="cg-nav cg-js"><button type="button" data-back class="cg-link">{icon('back')} Atrás</button>
 <button type="button" class="cg-btn" data-next><span>Continuar</span>{icon('arrow')}</button></div>'''
@@ -489,13 +485,13 @@ result=when(ready,f'''<section class="cg-plan" tabindex="-1" aria-label="Guía p
 <p class="cg-plain">Si cambias las respuestas, revisa las marcas o pulsa «Empezar de nuevo». Puedes imprimir la guía desde el navegador.</p>
 {overview}
 {when(inv(blocked),'<div class="cg-contact"><strong>¿Te han quedado dudas?</strong>'+local_contacts+par('Para dudas legales, puedes escribir a '+contact+'. En el primer mensaje cuéntales qué te preocupa sin incluir nombres, números de DNI ni documentos.')+'</div>')}
-<p class="cg-fine">Borrador para revisión · 28/12/2026. Orientación general para España. Confirmad el procedimiento en la oficina que corresponda.</p>
+<p class="cg-fine">Orientación general para España · 28/12/2026. Confirmad el procedimiento en la oficina que corresponda.</p>
 <div class="cg-action cg-js"><button type="button" class="cg-link" data-edit>{icon("back")} Revisar respuestas</button><button type="button" class="cg-btn" data-print>{icon("print")} Imprimir o guardar PDF</button></div>
 </section>''')
 fragment=f'''<div id="ch-guia" lang="es">
 <div class="cg-fallback">Esta guía necesita un navegador actualizado y estilos activos. Si necesitas ayuda, escribe a {contact}.</div>
 <div class="cg-main" hidden>
-<div class="cg-top"><span class="cg-title"><span class="cg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Guía para familias</span><span class="cg-draft">Borrador para revisión · v0.3.3</span></div>
+<div class="cg-top"><span class="cg-title"><span class="cg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Guía para familias</span><span class="cg-date">28 de diciembre de 2026</span></div>
 <form autocomplete="off" method="dialog" class="cg-form">
 <div class="cg-card">{intro}<div class="cg-right">
 {p1}{p2}{p3}{p4}{panelnav}
@@ -504,7 +500,7 @@ fragment=f'''<div id="ch-guia" lang="es">
 <div class="cg-base"><span>{icon('lock')} La guía no guarda ni envía tus respuestas.</span>
 <button type="reset" class="cg-link cg-reset">{icon('reset')} Empezar de nuevo</button></div>
 </form>
-<footer class="cg-foot">{sources}{feedback}
+<footer class="cg-foot">{sources}
 <div class="cg-help">{icon("help")}{link(cb+'contacto_chrysallis_familias_menores_trans/','Contacto de Chrysallis')}</div></footer>
 </div></div>'''
 # Las variantes de WordPress usan los mismos datos, enlaces y reglas.
@@ -524,10 +520,11 @@ js=read('steps.js')
 header='''<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="canonical" href="https://chrysallis.org/guia-registro-civil/">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<title>Guía para familias · Registro Civil · Borrador</title>
+<title>Cambio de nombre y sexo registral en España · Guía para familias</title>
+<meta name="description" content="Guía paso a paso para familias de menores trans. Consulta dónde pedir cita, qué documentos llevar al Registro Civil y cómo actualizar el DNI, la tarjeta sanitaria y los datos del cole.">
 <link rel="icon" href="data:,">
 <style>body{margin:0;background:#faf8f5}main{display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:24px;box-sizing:border-box}@media(max-width:640px){main{padding:10px}}@media print{body{background:white}main{display:block;min-height:0;padding:0}}</style>'''
 def build():

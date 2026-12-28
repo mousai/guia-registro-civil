@@ -1,8 +1,8 @@
 # guia-registro-civil
 
-[Guía para familias](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
+[Guía para familias](https://chrysallis.org/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
 
-Prototipo independiente en español para revisar con familias y profesionales. Explica cómo solicitar el cambio de nombre o de sexo registral en España. Está pensado para familias de peques y adolescentes trans. El contenido está pendiente de revisión jurídica. No es una publicación oficial de Chrysallis ni de la Administración.
+Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar el cambio de nombre o de sexo registral y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
 
 En la guía usamos **sexo registral**, que es el dato que aparece como «Sexo» en el certificado de nacimiento. Es el término que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
 
@@ -71,7 +71,7 @@ Para repetir algunas pruebas, pulsa **Empezar de nuevo** y elige las respuestas 
 
 En una prueba con alguien que nunca haya hecho el trámite, deja que elija sin darle pistas. Pídele que te cuente con sus palabras qué haría mañana, quién tendría que ir y qué llevaría. Anota dónde dudó y qué palabra le hizo detenerse.
 
-Para proponer correcciones, utiliza la ficha de **Notas para la revisión**. Usa solo casos ficticios. El repositorio es público. No publiques datos de menores, documentos ni capturas de expedientes.
+Para proponer correcciones, indica el paso, el problema y la fuente que lo aclara. Usa solo casos ficticios. El repositorio es público. No publiques datos de menores, documentos ni capturas de expedientes.
 
 ## Privacidad
 
@@ -96,4 +96,6 @@ La rama `main` contiene las fuentes y las pruebas. GitHub Pages sirve la raíz d
 
 El generador produce también `dist/bloque-sin-js.txt` para un bloque HTML personalizado y `dist/bloque.txt` con navegación opcional. Si el editor filtra etiquetas, integra por separado `contenido.html`, `estilos.css` y, si se desea, `pasos.js` a través del tema. Prueba primero en un entorno de ensayo. Verifica que el editor conserva el formulario, los atributos y los estilos, y que solo hay una instancia por página.
 
-Usa siempre el archivo generado `dist/estilos.css`. Incluye las reglas que muestran u ocultan cada paso según las respuestas. El dibujo de `src/alas.svg` ya está integrado en el HTML. Si modificas el dibujo o los estilos de base, vuelve a generar los archivos. Antes de publicar, comprueba los avisos de borrador, la configuración de indexación y la privacidad de la página de destino.
+Usa siempre el archivo generado `dist/estilos.css`. Incluye las reglas que muestran u ocultan cada paso según las respuestas. El dibujo de `src/alas.svg` ya está integrado en el HTML. Si modificas el dibujo o los estilos de base, vuelve a generar los archivos. Antes de publicar, comprueba la configuración de indexación y la privacidad de la página de destino.
+
+Los dos documentos HTML completos indican la URL de Chrysallis como canónica. La indexación también depende de las cabeceras HTTP del sitio. Si se publica mediante un plugin, comprueba la respuesta de la URL pública con la sesión cerrada. La política de referencia sigue siendo `no-referrer`.

@@ -325,6 +325,19 @@ class RouteTests(unittest.TestCase):
                          "XMLHttpRequest", "document.cookie", "indexedDB", "@import"):
                 self.assertNotIn(term, html)
 
+    def test_publicacion(self):
+        for nombre in ("index.html", "sin-js.html", "contenido.html",
+                       "bloque.txt", "bloque-sin-js.txt"):
+            with self.subTest(nombre=nombre):
+                pagina = (SRC.parent / "dist" / nombre).read_text(encoding="utf-8")
+                for texto in ("noindex", "borrador", "prototipo", "notas para la revisión",
+                              "data-copy", "clipboard", "cg-feedback"):
+                    self.assertNotIn(texto, pagina.casefold())
+                self.assertIn("Sobre esta guía y sus fuentes", pagina)
+                if nombre in ("index.html", "sin-js.html"):
+                    self.assertIn('<meta name="referrer" content="no-referrer">', pagina)
+                    self.assertIn('<link rel="canonical" href="https://chrysallis.org/guia-registro-civil/">', pagina)
+
     def test_lenguaje_familiar(self):
         portada = guide["intro"] + guide["p1"]
         self.assertIn("Cambio de nombre y <em>sexo registral</em>", portada)

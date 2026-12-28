@@ -117,6 +117,16 @@ class Territorios(unittest.TestCase):
                 # Sin provincia se conserva el buscador para comprobar la resolución judicial.
                 self.assertEqual(links.count(guide['REGISTRO']), int(area=='XX' and caso=='ambos a12'))
 
+    def test_recursos_de_familias(self):
+        fenicia = "https://ceipconstitucion.educacion.es/documents/d/ceip-constitucion/acceso_fenicia_tutor_legal"
+        sescam = "https://sanidad.castillalamancha.es/ciudadanos/tarjetasanitaria/informacion/como-conseguir-la-tarjeta-sanitaria"
+        for area, num in PROVINCIAS.values():
+            links = enlaces(area, num, 'hecho a14 es dni')
+            self.assertEqual(links.count(fenicia), int(area in ('CE', 'ML')))
+            self.assertEqual(links.count(sescam), int(area == 'CM'))
+            self.assertFalse(any('/printpdf/173' in u or 'Manual%2BFenicia' in u for u in links))
+        self.assertNotIn('PDF', guide['salud']['CM'][2])
+
     def test_casos_de_oficinas(self):
         for label,(area,num) in PROVINCIAS.items():
             links=enlaces(area,num,'ambos a14 es acuerdo dni')
