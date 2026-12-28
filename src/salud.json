@@ -47,7 +47,7 @@
     "Sanidad de Castilla y León (SACYL)",
     "https://www.saludcastillayleon.es/ciudadanos/es/serviciosonline/tarjeta-sanitaria/informacion-procedimiento",
     "Cuándo pedir una tarjeta nueva y dónde entregar la anterior",
-    "Pedid en el mostrador de Administración de vuestro centro de salud que actualicen su ficha. Si solicitáis una tarjeta nueva, llevad la anterior para entregarla. El formulario en línea permite corregir el nombre, pero no tiene casilla para el marcador de género.",
+    "Pedid en el mostrador de Administración de vuestro centro de salud que actualicen su ficha. Si solicitáis una tarjeta nueva, llevad la anterior para entregarla. El formulario en línea permite corregir el nombre, pero no tiene casilla para el sexo registral.",
     "https://fota.saludcastillayleon.es/FOTA/cambio-datos-personales",
     "Formulario para corregir el nombre en la tarjeta"
   ],
@@ -61,7 +61,7 @@
     "Servicio Extremeño de Salud (SES)",
     "https://saludextremadura.ses.es/filescms/web/uploaded_files/CustomContentResources/Gu%C3%ADa-protocolo-trans-en-el-SES.pdf#page=6",
     "Actualizar la tarjeta del SES (PDF, página 6)",
-    "En el centro de salud, pedid el formulario para actualizar el nombre o el marcador de género de la tarjeta. Indicad que el cambio ya consta en el Registro Civil. El SES pide una copia del DNI. Si aún no lo tiene, preguntad qué documento podéis presentar."
+    "En el centro de salud, pedid el formulario para actualizar en la tarjeta el nombre o el sexo registral. Indicad que el cambio ya consta en el Registro Civil. El SES pide una copia del DNI. Si aún no lo tiene, preguntad qué documento podéis presentar."
   ],
   "GA": [
     "Servizo Galego de Saúde (SERGAS)",
@@ -107,7 +107,7 @@
     "Conselleria de Sanidad",
     "https://www.san.gva.es/es/web/tarjeta-sanitaria/tramites-tarjeta-sip",
     "Trámites de la tarjeta SIP y cita en el centro de salud",
-    "En el mostrador del centro de salud, pedid que actualicen los datos de identificación en el SIP, el registro de la tarjeta sanitaria. El trámite por internet para actualizar los datos de contacto no permite cambiar el nombre ni el marcador de género."
+    "En el mostrador del centro de salud, pedid que actualicen los datos de identificación en el SIP, el registro de la tarjeta sanitaria. El trámite por internet para actualizar los datos de contacto no permite cambiar el nombre ni el sexo registral."
   ],
   "CE": [
     "Instituto Nacional de Gestión Sanitaria (INGESA)",

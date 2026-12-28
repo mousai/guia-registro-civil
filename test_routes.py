@@ -327,10 +327,12 @@ class RouteTests(unittest.TestCase):
 
     def test_lenguaje_familiar(self):
         portada = guide["intro"] + guide["p1"]
-        self.assertIn("marcador de género", portada)
+        self.assertIn("Cambio de nombre y <em>sexo registral</em>", portada)
         self.assertIn("«Sexo» en el certificado de nacimiento", portada)
-        self.assertNotIn("sexo registral", portada.lower())
-        self.assertIn("marcador de género", guide["planlabels"])
+        self.assertNotIn("marcador", guide["fragment"].casefold())
+        self.assertIn("Nombre y sexo registral", guide["planlabels"])
+        self.assertIn("Solo sexo registral", guide["planlabels"])
+        self.assertIn("El sexo registral es el dato", guide["p1"])
         self.assertIn("«Sexo registral»", guide["sexflow"])
         self.assertIn("«rectificación del sexo»", guide["sexflow"])
         self.assertIn("¿Estáis de acuerdo con este cambio?", guide["p3"])

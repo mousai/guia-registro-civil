@@ -46,7 +46,7 @@ class Familias(unittest.TestCase):
         self.comprobar("nombre a12 es opone", ["facultad", "desacuerdo", "consulta"])
 
     def test_defensor_judicial(self):
-        """Tiene 12 años y uno de nosotros se opone a que cambie el marcador de género."""
+        """Tiene 12 años y uno de nosotros se opone a que cambie el sexo registral."""
         enlaces = self.comprobar("sexo a12 es opone", ["defensor", "alcance", "consulta"])
         self.assertNotIn(rutas.guide["judicial"], enlaces)
 
@@ -68,7 +68,7 @@ class Familias(unittest.TestCase):
         self.assertIn("https://sede.comunidad.madrid/prestacion-social/tarjeta-sanitaria", enlaces)
 
     def test_solo_nombre(self):
-        """En Zaragoza, nuestra hija de 15 años quiere cambiar el nombre sin tocar el marcador de género."""
+        """En Zaragoza, nuestra hija de 15 años quiere cambiar el nombre sin tocar el sexo registral."""
         enlaces = self.comprobar("nombre a14 es acuerdo dni", NOMBRE + RENOVACION, "AR")
         self.assertNotIn(rutas.guide["AR_SEXO"], enlaces)
 
@@ -77,7 +77,7 @@ class Familias(unittest.TestCase):
         self.comprobar("nombre a16 es dni", NOMBRE + RENOVACION, "XX")
 
     def test_sin_permiso_parental(self):
-        """En Vitoria, nuestra hija de 17 años quiere cambiar el marcador de género por su cuenta."""
+        """En Vitoria, nuestra hija de 17 años quiere cambiar el sexo registral por su cuenta."""
         enlaces = self.comprobar("sexo a16 es dni", REGISTRO + RENOVACION, "PV")
         self.assertIn(rutas.guide["EUS"], enlaces)
 

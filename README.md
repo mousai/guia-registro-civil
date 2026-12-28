@@ -2,13 +2,13 @@
 
 [Guía para familias](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
 
-Prototipo independiente en español para revisar con familias y profesionales. Explica cómo cambiar el nombre o el marcador de género en el Registro Civil en España. Está pensado para familias de peques y adolescentes trans. El contenido está pendiente de revisión jurídica. No es una publicación oficial de Chrysallis ni de la Administración.
+Prototipo independiente en español para revisar con familias y profesionales. Explica cómo solicitar el cambio de nombre o de sexo registral en España. Está pensado para familias de peques y adolescentes trans. El contenido está pendiente de revisión jurídica. No es una publicación oficial de Chrysallis ni de la Administración.
 
-En las preguntas usamos **marcador de género** y explicamos cómo identificar ese dato en el certificado de nacimiento. En el paso de rellenar la solicitud mostramos también la etiqueta «Sexo registral» que aparece en los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
+En la guía usamos **sexo registral**, que es el dato que aparece como «Sexo» en el certificado de nacimiento. Es el término que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
 
 ## Cambiar solo el nombre
 
-Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que iniciar el cambio de marcador ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el marcador. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
+Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que cambiar su sexo registral ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el sexo registral. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
 
 La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/) sobre la prueba de uso previo para todas las edades hasta los 18. El [art. 52 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a52) regula el cambio por uso habitual. La [instrucción sexta](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2) explica el criterio para menores trans y menciona expresamente a los representantes de menores de 16 años. Con 16 o 17 años, la propia persona puede presentar la solicitud según el [art. 57.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a57).
 
@@ -17,14 +17,14 @@ La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-
 La provincia de residencia sirve para mostrar oficinas cercanas y recursos de salud y educación. Para buscar una oficina de otra provincia, usad el directorio nacional que aparece en el paso de entrega. No hace falta cambiar la respuesta sobre dónde vivís.
 
 - **Solo el nombre.** Se puede entregar la solicitud en cualquier oficina del Registro Civil. Otra oficina puede encargarse de decidir. Chrysallis recomienda empezar por la del domicilio. Véanse la [Ley del Registro Civil, art. 20.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a20) y la [orientación de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/).
-- **Marcador de género desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
-- **Marcador de género con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
+- **Cambio de sexo registral desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
+- **Cambio de sexo registral con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
 
 La posibilidad de elegir oficina se refiere a la presentación inicial. Si ya hay una solicitud en marcha, consultad su estado antes de hacer otra gestión. Algunas webs de cita, como la de [Torrejón de Ardoz](https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz), aplican restricciones de empadronamiento. Conviene llamar antes de desplazarse.
 
 ## Pruebas por territorio
 
-En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el marcador de género. En casa estáis de acuerdo.
+En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el sexo registral. En casa estáis de acuerdo.
 
 Cambia **Provincia o ciudad del ejemplo** para ver el mismo caso en otro lugar. Se actualizan las instrucciones, los enlaces y el contacto de apoyo. Las casillas se desmarcan al cambiar de provincia. Para probar otra edad u otro trámite, pulsa **Revisar respuestas**. En la versión sin JavaScript, responde directamente a las preguntas.
 
@@ -64,7 +64,7 @@ Para repetir algunas pruebas, pulsa **Empezar de nuevo** y elige las respuestas 
 | --- | --- |
 | Como en el ejemplo de Madrid, pero una persona no puede ir a la cita. | Al elegir **Sí, estamos de acuerdo** se ven las mismas doce tareas y una frase para preguntar en la oficina cómo hacerlo. |
 | Tengo la custodia y mi expareja no contesta. | **No me contestan o tengo dudas** indica qué buscar en la sentencia y qué preguntar antes de pedir cita. |
-| Tiene 14 años, quiere cambiar el marcador de género y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
+| Tiene 14 años, quiere cambiar el sexo registral y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
 | Tiene 11 años y quiere hacer los dos cambios. | Puede elegir si quiere empezar por el nombre o esperar. |
 | Tiene 16 años y quiere hacer el trámite por su cuenta. | La guía se salta la pregunta sobre el acuerdo familiar. Distingue la cita del Registro de la del DNI. |
 | El cambio ya figura en el certificado de nacimiento. | **El Registro ya ha anotado el cambio** lleva a los pasos para actualizar los documentos. |
