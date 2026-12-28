@@ -105,6 +105,18 @@ class Territorios(unittest.TestCase):
             self.assertNotIn(guide['salud'][area][1],general)
             self.assertNotIn(guide['educacion'][area][0],general)
 
+    def test_directorio_nacional(self):
+        for area, num in [*PROVINCIAS.values(), ('XX', None)]:
+            for caso in ('nombre a12', 'ambos a14', 'sexo a16'):
+                with self.subTest(provincia=num, caso=caso):
+                    links = enlaces(area, num, caso+' es acuerdo dni')
+                    self.assertEqual(links.count(guide['REGISTRO']), 1)
+                    self.assertIn(guide['salud'][area][1], links)
+            for caso in ('ambos a12', 'hecho a16'):
+                links = enlaces(area, num, caso+' es acuerdo dni')
+                # Sin provincia se conserva el buscador para comprobar la resolución judicial.
+                self.assertEqual(links.count(guide['REGISTRO']), int(area=='XX' and caso=='ambos a12'))
+
     def test_casos_de_oficinas(self):
         for label,(area,num) in PROVINCIAS.items():
             links=enlaces(area,num,'ambos a14 es acuerdo dni')

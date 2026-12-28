@@ -203,6 +203,41 @@ class RouteTests(unittest.TestCase):
                 groups_shown.update(("prov", "doc"))
             self.assertEqual(set(self.visible(self.form.controls, state)), groups_shown, case)
 
+    def test_elegir_oficina_antes_de_indicar_provincia(self):
+        pantalla = Markup(guide["p4"])
+        aviso = "Podéis elegir la oficina del Registro Civil."
+        provincia = "¿En qué provincia o ciudad autónoma vivís?"
+        for caso in ("nombre a12 es acuerdo", "nombre a16 es", "ambos hasta11 es ahora unica",
+                     "sexo a14 es acuerdo", "ambos a16 es"):
+            with self.subTest(caso=caso):
+                texto = " ".join(self.visible(pantalla.texts, answers(None, *caso.split())))
+                self.assertLess(texto.index(aviso), texto.index(provincia))
+                self.assertIn("incluso en otra provincia", texto)
+                self.assertNotIn("primero hay que pedir permiso al juzgado", texto)
+        for caso in ("ambos a12 es acuerdo", "sexo a12 es unica", "hecho a16 es",
+                     "nombre a12 es opone", "ambos hasta11 es espera", "sexo a14 otro acuerdo"):
+            with self.subTest(caso=caso):
+                texto = " ".join(self.visible(pantalla.texts, answers(None, *caso.split())))
+                self.assertNotIn(aviso, texto)
+                self.assertEqual("primero hay que pedir permiso al juzgado" in texto,
+                                 caso.startswith(("ambos a12", "sexo a12")))
+
+    def test_oficina_y_juzgado_en_la_guia(self):
+        for caso, norma, ancla in (("nombre a12", "lrc", "#a20"), ("nombre a16", "lrc", "#a20"),
+                                  ("sexo a14", "ley", "#a4-6"), ("ambos a16", "ley", "#a4-6"),
+                                  ("sexo a12", "ljv", "#a2-3"), ("ambos a12", "ljv", "#a2-3")):
+            with self.subTest(caso=caso):
+                estado = answers("MD", *caso.split(), "es", "acuerdo", "dni", ine="28")
+                texto = " ".join(self.visible(self.result.texts, estado))
+                enlaces = self.visible(self.result.links, estado)
+                self.assertIn(guide[norma] + ancla, enlaces)
+                self.assertIn("comparten edificio", texto)
+                self.assertEqual("cualquier oficina del Registro Civil" in texto, norma != "ljv")
+                self.assertEqual("Evitad presentar la misma solicitud" in texto, norma != "ljv")
+                self.assertEqual("al juzgado que corresponde al domicilio" in texto, norma == "ljv")
+                self.assertEqual("puede enviarlos a otra" in texto, norma == "lrc")
+                self.assertEqual("solo da cita a personas empadronadas" in texto, caso == "ambos a16")
+
     def test_solo_nombre_sin_cambio_posterior(self):
         """El derecho y el criterio de uso son comunes. Cambia quién lo pide."""
         for age in GROUPS["edad"]:

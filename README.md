@@ -12,6 +12,16 @@ Una persona trans menor de edad con nacionalidad española puede pedir solo el c
 
 La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/) sobre la prueba de uso previo para todas las edades hasta los 18. El [art. 52 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a52) regula el cambio por uso habitual. La [instrucción sexta](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2) explica el criterio para menores trans y menciona expresamente a los representantes de menores de 16 años. Con 16 o 17 años, la propia persona puede presentar la solicitud según el [art. 57.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a57).
 
+## Dónde presentar la solicitud
+
+La provincia de residencia sirve para mostrar oficinas cercanas y recursos de salud y educación. Para buscar una oficina de otra provincia, usad el directorio nacional que aparece en el paso de entrega. No hace falta cambiar la respuesta sobre dónde vivís.
+
+- **Solo el nombre.** Se puede entregar la solicitud en cualquier oficina del Registro Civil. Otra oficina puede encargarse de decidir. Chrysallis recomienda empezar por la del domicilio. Véanse la [Ley del Registro Civil, art. 20.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a20) y la [orientación de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/).
+- **Marcador de género desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
+- **Marcador de género con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
+
+La posibilidad de elegir oficina se refiere a la presentación inicial. Si ya hay una solicitud en marcha, consultad su estado antes de hacer otra gestión. Algunas webs de cita, como la de [Torrejón de Ardoz](https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz), aplican restricciones de empadronamiento. Conviene llamar antes de desplazarse.
+
 ## Pruebas por territorio
 
 En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el marcador de género. En casa estáis de acuerdo.
@@ -85,3 +95,5 @@ Las pruebas comparan las reglas de visibilidad con una tabla de decisiones indep
 La rama `main` contiene las fuentes y las pruebas. GitHub Pages sirve la raíz de la rama `gh-pages`, que contiene `index.html`, `sin-js.html` y `.nojekyll`. Para actualizar la web, genera ambas páginas, pruébalas y copia los dos HTML de `dist/` a esa rama. Una actualización de `main` por sí sola no cambia la web pública.
 
 El generador produce también `dist/bloque-sin-js.txt` para un bloque HTML personalizado y `dist/bloque.txt` con navegación opcional. Si el editor filtra etiquetas, integra por separado `contenido.html`, `estilos.css` y, si se desea, `pasos.js` a través del tema. Prueba primero en un entorno de ensayo. Verifica que el editor conserva el formulario, los atributos y los estilos, y que solo hay una instancia por página.
+
+Usa siempre el archivo generado `dist/estilos.css`. Incluye las reglas que muestran u ocultan cada paso según las respuestas. El dibujo de `src/alas.svg` ya está integrado en el HTML. Si modificas el dibujo o los estilos de base, vuelve a generar los archivos. Antes de publicar, comprueba los avisos de borrador, la configuración de indexación y la privacidad de la página de destino.
