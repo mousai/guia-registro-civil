@@ -29,6 +29,7 @@
 #ch-guia .cg-intro{padding:0 9.5% 0 11%}
 #ch-guia .cg-kicker{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:1.55px;font-weight:750;color:#65438a;text-transform:uppercase}
 #ch-guia :is(h1,.cg-wptitle){font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.9cqw,53px);letter-spacing:-.047em;line-height:1.045;font-weight:600;margin:21px 0 20px;text-wrap:balance;color:#342247}
+#ch-guia :is(h1,.cg-wptitle)>span{display:block;min-width:0;overflow-wrap:normal;text-wrap:balance}
 #ch-guia :is(h1,.cg-wptitle) em{font-family:inherit;font-weight:inherit;letter-spacing:inherit;color:#73459c;font-style:italic;white-space:normal}
 #ch-guia .cg-intro p{line-height:1.56;color:#554662;font-size:17px}
 #ch-guia .cg-art{width:70%;margin:20px 0 32px;max-width:248px;align-self:center}

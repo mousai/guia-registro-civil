@@ -258,8 +258,8 @@ class RouteTests(unittest.TestCase):
                         self.assertIn(guide["ley"] + anchor, links)
                     self.assertIn(guide["instr"] + "#se-2", links)
                     self.assertIn(guide["lrc"] + "#a52", links)
-                    self.assertEqual("Solicito el cambio de nombre" in text, age == "a16")
-                    self.assertEqual("Pedimos el cambio de nombre" in text, age != "a16")
+                    self.assertEqual("Solicito la rectificación del nombre" in text, age == "a16")
+                    self.assertEqual("Pedimos la rectificación del nombre" in text, age != "a16")
                     self.assertEqual(guide["lrc"] + "#a57" in links, age == "a16")
                     self.assertEqual("hacer el trámite en su nombre" in text, age != "a16")
 
@@ -344,7 +344,7 @@ class RouteTests(unittest.TestCase):
                               "data-copy", "clipboard", "cg-feedback"):
                     self.assertNotIn(texto, pagina.casefold())
                 self.assertIn("Sobre esta guía y sus fuentes", pagina)
-                self.assertIn("Versión 1.0.3 · 31 de diciembre de 2026", pagina)
+                self.assertIn("Versión 1.0.4 · 31 de diciembre de 2026", pagina)
                 self.assertNotIn("Propuesta de redacción", pagina)
                 if nombre in ("index.html", "sin-js.html"):
                     self.assertIn('<meta name="referrer" content="no-referrer">', pagina)
@@ -352,7 +352,7 @@ class RouteTests(unittest.TestCase):
 
     def test_lenguaje_familiar(self):
         portada = guide["intro"] + guide["p1"]
-        self.assertIn("Nombre y <em>sexo registral</em>", portada)
+        self.assertIn("<span>Rectificación de nombre</span> <span>y <em>sexo registral</em></span>", portada)
         self.assertIn("¿Qué datos quiere rectificar tu hijo, hija o hije?", portada)
         self.assertNotIn("¿Qué quiere solicitar tu hijo", portada)
         self.assertIn("El sexo registral puede seguir igual, ahora y más adelante.", portada)
@@ -361,7 +361,12 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn("marcador", guide["fragment"].casefold())
         self.assertIn("Nombre y sexo registral", guide["planlabels"])
         self.assertIn("Solo sexo registral", guide["planlabels"])
-        self.assertIn("Corregirlo se llama rectificación del sexo registral.", guide["p1"])
+        self.assertIn("Rectificar es corregir los datos que figuran en el Registro Civil.", guide["p1"])
+        self.assertIn(guide["lrc"] + "#a91", guide["sources"])
+        self.assertIn("este trámite se llama «cambio de nombre»", guide["nameflow"])
+        self.assertIn("Rellenad la solicitud para rectificar el nombre", guide["nameflow"])
+        self.assertIn("Quiere rectificar su nombre y su sexo registral.", guide["result"])
+        self.assertNotIn("cambiar solo el nombre", guide["fragment"])
         self.assertNotIn("cambiar el sexo registral", guide["fragment"])
         self.assertNotIn("cambiar su sexo registral", guide["fragment"])
         self.assertNotIn("cambio de sexo registral", guide["fragment"])

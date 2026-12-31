@@ -71,7 +71,7 @@ citas = {
     'MD': 'Elegid la oficina en la lista de la Comunidad de Madrid y comprobad para qué trámites da cita. En la capital, el Registro Civil Único y el Registro Civil Central están en sitios distintos. Revisad la dirección.',
     'MC': 'Buscad el municipio que os interese en el directorio y mirad dónde está la oficina. Por ejemplo, si elegís Abanilla veréis la de Cieza. Buscad esa localidad en la web de citas del Ministerio.',
     'NC': 'En la web de Navarra, abrid «Hacer la solicitud» y pulsad «Solicitar cita». También podéis consultar los teléfonos y correos de las oficinas de Pamplona, Aoiz, Estella, Tafalla y Tudela.',
-    'PV': 'En Justizia, consultad qué tipo de cita da la oficina que os interese. Si no veis una opción para el cambio de nombre por identidad sexual, preguntad antes de reservar.',
+    'PV': 'En Justizia, consultad qué tipo de cita da la oficina que os interese. Si no veis una opción para la rectificación del nombre por identidad sexual, preguntad antes de reservar.',
     'RI': 'En la web de La Rioja, buscad Logroño, Calahorra o Haro. Cada oficina tiene su horario y su forma de atender. Si necesitáis cita, seguid el enlace «Petición on-line de cita previa».',
     'VC': 'Buscad la oficina que os interese en el portal de la Generalitat. Fijaos en el nombre del trámite. Si no lo encontráis, llamad a la oficina antes de reservar otra cita.',
     'CE': 'La ficha de la oficina de la plaza de España incluye los teléfonos y, en «Información adicional», el correo electrónico. Si no veis el trámite en la web de citas, preguntad a la oficina cómo pedirla.',

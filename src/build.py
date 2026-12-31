@@ -97,19 +97,19 @@ p1=panel(1,'Por dónde empezar',group('¿Qué datos quiere rectificar tu hijo, h
     opt('via','ambos','El nombre y el sexo registral','Pedir las dos cosas a la vez.','id')+
     opt('via','sexo','Solo el sexo registral','Mantener el nombre que ya tiene.','file')+
     opt('via','hecho','El Registro ya ha actualizado los datos','Ahora podéis poner al día el DNI y otros documentos.','check'),
-    'El sexo registral es el dato «Sexo» que aparece en el certificado de nacimiento. Corregirlo se llama rectificación del sexo registral.')+
+    'Rectificar es corregir los datos que figuran en el Registro Civil. El sexo registral es el dato «Sexo» que aparece en el certificado de nacimiento.')+
     '<div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver un ejemplo</button><small>14 o 15 años · Nombre y sexo registral · Con DNI<br>Podrás elegir la provincia o ciudad del ejemplo.</small></div>')
 p2=when(stage2,panel(2,'Edad y nacionalidad',
     group('¿Cuántos años tiene?',opt('edad','hasta11','Menos de 12 años')+opt('edad','a12','12 o 13 años')+opt('edad','a14','14 o 15 años')+opt('edad','a16','16 o 17 años'),'Elige la edad que tiene hoy. Así sabrás quién puede hacer el trámite y quién tiene que acompañarle.',True)+
     group('¿Tiene nacionalidad española?',opt('nac','es','Sí')+opt('nac','otro','No')+opt('nac','duda','No lo sé'),'Si tiene dos nacionalidades y una es la española, marca «Sí».',True,True)+
-    when(kid+both+spanish, group('¿Quiere cambiar solo el nombre de momento?',opt('ahora','ahora','Sí, solo el nombre')+opt('ahora','espera','No o aún hay dudas'),'Para rectificar el sexo registral hay que esperar a que cumpla 12 años. Para el nombre, podéis empezar ya.',True,True))))
+    when(kid+both+spanish, group('¿Quiere rectificar solo el nombre de momento?',opt('ahora','ahora','Sí, solo el nombre')+opt('ahora','espera','No o aún hay dudas'),'Para rectificar el sexo registral hay que esperar a que cumpla 12 años. Para el nombre, podéis empezar ya.',True,True))))
 
 def helptext(question, answer):
     return '<details class="cg-tip"><summary>'+question+'</summary>'+answer+'</details>'
 
 # El acuerdo se refiere al cambio solicitado. No se pregunta al hacer otros trámites.
 family_intro=(
-    when(namepath,par('Si tu hijo, hija o hije aún no ha cumplido 16 años, sois sus madres, padres o tutores quienes pedís el cambio de nombre. El Registro también escuchará lo que quiere.'))+
+    when(namepath,par('Si tu hijo, hija o hije aún no ha cumplido 16 años, sois sus madres, padres o tutores quienes pedís la rectificación del nombre. El Registro también escuchará lo que quiere.'))+
     when(court,par('Con 12 o 13 años, tu hijo, hija o hije pide permiso al juzgado para rectificar el sexo registral. Como madre, padre o tutor, tú le acompañas.'))+
     when(teen+marker,par('Con 14 o 15 años, tu hijo, hija o hije firma y presenta su propia solicitud. Como madre, padre o tutor, tú le acompañas al Registro Civil.')))
 p3=when(stage3+family,panel(3,'En familia',
@@ -205,7 +205,7 @@ def loclinks(route):
                 tip=par('En «Otros trámites» hay un formulario para 14 y 15 años y otro a partir de los 16. Elegid el que corresponde a su edad.')+par(link('https://www.gobiernodecanarias.org/justicia/registrocivil/OtrosTramites/','Formularios de Canarias por edad'))+helptext('¿Y si la web me pide el padrón?',
                     par('La página de Canarias lo menciona si ha cambiado el domicilio. Para la rectificación, la instrucción estatal dice que no hace falta el padrón y permite presentar la solicitud en cualquier Registro Civil. Si tenéis dudas, preguntad a la oficina antes de ir. '+link(instr+'#se','Instrucción segunda del Registro Civil')))
             else:
-                tip=par('Si veis «Cambio de nombre propio por uso habitual», preguntad en la oficina qué formulario usar para el cambio de nombre de la Ley 4/2023.')
+                tip=par('Si veis «Cambio de nombre propio por uso habitual», preguntad en la oficina qué formulario usar para rectificar el nombre según la Ley 4/2023.')
         if k=='CT':
             if marker_request:
                 tip=par('Abrid «Rectificación registral de la mención relativa al sexo». Ahí encontraréis la solicitud. La Generalitat indica que llevéis el original y una fotocopia del DNI.')
@@ -265,9 +265,9 @@ opposition=when(blocked,
         task('aclarar','Apunta lo que necesitas saber',
              par('Por ejemplo, «Tengo la custodia y mi expareja no me contesta. ¿Puedo presentar la solicitud sin su firma? ¿Qué papel tendría que llevar?». Si no sabes dónde está, coméntalo también.')+
              par('No firmes por otra persona. Si tienes dudas, pide orientación antes de presentar la solicitud.')+safety))+
-    when(against+namepath,call('<strong>Si compartís las decisiones importantes y una persona se opone, tu firma puede no bastar.</strong> Hay formas de pedir ayuda. Nadie puede garantizarte que el Registro acepte el cambio.')+
+    when(against+namepath,call('<strong>Si compartís las decisiones importantes y una persona se opone, tu firma puede no bastar.</strong> Hay formas de pedir ayuda. Nadie puede garantizarte que el Registro acepte la solicitud.')+
         task('facultad','Mira si el juzgado ya ha decidido quién puede hacerlo',
-             par('Si hay una sentencia o un acuerdo aprobado por el juzgado, busca «Patria potestad». Comprueba si puedes decidir sobre el cambio de nombre sin la otra persona. Tener la custodia en exclusiva no siempre te da ese permiso.'))+
+             par('Si hay una sentencia o un acuerdo aprobado por el juzgado, busca «Patria potestad». Comprueba si puedes decidir sobre la rectificación del nombre sin la otra persona. Tener la custodia en exclusiva no siempre te da ese permiso.'))+
         task('desacuerdo','Pide ayuda para saber si tienes que acudir al juzgado',
              par('En general, si no os ponéis de acuerdo, cualquiera de los dos puede pedir al juzgado que decida a quién le corresponde tomar esta decisión. No se puede saber de antemano a quién se la dará.')+
              helptext('¿Qué conviene preguntar antes de empezar?',
@@ -285,33 +285,33 @@ opposition=when(blocked,
          task('alcance','Averigua qué puede hacer el defensor',
               when(young,par('Con 12 o 13 años, después de que le nombren un defensor, el juzgado aún tiene que decidir si autoriza la rectificación. '+link(ljv+'#a2-3','Ley 15/2015, art. 26 ter')))+
               when(teen,par('Con 14 o 15 años podrá solicitar la rectificación en el Registro Civil con el apoyo que indique el juzgado. '+link(ley+'#a4-5','Ley 4/2023, art. 43')))+
-              when(both,par('¿Hay acuerdo para cambiar el nombre? Si quiere dar ese paso por separado, vuelve al principio y marca «Solo el nombre».'))))+
+              when(both,par('¿Hay acuerdo para rectificar el nombre? Si quiere dar ese paso por separado, vuelve al principio y marca «Solo el nombre».'))))+
     task('consulta','Pide ayuda para resolver tus dudas',
          par('Puedes escribir al equipo jurídico de Chrysallis en '+contact+' o consultar a un abogado o abogada de familia. En el primer mensaje explica la situación sin dar nombres ni enviar documentos.')+
          when(against,par('Puedes preguntar «¿Quién tiene que firmar? ¿Quién tiene que ir a la cita? ¿Qué documento tengo que enseñar?».'))+
          when(against+marker+inv(kid),par('Si ya hay un defensor judicial, pregunta cómo rellenar la solicitud con su ayuda.'))))
 special=when(spanish+defer,
     call('<strong>Para rectificar el sexo registral hay que esperar a los 12 años.</strong> Mientras tanto, podéis dar otros pasos si eso es lo que quiere tu peque.')+
-    task('opciones','Hablad de lo que le gustaría hacer ahora',par('Podéis preguntar en el cole y en el centro de salud cómo usar el nombre que ha elegido. Si quiere cambiar solo el nombre en el Registro, vuelve al principio y marca «Solo el nombre». También puede esperar.'))+
+    task('opciones','Hablad de lo que le gustaría hacer ahora',par('Podéis preguntar en el cole y en el centro de salud cómo usar el nombre que ha elegido. Si quiere rectificar solo el nombre en el Registro, vuelve al principio y marca «Solo el nombre». También puede esperar.'))+
     task('luego','Volved a la guía cuando cumpla años',par('Con 12 o 13 años se pide permiso al juzgado. Con 14 o 15, puede solicitar la rectificación en el Registro con vuestra ayuda. Si no hay acuerdo entre los 12 y los 15 años, se puede pedir que el juzgado nombre a alguien para acompañarle. Desde los 16 puede hacerlo por su cuenta. '+link(ley+'#a4-5','Ley 4/2023, art. 43')))) + when(doubt,
     call('<strong>Primero hay que confirmar si tiene nacionalidad española.</strong> Nacer o vivir en España no siempre significa tenerla.')+
     task('nacionalidad','Pregunta en el Registro Civil',par('Revisad sus documentos. Si tenéis dudas, preguntad cómo comprobar si tiene la nacionalidad española. Si la tiene, aunque también tenga otra, volved a la guía y marcad «Sí».')+par(localrc))) + when(foreign,
-    call('<strong>Vamos a ver qué podéis hacer en España.</strong> Depende de su nacionalidad, de dónde se registró su nacimiento y de los documentos que queréis cambiar.')+
-    task('origen','Comprobad si el trámite ya está resuelto en su país',par('Si su país ya reconoce el cambio de nombre o la rectificación del sexo registral y su situación en España es regular, pedid a cada organismo español que actualice los documentos que os ha dado. Preguntad qué papeles tenéis que llevar.')+
+    call('<strong>Vamos a ver qué podéis hacer en España.</strong> Depende de su nacionalidad, de dónde se registró su nacimiento y de los documentos que queréis actualizar.')+
+    task('origen','Comprobad si el trámite ya está resuelto en su país',par('Si su país ya reconoce la rectificación del nombre, del sexo registral o de ambos y su situación en España es regular, pedid a cada organismo español que actualice los documentos que os ha dado. Preguntad qué papeles tenéis que llevar.')+
     par('Si el trámite está pendiente, buscad a alguien que os asesore sobre extranjería. Si habéis pedido asilo o hay riesgo de persecución, pedid ayuda antes de contactar con el consulado.'))+
     task('extranjeria','Preguntad por los documentos que se expiden en España',par('Si podéis demostrar que en su país es imposible rectificar el sexo registral porque la ley no lo permite o porque en la práctica no se puede, preguntad por el artículo 50. Permite pedir que se actualice el dato «Sexo» y, si corresponde, el nombre en los documentos españoles. Hay que cumplir los demás requisitos, entre ellos los de edad.')+
-    par('Si solo quiere cambiar el nombre, preguntad qué opciones hay para ese caso. '+link(ley+'#a5-2','Ley 4/2023, art. 50'))))
+    par('Si solo quiere rectificar el nombre, preguntad qué opciones hay para ese caso. '+link(ley+'#a5-2','Ley 4/2023, art. 50'))))
 # Dejamos los términos oficiales del formulario junto a su explicación.
 namecheck=helptext('¿Qué nombres se pueden elegir?',
     par('Podéis poner hasta dos nombres simples o uno compuesto. El nombre tiene que respetar su dignidad y no puede dar lugar a confusión sobre quién es. Tampoco puede coincidir con el de un hermano o hermana que viva y tenga los mismos apellidos.')+
     par('No pueden rechazarlo solo porque crean que es «de niño» o «de niña» y no coincida con su sexo registral. '+link(lrc+'#a51','Ley del Registro Civil, art. 51')))
 name_rights=par(link(ley+'#a4-10','Ley 4/2023, art. 48')+' · '+link(ley+'#a5-3','Ley 4/2023, art. 51.1'))
 name_proof=(
-    par('<strong>No hace falta demostrar que ya usa ese nombre.</strong> Es el criterio que explica '+link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis')+' para menores trans que piden el cambio por identidad sexual.')+
+    par('<strong>No hace falta demostrar que ya usa ese nombre.</strong> Es el criterio que explica '+link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis')+' para menores trans que piden la rectificación del nombre por identidad sexual.')+
     helptext('¿Y si piden testigos o un papel del cole?',
-        when(under16,par('Podéis decir «Pedimos el cambio de nombre por identidad sexual. La instrucción sexta dice “sin necesidad de acreditar el uso previo del nombre solicitado”. ¿La revisamos?».'))+
-        when(older,par('Puede decir «Solicito el cambio de nombre por identidad sexual, conforme al artículo 48 de la Ley 4/2023. Según la instrucción sexta de 26 de mayo de 2023, no tengo que demostrar que ya uso este nombre».'))+
-        par('El artículo 52 de la Ley del Registro Civil pide demostrar el uso habitual en el trámite general. Para el cambio por identidad sexual, enseñad también la instrucción sexta. Si insisten, pedid por escrito qué norma exige esas pruebas.')+
+        when(under16,par('Podéis decir «Pedimos la rectificación del nombre por identidad sexual. La instrucción sexta dice “sin necesidad de acreditar el uso previo del nombre solicitado”. ¿La revisamos?».'))+
+        when(older,par('Puede decir «Solicito la rectificación del nombre por identidad sexual, conforme al artículo 48 de la Ley 4/2023. Según la instrucción sexta de 26 de mayo de 2023, no tengo que demostrar que ya uso este nombre».'))+
+        par('El artículo 52 de la Ley del Registro Civil pide demostrar el uso habitual en el trámite general. Para la rectificación por identidad sexual, enseñad también la instrucción sexta. Si insisten, pedid por escrito qué norma exige esas pruebas.')+
         par(link(instr+'#se-2','Instrucción de 26 de mayo de 2023, sexta')+' · '+link(lrc+'#a52','Ley del Registro Civil, art. 52'))))
 # Solo para solicitudes nuevas que se presentan directamente en el Registro.
 # Sin provincia, el directorio nacional ya aparece en el recuadro de citas.
@@ -326,25 +326,25 @@ def elegir_oficina(siguiente, fuente):
             par(fuente)))
 
 nameflow=when(namepath,
-    task('modelo-nombre','Rellenad la solicitud de cambio de nombre',
+    task('modelo-nombre','Rellenad la solicitud para rectificar el nombre',
          when(under16,par('Si tiene menos de 16 años, la solicitud la presentan sus madres, padres o tutores. En el formulario os llaman «representantes legales».')+
               par(model('cambio-de-nombre-Menor-de-16','Solicitud de Chrysallis para menores de 16 años')))+
          when(older,par('Con 16 o 17 años puede firmar y presentar la solicitud por su cuenta. '+link(lrc+'#a57','Ley del Registro Civil, art. 57.3'))+
               par(model('cambio-de-nombre-Mayor-de-16','Solicitud de Chrysallis para 16 y 17 años')))+
-         par('En el formulario van el nombre que figura ahora en el certificado de nacimiento y el que ha elegido. El sexo registral se queda como está.')+
+         par('En el formulario van el nombre que figura ahora en el certificado de nacimiento y el que ha elegido. El sexo registral se queda como está. En los formularios y en el artículo 48 de la Ley 4/2023, este trámite se llama «cambio de nombre».')+
          name_proof+namecheck)+
     task('oficina-nombre','Elegid el Registro Civil y preguntad cómo entregar la solicitud',
-         elegir_oficina('Para cambiar solo el nombre, Chrysallis recomienda empezar por la oficina de donde vivís. La oficina que recibe los papeles puede enviarlos a otra para que decida.',
+         elegir_oficina('Para rectificar solo el nombre, Chrysallis recomienda empezar por la oficina de donde vivís. La oficina que recibe los papeles puede enviarlos a otra para que decida.',
                         link(lrc+'#a20','Ley del Registro Civil, art. 20.3'))+
-         when(under16,par('Podéis decir «Queremos pedir solo el cambio de nombre por identidad sexual. ¿Qué cita tenemos que pedir?». Preguntad cómo demostrar que podéis hacer el trámite en su nombre.'))+
-         when(older,par('Puede decir «Quiero cambiar solo mi nombre por identidad sexual. ¿Qué cita tengo que pedir?».'))+
+         when(under16,par('Podéis decir «Queremos rectificar solo el nombre por identidad sexual. ¿Qué cita tenemos que pedir?». Preguntad cómo demostrar que podéis hacer el trámite en su nombre.'))+
+         when(older,par('Puede decir «Quiero rectificar solo mi nombre por identidad sexual. ¿Qué cita tengo que pedir?».'))+
          helptext('¿Y si dicen que también hay que rectificar el sexo registral?',
               par('«El artículo 48 de la Ley 4/2023 permite pedir solo el cambio de nombre. El artículo 51.1 explica cómo deben quedar los documentos cuando el sexo registral sigue igual».')+name_rights)+
          par('Preguntad si hace falta llevar el certificado literal de nacimiento y qué documentos de identidad piden. Al entregar la solicitud, guardad el justificante.')+
          loclinks('nombre')+par(link(cert,'Pedir el certificado de nacimiento')))+
-    task('oir','La cita para hablar del cambio de nombre',
+    task('oir','La cita para hablar de la rectificación del nombre',
          par('En el Registro tienen que escuchar a tu hijo, hija o hije y hablarle de forma que lo entienda. Preguntad quién tiene que ir. Después tendréis que esperar a que os comuniquen la decisión.')+
-         par('Si solo cambia el nombre, no hacen falta las dos citas que se piden para rectificar el sexo registral.')))
+         par('Si solo se rectifica el nombre, no hacen falta las dos citas que se piden para rectificar el sexo registral.')))
 judicialflow=when(court,
     task('juzgado','Preparad la solicitud para el juzgado',
          par('Con 12 o 13 años, tu hijo, hija o hije pide permiso para rectificar su sexo registral con vuestra ayuda. Este trámite se llama <strong>jurisdicción voluntaria</strong>. No necesitáis contratar a un abogado ni a un procurador.')+
@@ -384,14 +384,14 @@ sexflow=when(registry,
          loclinks('registro')+
          helptext('¿Qué escribimos si nos piden el motivo de la cita?',
               par('Si os preguntan quién presenta la solicitud, poned los datos de tu hijo, hija o hije tal como aparecen ahora en su documento de identidad.')+
-              when(both,par('Podéis escribir «Rectificación registral de la mención del sexo y cambio de nombre (Ley 4/2023)».'))+
-              when(sex,par('Podéis escribir «Rectificación registral de la mención del sexo sin cambio de nombre (Ley 4/2023)».'))+
+              when(both,par('Podéis escribir «Rectificación registral del nombre y de la mención del sexo (Ley 4/2023)».'))+
+              when(sex,par('Podéis escribir «Rectificación registral de la mención del sexo sin modificar el nombre (Ley 4/2023)».'))+
               when(teen,par('Podéis añadir su edad para que sepan que vais a acompañarle.')))+
          par('Preguntad si ese día solo vais a entregar papeles o si también vais a hablar con la persona que lleva el trámite. Esa conversación es la primera «comparecencia».'))+
     task('primera','La primera cita',
-         par('En el Registro le preguntarán a tu hijo, hija o hije qué datos quiere actualizar. La conversación debe ser en un lugar donde no os oigan otras personas. Deben llamarle por el nombre que ha elegido y explicarle qué supone la rectificación, qué apoyos hay y qué podría hacer si más adelante quisiera volver atrás.')+
+         par('En el Registro le preguntarán a tu hijo, hija o hije qué datos quiere rectificar. La conversación debe ser en un lugar donde no os oigan otras personas. Deben llamarle por el nombre que ha elegido y explicarle qué supone la rectificación, qué apoyos hay y qué podría hacer si más adelante quisiera volver atrás.')+
          when(teen,par('Tu papel es acompañarle. Deja que lo cuente con sus propias palabras.'))+
-         par('Lo que se hable quedará por escrito en un documento llamado <strong>acta</strong>. Antes de firmar, comprobad que el acta recoge bien lo que ha solicitado, incluido el nombre si quiere cambiarlo.')+
+         par('Lo que se hable quedará por escrito en un documento llamado <strong>acta</strong>. Antes de firmar, comprobad que el acta recoge bien lo que ha solicitado, incluido el nombre si quiere rectificarlo.')+
          par('<strong>Apuntad el día de esta conversación.</strong> Ese día empieza el plazo de tres meses para que os vuelvan a citar. Si solo habéis entregado los papeles, el plazo aún no ha empezado.')+
          helptext('¿Qué significa «traslado total del folio registral»?',
              par('Es pasar la inscripción de nacimiento a una hoja nueva del Registro. Es opcional y solo se puede pedir si esa inscripción se rige por la ley de 1957. Si lo veis en el formulario, preguntad en la primera cita si se aplica a vuestro caso. '+link(instr+'#te','Instrucción tercera'))))+
@@ -405,7 +405,7 @@ post=phase('Actualizar los documentos')+task('inscripcion','Pedid el certificado
     par('Comprobad que el certificado ya recoge los datos actualizados. Si es para el DNI, decidlo al pedirlo.')+
     helptext('¿Cómo lo pido por internet?',par('En la web de Justicia, elegid la solicitud general si pedís el certificado para otra persona o para un trámite concreto. La opción de un solo clic sirve para pedir el certificado propio.'))+
     par(link(cert,'Pedir el certificado de nacimiento'))+
-    when(namepath,par('Aunque solo cambie el nombre, los nuevos documentos tienen que llevar el que ya figura en el Registro. '+link(ley+'#a5-3','Ley 4/2023, art. 51')))+
+    when(namepath,par('Aunque solo se rectifique el nombre, los nuevos documentos tienen que llevar el que ya figura en el Registro. '+link(ley+'#a5-3','Ley 4/2023, art. 51')))+
     when(marker+inv(kid),par('Una vez que la rectificación consta en el Registro, podéis pedir que vuelvan a emitir documentos, títulos y certificados con los datos nuevos. '+link(ley+'#a4-11','Ley 4/2023, art. 49')))) + when(hasid,task('renovacion','Preparad lo que hace falta para renovar el DNI',
     par('No esperéis a que caduque. Pedid la renovación por «variación de datos». Tendrá el mismo número. Si el DNI está en vigor, esta renovación es gratuita. '+link(interior+'tasas/dni/index.html','Consultar las tasas'))+
     listof('El DNI que tiene ahora.', 'Una foto reciente en color de 32 × 26 mm, con fondo blanco.', 'El certificado del Registro Civil con los datos actualizados. El día de la cita no puede tener más de seis meses.'))) + when(noid,
@@ -427,7 +427,7 @@ post=phase('Actualizar los documentos')+task('inscripcion','Pedid el certificado
                '<strong>1.2.</strong> Si se ha rectificado el sexo registral, indicad en «Sexo» el dato que figura ahora en el Registro Civil.',
                '<strong>1.3 y 1.4.</strong> Tipo de documento y su número.',
                '<strong>1.5.</strong> El número de la Seguridad Social que ya tiene.',
-               '<strong>2.1.</strong> En el motivo escribid «Cambio de nombre en el Registro Civil», «Rectificación del sexo registral» o ambos, según vuestro caso.')+
+               '<strong>2.1.</strong> En el motivo escribid «Rectificación del nombre en el Registro Civil», «Rectificación del sexo registral» o ambos, según vuestro caso.')+
         par('Adjuntad el documento de identidad actualizado. Si todavía no tiene DNI, preguntad en la Tesorería cómo demostrar su identidad.'))+
     par(link(ss+'Trabajadores/Afiliacion/10817/31190/572/?changeLanguage=es','Descargar el formulario TA.1')))+task('inss','Revisad los datos de la asistencia sanitaria',
     par('Si tu hijo, hija o hije tiene la asistencia sanitaria a través de ti, en la Seguridad Social tú figuras como «titular». Si la tiene a través de otra persona, pedidle que revise los datos.')+
@@ -449,11 +449,11 @@ post=phase('Actualizar los documentos')+task('inscripcion','Pedid el certificado
          par('Llevad también el pasaporte en vigor si lo tiene, los documentos de identidad de quienes dan permiso y un documento que demuestre que son sus madres, padres o tutores. Hace falta una foto salvo que ese mismo día le hayan hecho o renovado el DNI.'))+
     par(link(interior+'pasaporte/procedimiento-de-expedicion/index.html','Qué pide la Policía para el pasaporte')))
 overview=(
-    when(spanish+limited+both+checked('ahora'),note('Estos pasos son para cambiar solo el nombre ahora. Si más adelante quiere rectificar el sexo registral, podéis volver a la guía cuando cumpla 12 años.'))+
+    when(spanish+limited+both+checked('ahora'),note('Estos pasos son para rectificar solo el nombre ahora. Si más adelante quiere rectificar el sexo registral, podéis volver a la guía cuando cumpla 12 años.'))+
     when(eligible+family+only,note('Lleva el documento que demuestra que puedes hacer este trámite sin que tenga que intervenir otra persona adulta. Si tienes dudas, pregúntalo antes de ir.'))+
     when(spanish+older+request,call('<strong>Con 16 o 17 años puede presentar la solicitud sin permiso de la familia.</strong> Si quiere que le acompañes, podéis ir juntos. Más abajo veréis quién tiene que ir para el DNI y el pasaporte.'))+
-    when(spanish+name,call('<strong>Se puede pedir solo el cambio de nombre a cualquier edad.</strong> No hace falta rectificar el sexo registral ni comprometerse a hacerlo más adelante.'+
-         par('Una persona no binaria puede elegir esta vía si ninguna de las dos opciones del Registro la representa. En sus documentos cambiará el nombre y el sexo registral seguirá igual.')+name_rights))+
+    when(spanish+name,call('<strong>Se puede pedir solo la rectificación del nombre a cualquier edad.</strong> No hace falta rectificar el sexo registral ni comprometerse a hacerlo más adelante.'+
+         par('Una persona no binaria puede elegir esta vía si ninguna de las dos opciones del Registro la representa. En sus documentos figurará el nombre que ha elegido y el sexo registral seguirá igual.')+name_rights))+
     when(eligible+court,call('<strong>El primer paso es pedir permiso al juzgado.</strong> Con 12 o 13 años, el juzgado tiene que autorizar la rectificación del sexo registral antes de que el Registro pueda anotarla.'))+
     when(eligible+teen+marker,call('<strong>Empezad por el Registro Civil.</strong> Con 14 o 15 años, tu hijo, hija o hije presenta su solicitud. Tu papel es acompañarle.'))+
     when(eligible+done,call('<strong>Ya podéis poner al día sus documentos.</strong> No siempre se actualizan todos a la vez. Comprobadlos uno a uno.'))+
@@ -463,17 +463,17 @@ overview=(
     opposition+special+when(eligible,post))
 # Textos de la portada, controles y fuentes de consulta
 sources=f'''<details class="cg-sources"><summary>Sobre esta guía y sus fuentes</summary>
-<p>Esta guía es para familias de peques y adolescentes trans en España. Os ayuda a pedir el cambio de nombre, la rectificación del sexo registral o ambas cosas, y a actualizar los documentos después. Lo primero es escuchar qué quiere hacer tu hijo, hija o hije y respetar sus tiempos.</p>
+<p>Esta guía es para familias de peques y adolescentes trans en España. Os ayuda a rectificar el nombre, el sexo registral o ambas cosas, y a actualizar los documentos después. Lo primero es escuchar qué quiere hacer tu hijo, hija o hije y respetar sus tiempos.</p>
 <p>Si ya hay una solicitud en marcha, vivís fuera de España, hay dudas sobre la tutela o queréis revertir una rectificación anterior, pedid ayuda para vuestro caso. Para volver al sexo registral anterior hay que esperar seis meses desde que se anotó la rectificación. Si después se quiere volver a rectificar el sexo registral, hace falta permiso del juzgado (art. 47 de la Ley 4/2023).</p>
 <p>La ley es estatal. La forma de pedir cita puede cambiar de una oficina a otra. Usamos la provincia para mostrarte oficinas cercanas, el servicio de salud y un recurso para familias del centro educativo. Consultad en la oficina si tenéis dudas sobre qué cita pedir. Las normas de familia que se aplican a vuestro caso pueden variar.</p>
-{listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
-<p>Versión 1.0.3 · 31 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de los servicios y a guías de ayuda. Los formularios y las citas pueden cambiar.</p></details>'''
+{listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(lrc+'#a91','Ley del Registro Civil, art. 91.2')+' · Rectificación del nombre y del sexo registral',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
+<p>Versión 1.0.4 · 31 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de los servicios y a guías de ayuda. Los formularios y las citas pueden cambiar.</p></details>'''
 logo=base64.b64encode((src/'chrysallis-logo.png').read_bytes()).decode('ascii')
 intro=f'''<div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
-<h1>Nombre y <em>sexo registral</em></h1>
+<h1><span>Rectificación de nombre</span> <span>y <em>sexo registral</em></span></h1>
 <p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta que tenga sus documentos al día.</p></div>
 <div class="cg-art"><img src="data:image/png;base64,{logo}" alt="Chrysallis" width="1785" height="1782"></div></div>'''
-printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.3</div>'''
+printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.4</div>'''
 panelnav=f'''<p class="cg-error" role="alert"></p>
 <div class="cg-nav cg-js"><button type="button" data-back class="cg-link">{icon('back')} Atrás</button>
 <button type="button" class="cg-btn" data-next><span>Continuar</span>{icon('arrow')}</button></div>'''
@@ -484,7 +484,7 @@ result=when(ready,f'''<section class="cg-plan" tabindex="-1" aria-label="Guía p
 <button class="cg-btn" type="button" data-print>{icon('print')} Imprimir o guardar PDF</button></div>
 <h2>Por dónde empezar</h2><div class="cg-summary" aria-live="polite">{planlabels}{ubicacion}</div>
 <div class="cg-example" hidden><strong>Un ejemplo para orientarte</strong>
-<p>Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar su nombre y rectificar su sexo registral. En casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
+<p>Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere rectificar su nombre y su sexo registral. En casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
 <div class="cg-js cg-switch"><label for="cg-demo-prov">Provincia o ciudad del ejemplo</label><select autocomplete="off" id="cg-demo-prov">{sampleoptions}</select></div></div>
 <p class="cg-guidance">Marca cada paso cuando lo hayáis hecho. Para conservar la lista, imprímela o guárdala como PDF antes de salir.</p>
 <p class="cg-plain">Si cambias las respuestas, revisa las marcas o pulsa «Empezar de nuevo». Puedes imprimir la guía desde el navegador.</p>
@@ -528,7 +528,7 @@ header='''<!doctype html>
 <link rel="canonical" href="https://chrysallis.org/guia-registro-civil/">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<title>Cambio de nombre y rectificación del sexo registral en España · Guía para familias</title>
+<title>Rectificación de nombre y sexo registral en España · Guía para familias</title>
 <meta name="description" content="Guía paso a paso para familias de menores trans. Consulta dónde pedir cita, qué documentos llevar al Registro Civil y cómo actualizar el DNI, la tarjeta sanitaria y los datos del cole.">
 <link rel="icon" href="data:,">
 <style>body{margin:0;background:#faf8f5}main{display:grid;align-content:center;min-height:100vh;min-height:100svh;padding:24px;box-sizing:border-box}@media(max-width:640px){main{padding:10px}}@media print{body{background:white}main{display:block;min-height:0;padding:0}}</style>'''

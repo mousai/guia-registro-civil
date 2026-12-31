@@ -1,10 +1,14 @@
 # guia-registro-civil
 
-[Guía en Chrysallis](https://chrysallis.org/guia-registro-civil/) · [Versión 1.0.3 en GitHub Pages](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
+[Guía en Chrysallis](https://chrysallis.org/guia-registro-civil/) · [Versión 1.0.4 en GitHub Pages](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
 
-Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar el cambio de nombre o la rectificación del sexo registral y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
+Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar la rectificación del nombre, del sexo registral o de ambos y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
 
-En la guía distinguimos el **cambio de nombre** de la **rectificación del sexo registral**, el trámite para corregir el dato «Sexo» del certificado de nacimiento. Son los términos que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
+La guía usa **rectificación de nombre y sexo registral**, de acuerdo con el [art. 91.2 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a91). Se conservan las denominaciones de los formularios, las citas y las referencias jurídicas, entre ellas «cambio de nombre» (art. 48 de la Ley 4/2023).
+
+## Versión 1.0.4 · 31 de diciembre de 2026
+
+Se ha unificado la terminología relativa a ambos datos del Registro Civil y se ha recuperado el título descriptivo «Rectificación de nombre y sexo registral». Se ha adaptado la composición del título a pantallas estrechas. Se incorpora el art. 91.2 de la Ley del Registro Civil a las fuentes. Se conservan el logotipo, las reglas y los enlaces anteriores.
 
 ## Versión 1.0.3 · 31 de diciembre de 2026
 
@@ -14,9 +18,9 @@ Se ha revisado la redacción de la versión 1.0.2. La primera pregunta se refier
 
 Se ha adaptado la terminología del procedimiento y simplificado el título y las preguntas. El logotipo de Chrysallis sustituye a la ilustración de la portada. Las decisiones y los enlaces de la versión 1.0.1 se conservan. La versión de GitHub Pages está disponible para la revisión de la junta antes de trasladarla al sitio de Chrysallis.
 
-## Cambiar solo el nombre
+## Rectificar solo el nombre
 
-Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que rectificar su sexo registral ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el sexo registral. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
+Una persona trans menor de edad con nacionalidad española puede pedir solo la rectificación del nombre por identidad sexual. No tiene que rectificar su sexo registral ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el sexo registral. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
 
 La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/) sobre la prueba de uso previo para todas las edades hasta los 18. El [art. 52 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a52) regula el cambio por uso habitual. La [instrucción sexta](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2) explica el criterio para menores trans y menciona expresamente a los representantes de menores de 16 años. Con 16 o 17 años, la propia persona puede presentar la solicitud según el [art. 57.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a57).
 
@@ -25,14 +29,14 @@ La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-
 La provincia de residencia sirve para mostrar oficinas cercanas y recursos de salud y educación. Para buscar una oficina de otra provincia, usad el directorio nacional que aparece en el paso de entrega. No hace falta cambiar la respuesta sobre dónde vivís.
 
 - **Solo el nombre.** Se puede entregar la solicitud en cualquier oficina del Registro Civil. Otra oficina puede encargarse de decidir. Chrysallis recomienda empezar por la del domicilio. Véanse la [Ley del Registro Civil, art. 20.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a20) y la [orientación de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/).
-- **Rectificación del sexo registral desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
+- **Rectificación del sexo registral desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez la rectificación del nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
 - **Rectificación del sexo registral con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
 
 La posibilidad de elegir oficina se refiere a la presentación inicial. Si ya hay una solicitud en marcha, consultad su estado antes de hacer otra gestión. Algunas webs de cita, como la de [Torrejón de Ardoz](https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz), aplican restricciones de empadronamiento. Conviene llamar antes de desplazarse.
 
 ## Pruebas por territorio
 
-En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere pedir el cambio de nombre y la rectificación del sexo registral. En casa estáis de acuerdo.
+En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere rectificar el nombre y el sexo registral. En casa estáis de acuerdo.
 
 Cambia **Provincia o ciudad del ejemplo** para ver el mismo caso en otro lugar. Se actualizan las instrucciones, los enlaces y el contacto de apoyo. Las casillas se desmarcan al cambiar de provincia. Para probar otra edad u otro trámite, pulsa **Revisar respuestas**. En la versión sin JavaScript, responde directamente a las preguntas.
 
@@ -73,7 +77,7 @@ Para repetir algunas pruebas, pulsa **Empezar de nuevo** y elige las respuestas 
 | Como en el ejemplo de Madrid, pero una persona no puede ir a la cita. | Al elegir **Sí, estamos de acuerdo** se ven las mismas doce tareas y una frase para preguntar en la oficina cómo hacerlo. |
 | Tengo la custodia y mi expareja no contesta. | **No me contestan o tengo dudas** indica qué buscar en la sentencia y qué preguntar antes de pedir cita. |
 | Tiene 14 años, quiere rectificar el sexo registral y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
-| Tiene 11 años y quiere cambiar el nombre y rectificar el sexo registral. | Puede elegir si quiere empezar por el nombre o esperar. |
+| Tiene 11 años y quiere rectificar el nombre y el sexo registral. | Puede elegir si quiere empezar por el nombre o esperar. |
 | Tiene 16 años y quiere hacer el trámite por su cuenta. | La guía se salta la pregunta sobre el acuerdo familiar. Distingue la cita del Registro de la del DNI. |
 | Los datos actualizados ya figuran en el certificado de nacimiento. | **El Registro ya ha actualizado los datos** lleva a los pasos para actualizar los documentos. |
 
