@@ -344,7 +344,7 @@ class RouteTests(unittest.TestCase):
                               "data-copy", "clipboard", "cg-feedback"):
                     self.assertNotIn(texto, pagina.casefold())
                 self.assertIn("Sobre esta guía y sus fuentes", pagina)
-                self.assertIn("Versión 1.0.2 · 31 de diciembre de 2026", pagina)
+                self.assertIn("Versión 1.0.3 · 31 de diciembre de 2026", pagina)
                 self.assertNotIn("Propuesta de redacción", pagina)
                 if nombre in ("index.html", "sin-js.html"):
                     self.assertIn('<meta name="referrer" content="no-referrer">', pagina)
@@ -353,17 +353,21 @@ class RouteTests(unittest.TestCase):
     def test_lenguaje_familiar(self):
         portada = guide["intro"] + guide["p1"]
         self.assertIn("Nombre y <em>sexo registral</em>", portada)
-        self.assertIn("«Sexo» del certificado de nacimiento", portada)
+        self.assertIn("¿Qué datos quiere rectificar tu hijo, hija o hije?", portada)
+        self.assertNotIn("¿Qué quiere solicitar tu hijo", portada)
+        self.assertIn("El sexo registral puede seguir igual, ahora y más adelante.", portada)
+        self.assertIn("Pedir las dos cosas a la vez.", portada)
+        self.assertIn("«Sexo» que aparece en el certificado de nacimiento", portada)
         self.assertNotIn("marcador", guide["fragment"].casefold())
         self.assertIn("Nombre y sexo registral", guide["planlabels"])
         self.assertIn("Solo sexo registral", guide["planlabels"])
-        self.assertIn("La rectificación del sexo registral es el trámite para corregir", guide["p1"])
+        self.assertIn("Corregirlo se llama rectificación del sexo registral.", guide["p1"])
         self.assertNotIn("cambiar el sexo registral", guide["fragment"])
         self.assertNotIn("cambiar su sexo registral", guide["fragment"])
         self.assertNotIn("cambio de sexo registral", guide["fragment"])
         self.assertIn("«Sexo registral»", guide["sexflow"])
         self.assertIn("«rectificación del sexo»", guide["sexflow"])
-        self.assertIn("¿Estáis de acuerdo con la solicitud?", guide["p3"])
+        self.assertIn("¿Estáis de acuerdo con lo que quiere hacer?", guide["p3"])
         self.assertIn("no puede ir a la cita", guide["p3"])
         self.assertIn("No me contestan o tengo dudas", guide["p3"])
 

@@ -1,10 +1,14 @@
 # guia-registro-civil
 
-[Guía en Chrysallis](https://chrysallis.org/guia-registro-civil/) · [Versión 1.0.2 en GitHub Pages](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
+[Guía en Chrysallis](https://chrysallis.org/guia-registro-civil/) · [Versión 1.0.3 en GitHub Pages](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
 
 Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar el cambio de nombre o la rectificación del sexo registral y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
 
 En la guía distinguimos el **cambio de nombre** de la **rectificación del sexo registral**, el trámite para corregir el dato «Sexo» del certificado de nacimiento. Son los términos que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
+
+## Versión 1.0.3 · 31 de diciembre de 2026
+
+Se ha revisado la redacción de la versión 1.0.2. La primera pregunta se refiere a los datos que la persona quiere rectificar. Se han simplificado las opciones, las preguntas y las explicaciones para que encajen con cada recorrido. Se conservan el título, el logotipo, las reglas y todos los enlaces.
 
 ## Versión 1.0.2 · 31 de diciembre de 2026
 
@@ -69,7 +73,7 @@ Para repetir algunas pruebas, pulsa **Empezar de nuevo** y elige las respuestas 
 | Como en el ejemplo de Madrid, pero una persona no puede ir a la cita. | Al elegir **Sí, estamos de acuerdo** se ven las mismas doce tareas y una frase para preguntar en la oficina cómo hacerlo. |
 | Tengo la custodia y mi expareja no contesta. | **No me contestan o tengo dudas** indica qué buscar en la sentencia y qué preguntar antes de pedir cita. |
 | Tiene 14 años, quiere rectificar el sexo registral y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
-| Tiene 11 años y quiere hacer los dos trámites. | Puede elegir si quiere empezar por el nombre o esperar. |
+| Tiene 11 años y quiere cambiar el nombre y rectificar el sexo registral. | Puede elegir si quiere empezar por el nombre o esperar. |
 | Tiene 16 años y quiere hacer el trámite por su cuenta. | La guía se salta la pregunta sobre el acuerdo familiar. Distingue la cita del Registro de la del DNI. |
 | Los datos actualizados ya figuran en el certificado de nacimiento. | **El Registro ya ha actualizado los datos** lleva a los pasos para actualizar los documentos. |
 

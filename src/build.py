@@ -8,7 +8,7 @@ dest = src.parent/'dist'
 dest.mkdir(exist_ok=True)
 read = lambda file: (src/file).read_text(encoding="utf-8")
 salud = json.loads(read('salud.json'))
-salud['XX'] = ['Sistema Nacional de Salud','https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm','Información sobre la tarjeta sanitaria','En el mostrador de vuestro centro de salud podéis preguntar dónde hacer el cambio y qué documentos llevar.']
+salud['XX'] = ['Sistema Nacional de Salud','https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm','Información sobre la tarjeta sanitaria','En el mostrador de vuestro centro de salud podéis preguntar dónde actualizar sus datos y qué documentos llevar.']
 educacion=json.loads(read('educacion.json'))
 assert educacion.keys()==zonas.keys()-{'XX'}
 assert set(delegaciones) <= educacion.keys()
@@ -92,13 +92,13 @@ provinces=sorted([(p,c) for c,(_,ps,*_) in zonas.items() if c!='XX' for p in ps.
 assert len(provinces)==len(ine)==52 and {p for p,_ in provinces}==ine.keys()
 sampleoptions=''.join(f'<option value="{p}">{p}</option>' for p,_ in provinces)
 options=''.join(f'<option data-z="{c}" data-p="{ine.get(p,"")}" value="{p}">{p}</option>' for p,c in provinces+[('Prefiero no indicarla','XX')])
-p1=panel(1,'Por dónde empezar',group('¿Qué quiere solicitar tu hijo, hija o hije?',
-    opt('via','nombre','Solo el nombre','Dejar el sexo registral como está, sin tener que rectificarlo después.','pen')+
-    opt('via','ambos','El nombre y el sexo registral','Pedir ambos trámites a la vez.','id')+
+p1=panel(1,'Por dónde empezar',group('¿Qué datos quiere rectificar tu hijo, hija o hije?',
+    opt('via','nombre','Solo el nombre','El sexo registral puede seguir igual, ahora y más adelante.','pen')+
+    opt('via','ambos','El nombre y el sexo registral','Pedir las dos cosas a la vez.','id')+
     opt('via','sexo','Solo el sexo registral','Mantener el nombre que ya tiene.','file')+
-    opt('via','hecho','El Registro ya ha actualizado los datos','Ya está confirmado. Ahora toca actualizar el DNI y otros documentos.','check'),
-    'La rectificación del sexo registral es el trámite para corregir el dato «Sexo» del certificado de nacimiento.')+
-    '<div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver un ejemplo</button><small>14 o 15 años · Ambos trámites · Con DNI<br>Podrás elegir la provincia o ciudad del ejemplo.</small></div>')
+    opt('via','hecho','El Registro ya ha actualizado los datos','Ahora podéis poner al día el DNI y otros documentos.','check'),
+    'El sexo registral es el dato «Sexo» que aparece en el certificado de nacimiento. Corregirlo se llama rectificación del sexo registral.')+
+    '<div class="cg-sample cg-js"><button type="button" class="cg-link" data-sample>Ver un ejemplo</button><small>14 o 15 años · Nombre y sexo registral · Con DNI<br>Podrás elegir la provincia o ciudad del ejemplo.</small></div>')
 p2=when(stage2,panel(2,'Edad y nacionalidad',
     group('¿Cuántos años tiene?',opt('edad','hasta11','Menos de 12 años')+opt('edad','a12','12 o 13 años')+opt('edad','a14','14 o 15 años')+opt('edad','a16','16 o 17 años'),'Elige la edad que tiene hoy. Así sabrás quién puede hacer el trámite y quién tiene que acompañarle.',True)+
     group('¿Tiene nacionalidad española?',opt('nac','es','Sí')+opt('nac','otro','No')+opt('nac','duda','No lo sé'),'Si tiene dos nacionalidades y una es la española, marca «Sí».',True,True)+
@@ -110,16 +110,16 @@ def helptext(question, answer):
 # El acuerdo se refiere al cambio solicitado. No se pregunta al hacer otros trámites.
 family_intro=(
     when(namepath,par('Si tu hijo, hija o hije aún no ha cumplido 16 años, sois sus madres, padres o tutores quienes pedís el cambio de nombre. El Registro también escuchará lo que quiere.'))+
-    when(court,par('Con 12 o 13 años, tu hijo, hija o hije pide permiso al juzgado para la rectificación. Como madre, padre o tutor, tú le acompañas.'))+
-    when(teen+marker,par('Con 14 o 15 años, tu hijo, hija o hije pide la rectificación y firma la solicitud. Como madre, padre o tutor, tú le acompañas al Registro Civil.')))
+    when(court,par('Con 12 o 13 años, tu hijo, hija o hije pide permiso al juzgado para rectificar el sexo registral. Como madre, padre o tutor, tú le acompañas.'))+
+    when(teen+marker,par('Con 14 o 15 años, tu hijo, hija o hije firma y presenta su propia solicitud. Como madre, padre o tutor, tú le acompañas al Registro Civil.')))
 p3=when(stage3+family,panel(3,'En familia',
-    '<fieldset class="cg-field"><legend>¿Estáis de acuerdo con la solicitud?</legend>'+
+    '<fieldset class="cg-field"><legend>¿Estáis de acuerdo con lo que quiere hacer?</legend>'+
     family_intro+
     par('Si os habéis separado, tener la custodia no siempre significa que puedas decidir por tu cuenta. Si no lo tienes claro, marca «No me contestan o tengo dudas».')+
     '<div class="cg-opts">'+
     opt('familia','acuerdo','Sí, estamos de acuerdo','También si una de las dos personas no puede ir a la cita.')+
     opt('familia','unica','Solo me corresponde a mí y estoy de acuerdo','Solo yo figuro como madre o padre, o el juzgado me permite hacer este trámite sin la otra persona.')+
-    opt('familia','opone','No hay acuerdo','Por ejemplo, mi expareja se opone a todo lo que pide o a una parte.')+
+    opt('familia','opone','No hay acuerdo','Por ejemplo, mi expareja se opone a todo o a una parte de lo que quiere hacer.')+
     opt('familia','incierto','No me contestan o tengo dudas','No consigo hablar con la otra persona o no sé si puedo hacerlo por mi cuenta.')+
     '</div></fieldset>'+
     helptext('¿Y si tengo la custodia en exclusiva?',
@@ -128,7 +128,7 @@ p3=when(stage3+family,panel(3,'En familia',
 p4=when(stage4+eligible,panel(4,'Dónde vivís y DNI',
     when(either(namepath,registry),call(
         '<strong>Podéis elegir la oficina del Registro Civil.</strong> ¿No conseguís cita o no os han tratado bien? Si aún no habéis presentado la solicitud, podéis probar en otra oficina, incluso en otra provincia.'+
-        when(older,par('Desde los 16 años puede presentar la solicitud por su cuenta. Para el DNI sí tendrá que ir con alguien. Te explicamos con quién en el siguiente paso.'))))+
+        when(older,par('Desde los 16 años puede presentar la solicitud por su cuenta. Para el DNI sí tendrá que ir con alguien. En los siguientes pasos te explicamos con quién.'))))+
     when(court,call('<strong>Para rectificar el sexo registral con 12 o 13 años, primero hay que pedir permiso al juzgado.</strong> Os corresponde el del domicilio de tu hijo, hija o hije.'))+
     when(done,call('<strong>Ya habéis pasado por el Registro.</strong> Vamos a ver qué documentos os quedan por actualizar.'))+
     f'''<label class="cg-q" for="cg-prov">¿En qué provincia o ciudad autónoma vivís?</label>
@@ -274,10 +274,10 @@ opposition=when(blocked,
                 par('Pregúntale a un profesional si tenéis que intentar llegar a un acuerdo antes de ir al juzgado y cómo se demuestra. Si ya hay sentencia, comprueba si debéis volver al mismo juzgado. También pueden influir las normas de familia que se apliquen en vuestro caso.')+
                 par('Según el Código Civil, el juzgado os escuchará a los dos. También escuchará a tu hijo, hija o hije si tiene madurez suficiente y siempre a partir de los 12 años. Si eres tutor o tutora, pide que revisen el documento que te nombra.')+
                 par(courtloc+' · '+link(cc+'#art156','Código Civil, art. 156')+' · '+link(ljv+'#a86','Ley 15/2015, art. 86')+' · '+link(lo+'#a5','Ley Orgánica 1/2025, art. 5')))+safety))+
-    when(against+marker+inv(kid),call('<strong>Tu hijo, hija o hije puede pedir que le acompañe un defensor judicial.</strong> Es alguien que el juzgado elige para ayudarle en este trámite cuando hay desacuerdo. Que le nombren a esa persona no significa que la rectificación esté aprobada.')+
+    when(against+marker+inv(kid),call('<strong>Tu hijo, hija o hije puede pedir que le acompañe un defensor judicial.</strong> Es alguien que el juzgado elige para ayudarle en este trámite cuando hay desacuerdo. Tener un defensor judicial no significa que la rectificación esté aprobada.')+
          task('defensor','Pregunta dónde pedir un defensor judicial',
-              when(teen,par('Empieza por el Registro Civil. Puedes decir «Mi hijo, hija o hije quiere solicitar la rectificación de su sexo registral y en casa no estamos de acuerdo. ¿Dónde podemos pedir un defensor judicial?».'))+
-              when(young,par('Preguntad en el juzgado que llevará la solicitud de rectificación. Explicad qué quiere hacer y en qué no estáis de acuerdo.'))+
+              when(teen,par('Empieza por el Registro Civil. Puedes decir «Mi hijo, hija o hije quiere pedir la rectificación de su sexo registral y en casa no estamos de acuerdo. ¿Dónde podemos pedir un defensor judicial?».'))+
+              when(young,par('Preguntad en el juzgado que llevará el trámite. Explicad qué quiere hacer y en qué no estáis de acuerdo.'))+
               par('Puede pedirlo tu hijo, hija o hije o alguien que quiera ayudarle, por ejemplo tú. Para pedir este nombramiento no es obligatorio contratar a un abogado ni a un procurador.')+
               helptext('¿A qué juzgado me dirijo?',
                   par('Si ya hay un juzgado que lleva este asunto, pregunta allí. Si no, consulta en el Tribunal de Instancia de su domicilio o, si no tiene domicilio, del lugar donde vive. Ten a mano los documentos familiares y las decisiones anteriores del juzgado.')+
@@ -297,7 +297,7 @@ special=when(spanish+defer,
     call('<strong>Primero hay que confirmar si tiene nacionalidad española.</strong> Nacer o vivir en España no siempre significa tenerla.')+
     task('nacionalidad','Pregunta en el Registro Civil',par('Revisad sus documentos. Si tenéis dudas, preguntad cómo comprobar si tiene la nacionalidad española. Si la tiene, aunque también tenga otra, volved a la guía y marcad «Sí».')+par(localrc))) + when(foreign,
     call('<strong>Vamos a ver qué podéis hacer en España.</strong> Depende de su nacionalidad, de dónde se registró su nacimiento y de los documentos que queréis cambiar.')+
-    task('origen','Comprobad si los datos ya se han actualizado en su país',par('Si su país ya reconoce los datos actualizados y su situación en España es regular, pedid a cada organismo español que actualice los documentos que os ha dado. Preguntad qué papeles tenéis que llevar.')+
+    task('origen','Comprobad si el trámite ya está resuelto en su país',par('Si su país ya reconoce el cambio de nombre o la rectificación del sexo registral y su situación en España es regular, pedid a cada organismo español que actualice los documentos que os ha dado. Preguntad qué papeles tenéis que llevar.')+
     par('Si el trámite está pendiente, buscad a alguien que os asesore sobre extranjería. Si habéis pedido asilo o hay riesgo de persecución, pedid ayuda antes de contactar con el consulado.'))+
     task('extranjeria','Preguntad por los documentos que se expiden en España',par('Si podéis demostrar que en su país es imposible rectificar el sexo registral porque la ley no lo permite o porque en la práctica no se puede, preguntad por el artículo 50. Permite pedir que se actualice el dato «Sexo» y, si corresponde, el nombre en los documentos españoles. Hay que cumplir los demás requisitos, entre ellos los de edad.')+
     par('Si solo quiere cambiar el nombre, preguntad qué opciones hay para ese caso. '+link(ley+'#a5-2','Ley 4/2023, art. 50'))))
@@ -347,7 +347,7 @@ nameflow=when(namepath,
          par('Si solo cambia el nombre, no hacen falta las dos citas que se piden para rectificar el sexo registral.')))
 judicialflow=when(court,
     task('juzgado','Preparad la solicitud para el juzgado',
-         par('Con 12 o 13 años, tu hijo, hija o hije pide autorización para la rectificación con vuestra ayuda. Este trámite se llama <strong>jurisdicción voluntaria</strong>. No necesitáis contratar a un abogado ni a un procurador.')+
+         par('Con 12 o 13 años, tu hijo, hija o hije pide permiso para rectificar su sexo registral con vuestra ayuda. Este trámite se llama <strong>jurisdicción voluntaria</strong>. No necesitáis contratar a un abogado ni a un procurador.')+
          par('<strong>El Registro Civil y el juzgado a veces comparten edificio.</strong> Para pedir este permiso tenéis que acudir al juzgado que corresponde al domicilio de tu hijo, hija o hije. Si no tiene domicilio en España, cuenta el lugar donde reside en España.')+
          par('Buscad el Tribunal de Instancia que corresponde a ese municipio y preguntad por la sección de familia o la civil. '+link(ljv+'#a2-3','Ley 15/2015, art. 26 ter.1'))+
          when(both,par('Incluid el nombre que ha elegido. En la web de Chrysallis buscad el modelo «y cambio de nombre».')+namecheck)+
@@ -368,10 +368,10 @@ sexflow=when(registry,
          when(older,par('Con 16 o 17 años puede firmar, entregar la solicitud e ir a las citas del Registro por su cuenta. También puede pedirte que le acompañes.')+par(model('rectificacion-sexo-registral-mayor-16','Solicitud de Chrysallis para 16 y 17 años')))+
          listof('<strong>En la primera página</strong>, donde dice «Sexo registral», marcad el dato que aparece ahora en el certificado de nacimiento.',
                 '<strong>Más adelante</strong>, donde dice «rectificación del sexo», elegid la opción que empieza por el sexo registral que quiere tener a partir de ahora.')+
-         when(both,par('Escribid el nombre que ha elegido en la misma solicitud. Así pedís los dos trámites a la vez.')+namecheck)+
+         when(both,par('Escribid también el nombre que ha elegido. Así podéis pedir ambas cosas en la misma solicitud.')+namecheck)+
          when(sex,par('Indicad que quiere mantener su nombre actual. También se aplican las reglas sobre los nombres.')+namecheck)+
          par('<strong>¿Qué hay que llevar?</strong>')+
-         listof('La solicitud rellena con sus datos y lo que pide.',
+         listof('El formulario de solicitud, ya relleno.',
                 'Su DNI.'+when(teen,'También el DNI de sus representantes legales. Si alguno de vosotros no tiene DNI español, preguntad en la oficina qué documento llevar.'),
                 'El certificado literal de nacimiento, una copia completa de los datos de nacimiento. Si el Registro puede obtenerlo, no hace falta que lo llevéis. '+link(cert,'Pedir el certificado'))+
          when(noid,note('Si aún no tiene DNI, preguntad en el Registro y en la Policía cómo conseguirlo antes de presentar la solicitud. '+link(dnidoc,'Cómo pedir el primer DNI')))+
@@ -389,17 +389,17 @@ sexflow=when(registry,
               when(teen,par('Podéis añadir su edad para que sepan que vais a acompañarle.')))+
          par('Preguntad si ese día solo vais a entregar papeles o si también vais a hablar con la persona que lleva el trámite. Esa conversación es la primera «comparecencia».'))+
     task('primera','La primera cita',
-         par('En el Registro le preguntarán a tu hijo, hija o hije qué quiere solicitar. La conversación debe ser en un lugar donde no os oigan otras personas. Deben llamarle por el nombre que ha elegido y explicarle qué supone la rectificación, qué apoyos hay y qué podría hacer si más adelante quisiera volver atrás.')+
+         par('En el Registro le preguntarán a tu hijo, hija o hije qué datos quiere actualizar. La conversación debe ser en un lugar donde no os oigan otras personas. Deben llamarle por el nombre que ha elegido y explicarle qué supone la rectificación, qué apoyos hay y qué podría hacer si más adelante quisiera volver atrás.')+
          when(teen,par('Tu papel es acompañarle. Deja que lo cuente con sus propias palabras.'))+
          par('Lo que se hable quedará por escrito en un documento llamado <strong>acta</strong>. Antes de firmar, comprobad que el acta recoge bien lo que ha solicitado, incluido el nombre si quiere cambiarlo.')+
          par('<strong>Apuntad el día de esta conversación.</strong> Ese día empieza el plazo de tres meses para que os vuelvan a citar. Si solo habéis entregado los papeles, el plazo aún no ha empezado.')+
          helptext('¿Qué significa «traslado total del folio registral»?',
              par('Es pasar la inscripción de nacimiento a una hoja nueva del Registro. Es opcional y solo se puede pedir si esa inscripción se rige por la ley de 1957. Si lo veis en el formulario, preguntad en la primera cita si se aplica a vuestro caso. '+link(instr+'#te','Instrucción tercera'))))+
-    task('segunda','La segunda cita para confirmar la solicitud',
+    task('segunda','La segunda cita para confirmar su decisión',
          par('Le preguntarán si mantiene su decisión. A esto lo llaman «ratificar».')+
          listof('El Registro tiene <strong>hasta tres meses desde la primera conversación</strong> para volver a citarle. Puede hacerlo antes.',
-                'Si confirma su decisión, el Registro tiene <strong>un mes desde la segunda cita</strong> para tomar una decisión.')+
-         par('Antes de cambiar el DNI, comprobad que la rectificación ya figura en el Registro.')))
+                'Si mantiene su decisión, el Registro tiene <strong>un mes desde la segunda cita</strong> para resolver la solicitud.')+
+         par('Antes de pedir el DNI, comprobad que la rectificación ya figura en el Registro.')))
 # Cada organismo mantiene sus propios datos.
 post=phase('Actualizar los documentos')+task('inscripcion','Pedid el certificado de nacimiento actualizado',
     par('Comprobad que el certificado ya recoge los datos actualizados. Si es para el DNI, decidlo al pedirlo.')+
@@ -424,10 +424,10 @@ post=phase('Actualizar los documentos')+task('inscripcion','Pedid el certificado
     helptext('¿Cómo se rellena el formulario TA.1?',
         par('Marcad «Variación de datos». Rellenad estas casillas en mayúsculas.')+
         listof('<strong>1.1.</strong> Apellidos y nombre actualizados.',
-               '<strong>1.2.</strong> En «Sexo», el dato actualizado si se ha rectificado.',
+               '<strong>1.2.</strong> Si se ha rectificado el sexo registral, indicad en «Sexo» el dato que figura ahora en el Registro Civil.',
                '<strong>1.3 y 1.4.</strong> Tipo de documento y su número.',
                '<strong>1.5.</strong> El número de la Seguridad Social que ya tiene.',
-               '<strong>2.1.</strong> El motivo, según vuestro caso: «Cambio de nombre en el Registro Civil», «Rectificación del sexo registral» o ambos.')+
+               '<strong>2.1.</strong> En el motivo escribid «Cambio de nombre en el Registro Civil», «Rectificación del sexo registral» o ambos, según vuestro caso.')+
         par('Adjuntad el documento de identidad actualizado. Si todavía no tiene DNI, preguntad en la Tesorería cómo demostrar su identidad.'))+
     par(link(ss+'Trabajadores/Afiliacion/10817/31190/572/?changeLanguage=es','Descargar el formulario TA.1')))+task('inss','Revisad los datos de la asistencia sanitaria',
     par('Si tu hijo, hija o hije tiene la asistencia sanitaria a través de ti, en la Seguridad Social tú figuras como «titular». Si la tiene a través de otra persona, pedidle que revise los datos.')+
@@ -455,7 +455,7 @@ overview=(
     when(spanish+name,call('<strong>Se puede pedir solo el cambio de nombre a cualquier edad.</strong> No hace falta rectificar el sexo registral ni comprometerse a hacerlo más adelante.'+
          par('Una persona no binaria puede elegir esta vía si ninguna de las dos opciones del Registro la representa. En sus documentos cambiará el nombre y el sexo registral seguirá igual.')+name_rights))+
     when(eligible+court,call('<strong>El primer paso es pedir permiso al juzgado.</strong> Con 12 o 13 años, el juzgado tiene que autorizar la rectificación del sexo registral antes de que el Registro pueda anotarla.'))+
-    when(eligible+teen+marker,call('<strong>Empezad por el Registro Civil.</strong> Con 14 o 15 años, tu hijo, hija o hije pide la rectificación. Tu papel es acompañarle.'))+
+    when(eligible+teen+marker,call('<strong>Empezad por el Registro Civil.</strong> Con 14 o 15 años, tu hijo, hija o hije presenta su solicitud. Tu papel es acompañarle.'))+
     when(eligible+done,call('<strong>Ya podéis poner al día sus documentos.</strong> No siempre se actualizan todos a la vez. Comprobadlos uno a uno.'))+
     when(eligible+family+ok,par('<strong>¿Estáis de acuerdo, pero no podéis ir a la vez?</strong> Antes de pedir cita, llamad a la oficina. Podéis preguntar «¿Puede acompañarle solo uno de los dos? ¿Tiene que firmar algo la otra persona? ¿Necesita otra cita?».'))+
     when(eligible+request,phase('En el Registro Civil o el juzgado')+nameflow+judicialflow+sexflow+
@@ -463,28 +463,28 @@ overview=(
     opposition+special+when(eligible,post))
 # Textos de la portada, controles y fuentes de consulta
 sources=f'''<details class="cg-sources"><summary>Sobre esta guía y sus fuentes</summary>
-<p>Esta guía es para familias de peques y adolescentes trans en España. Os ayuda a pedir el cambio de nombre, la rectificación del sexo registral y a actualizar los documentos después. Lo primero es escuchar qué quiere hacer tu hijo, hija o hije y respetar sus tiempos.</p>
+<p>Esta guía es para familias de peques y adolescentes trans en España. Os ayuda a pedir el cambio de nombre, la rectificación del sexo registral o ambas cosas, y a actualizar los documentos después. Lo primero es escuchar qué quiere hacer tu hijo, hija o hije y respetar sus tiempos.</p>
 <p>Si ya hay una solicitud en marcha, vivís fuera de España, hay dudas sobre la tutela o queréis revertir una rectificación anterior, pedid ayuda para vuestro caso. Para volver al sexo registral anterior hay que esperar seis meses desde que se anotó la rectificación. Si después se quiere volver a rectificar el sexo registral, hace falta permiso del juzgado (art. 47 de la Ley 4/2023).</p>
 <p>La ley es estatal. La forma de pedir cita puede cambiar de una oficina a otra. Usamos la provincia para mostrarte oficinas cercanas, el servicio de salud y un recurso para familias del centro educativo. Consultad en la oficina si tenéis dudas sobre qué cita pedir. Las normas de familia que se aplican a vuestro caso pueden variar.</p>
 {listof(link(ley+'#a4-5','Ley 4/2023, arts. 43 a 51')+' · Edad, procedimiento y documentos',link(instr,'Instrucción de 26 de mayo de 2023')+' · Criterios del Registro Civil',link(lrc+'#a20','Ley del Registro Civil, arts. 20, 51, 52 y 57')+' · Presentación y nombre',link(ljv+'#a2-2','Ley 15/2015, arts. 26 bis a 26 quinquies, 28 y 86')+' · Vía judicial',link(cc+'#art156','Código Civil, arts. 156, 235 y 236')+' · Familia y representación',link(lo+'#a5','Ley Orgánica 1/2025, arts. 4 y 5')+' · Negociación previa y excepciones',link(boe+'2025-6601#a6','Real Decreto 255/2025, arts. 4, 6 y 8')+' · DNI',link(cb+'rectificacion-registral-de-la-mencion-relativa-al-sexo/','Chrysallis, modelos de rectificación registral'),link(cb+'procedimiento-de-cambio-de-nombre/','Chrysallis, solicitudes de cambio de nombre'),link(boe+'2003-13978#a4','Real Decreto 896/2003, art. 4')+' · Pasaporte')}
-<p>Versión 1.0.2 · 31 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de los servicios y a guías de ayuda. Los formularios y las citas pueden cambiar.</p></details>'''
+<p>Versión 1.0.3 · 31 de diciembre de 2026. Esta guía ofrece orientación general para las 17 comunidades autónomas, Ceuta y Melilla. Si tenéis dudas sobre vuestro caso, pedid asesoramiento jurídico. Los enlaces llevan a las páginas de los servicios y a guías de ayuda. Los formularios y las citas pueden cambiar.</p></details>'''
 logo=base64.b64encode((src/'chrysallis-logo.png').read_bytes()).decode('ascii')
 intro=f'''<div class="cg-left"><div class="cg-intro"><div class="cg-kicker">Registro Civil <span>·</span> España</div>
 <h1>Nombre y <em>sexo registral</em></h1>
-<p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta la actualización de sus documentos.</p></div>
+<p>Cada familia tiene su ritmo. Te acompañamos paso a paso, desde la primera cita hasta que tenga sus documentos al día.</p></div>
 <div class="cg-art"><img src="data:image/png;base64,{logo}" alt="Chrysallis" width="1785" height="1782"></div></div>'''
-printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.2</div>'''
+printname='''<div class="cg-printname">Guía para familias · Registro Civil · España · v1.0.3</div>'''
 panelnav=f'''<p class="cg-error" role="alert"></p>
 <div class="cg-nav cg-js"><button type="button" data-back class="cg-link">{icon('back')} Atrás</button>
 <button type="button" class="cg-btn" data-next><span>Continuar</span>{icon('arrow')}</button></div>'''
 planlabels=''.join(when(checked(x)+(inv(kid+spanish) if x=='ambos' else ''),'<span>'+t+'</span>') for x,t in [('nombre','Solo nombre'),('ambos','Nombre y sexo registral'),('sexo','Solo sexo registral'),('hecho','Datos ya actualizados'),('hasta11','Menos de 12 años'),('a12','12 o 13 años'),('a14','14 o 15 años'),('a16','16 o 17 años')])
-planlabels=when(spanish+kid+both+checked('ahora'),'<span>Solo el nombre por ahora</span>')+when(spanish+kid+both+checked('espera'),'<span>Los dos trámites más adelante</span>')+planlabels
+planlabels=when(spanish+kid+both+checked('ahora'),'<span>Solo el nombre por ahora</span>')+when(spanish+kid+both+checked('espera'),'<span>Ambas cosas más adelante</span>')+planlabels
 result=when(ready,f'''<section class="cg-plan" tabindex="-1" aria-label="Guía personalizada">
 {printname}<div class="cg-action cg-js"><button class="cg-link" type="button" data-edit>{icon('back')} Revisar respuestas</button>
 <button class="cg-btn" type="button" data-print>{icon('print')} Imprimir o guardar PDF</button></div>
 <h2>Por dónde empezar</h2><div class="cg-summary" aria-live="polite">{planlabels}{ubicacion}</div>
 <div class="cg-example" hidden><strong>Un ejemplo para orientarte</strong>
-<p>Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere hacer los dos trámites y en casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
+<p>Imagina que tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar su nombre y rectificar su sexo registral. En casa estáis de acuerdo. Para ver vuestro caso, pulsa «Revisar respuestas».</p>
 <div class="cg-js cg-switch"><label for="cg-demo-prov">Provincia o ciudad del ejemplo</label><select autocomplete="off" id="cg-demo-prov">{sampleoptions}</select></div></div>
 <p class="cg-guidance">Marca cada paso cuando lo hayáis hecho. Para conservar la lista, imprímela o guárdala como PDF antes de salir.</p>
 <p class="cg-plain">Si cambias las respuestas, revisa las marcas o pulsa «Empezar de nuevo». Puedes imprimir la guía desde el navegador.</p>
