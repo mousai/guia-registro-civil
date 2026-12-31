@@ -31,8 +31,8 @@
 #ch-guia :is(h1,.cg-wptitle){font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.9cqw,53px);letter-spacing:-.047em;line-height:1.045;font-weight:600;margin:21px 0 20px;text-wrap:balance;color:#342247}
 #ch-guia :is(h1,.cg-wptitle) em{font-family:inherit;font-weight:inherit;letter-spacing:inherit;color:#73459c;font-style:italic;white-space:normal}
 #ch-guia .cg-intro p{line-height:1.56;color:#554662;font-size:17px}
-#ch-guia .cg-art{width:100%;margin:12px 0 0;max-width:420px;align-self:center}
-#ch-guia .cg-art svg{width:100%;height:auto;display:block}
+#ch-guia .cg-art{width:70%;margin:20px 0 32px;max-width:248px;align-self:center}
+#ch-guia .cg-art img{width:100%;height:auto;display:block}
 #ch-guia .cg-right{min-width:0;padding:clamp(27px,4cqw,44px) clamp(28px,4.9cqw,56px);display:flex;flex-direction:column}
 #ch-guia .cg-page{scroll-margin:32px}
 #ch-guia .cg-stage{font-weight:650;font-size:14px;color:var(--accent);margin-bottom:10px}
@@ -116,7 +116,7 @@
  #ch-guia .cg-intro{padding:25px 0 25px 28px}
  #ch-guia :is(h1,.cg-wptitle){font-size:clamp(30px,6.1cqw,42px);margin:10px 0 0}
  #ch-guia .cg-intro p{display:none}
- #ch-guia .cg-art{margin:0}
+ #ch-guia .cg-art{width:82%;max-width:140px;margin:12px auto;transform:none;justify-self:center}
  #ch-guia .cg-right{padding:26px 30px}
  #ch-guia .cg-bars{margin-bottom:21px}
  #ch-guia .cg-base{flex-wrap:wrap}
@@ -132,7 +132,7 @@
  #ch-guia .cg-kicker{font-size:10px;letter-spacing:.85px;gap:4px}
  #ch-guia :is(h1,.cg-wptitle){font-size:clamp(23px,6.5cqw,32px);line-height:1.09;margin-top:6px}
  #ch-guia .cg-left{grid-template-columns:1fr 29%}
- #ch-guia .cg-art{width:117%;transform:translateX(-11%)}
+ #ch-guia .cg-art{width:88%;transform:none;margin:8px auto}
  #ch-guia .cg-right,#ch-guia .cg-plan{padding:20px 16px}
  #ch-guia .cg-stage{font-size:13px;margin-bottom:7px}
  #ch-guia .cg-bars{margin-bottom:18px}
@@ -166,7 +166,7 @@
  #ch-guia .cg-grid{grid-template-columns:1fr}
  #ch-guia .cg-left{grid-template-columns:1fr 25%}
  #ch-guia .cg-intro{padding-left:12px}
- #ch-guia .cg-art{width:100%;transform:none}
+ #ch-guia .cg-art{width:88%;transform:none}
  #ch-guia .cg-nav{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){#ch-guia *{transition:none!important}}

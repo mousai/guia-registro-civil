@@ -3,6 +3,7 @@
 Solo usa la biblioteca estándar. Evalúa los selectores de decisión y los bloques
 del HTML que activan. La maquetación y la navegación requieren pruebas aparte.
 """
+import base64
 import re
 import runpy
 import sys
@@ -285,6 +286,7 @@ class RouteTests(unittest.TestCase):
                 super().__init__()
                 self.ids = set()
                 self.scripts = 0
+                self.images = 0
 
             def handle_starttag(parser, tag, attrs):
                 a = dict(attrs)
@@ -305,7 +307,14 @@ class RouteTests(unittest.TestCase):
                     self.assertNotIn("action", a)
                 if tag == "input":
                     self.assertIn(a["type"], ("radio", "checkbox"))
-                self.assertNotIn("src", a)
+                if tag == "img":
+                    parser.images += 1
+                    self.assertEqual(a["alt"], "Chrysallis")
+                    self.assertEqual(a["src"], "data:image/png;base64," +
+                                     base64.b64encode((SRC / "chrysallis-logo.png").read_bytes()).decode("ascii"))
+                    self.assertNotIn("srcset", a)
+                else:
+                    self.assertNotIn("src", a)
                 self.assertNotIn(tag, ("textarea", "iframe", "embed", "object"))
 
         for variant, scripts in (("index.html", 1), ("sin-js.html", 0)):
@@ -321,6 +330,7 @@ class RouteTests(unittest.TestCase):
             parser.feed(html)
             parser.close()
             self.assertEqual(parser.scripts, scripts)
+            self.assertEqual(parser.images, 1)
             for term in ("localStorage", "sessionStorage", "sendBeacon", "fetch(",
                          "XMLHttpRequest", "document.cookie", "indexedDB", "@import"):
                 self.assertNotIn(term, html)
@@ -334,21 +344,26 @@ class RouteTests(unittest.TestCase):
                               "data-copy", "clipboard", "cg-feedback"):
                     self.assertNotIn(texto, pagina.casefold())
                 self.assertIn("Sobre esta guía y sus fuentes", pagina)
+                self.assertIn("Versión 1.0.2 · 31 de diciembre de 2026", pagina)
+                self.assertNotIn("Propuesta de redacción", pagina)
                 if nombre in ("index.html", "sin-js.html"):
                     self.assertIn('<meta name="referrer" content="no-referrer">', pagina)
                     self.assertIn('<link rel="canonical" href="https://chrysallis.org/guia-registro-civil/">', pagina)
 
     def test_lenguaje_familiar(self):
         portada = guide["intro"] + guide["p1"]
-        self.assertIn("Cambio de nombre y <em>sexo registral</em>", portada)
-        self.assertIn("«Sexo» en el certificado de nacimiento", portada)
+        self.assertIn("Nombre y <em>sexo registral</em>", portada)
+        self.assertIn("«Sexo» del certificado de nacimiento", portada)
         self.assertNotIn("marcador", guide["fragment"].casefold())
         self.assertIn("Nombre y sexo registral", guide["planlabels"])
         self.assertIn("Solo sexo registral", guide["planlabels"])
-        self.assertIn("El sexo registral es el dato", guide["p1"])
+        self.assertIn("La rectificación del sexo registral es el trámite para corregir", guide["p1"])
+        self.assertNotIn("cambiar el sexo registral", guide["fragment"])
+        self.assertNotIn("cambiar su sexo registral", guide["fragment"])
+        self.assertNotIn("cambio de sexo registral", guide["fragment"])
         self.assertIn("«Sexo registral»", guide["sexflow"])
         self.assertIn("«rectificación del sexo»", guide["sexflow"])
-        self.assertIn("¿Estáis de acuerdo con este cambio?", guide["p3"])
+        self.assertIn("¿Estáis de acuerdo con la solicitud?", guide["p3"])
         self.assertIn("no puede ir a la cita", guide["p3"])
         self.assertIn("No me contestan o tengo dudas", guide["p3"])
 

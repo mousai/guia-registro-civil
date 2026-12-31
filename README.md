@@ -1,14 +1,18 @@
 # guia-registro-civil
 
-[Guía para familias](https://chrysallis.org/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
+[Guía en Chrysallis](https://chrysallis.org/guia-registro-civil/) · [Versión 1.0.2 en GitHub Pages](https://mousai.github.io/guia-registro-civil/) · [Versión sin JavaScript](https://mousai.github.io/guia-registro-civil/sin-js.html)
 
-Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar el cambio de nombre o de sexo registral y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
+Guía para familias de peques y adolescentes trans en España. Explica cómo solicitar el cambio de nombre o la rectificación del sexo registral y cómo actualizar los documentos. Ofrece orientación general y enlaza las fuentes de cada trámite.
 
-En la guía usamos **sexo registral**, que es el dato que aparece como «Sexo» en el certificado de nacimiento. Es el término que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
+En la guía distinguimos el **cambio de nombre** de la **rectificación del sexo registral**, el trámite para corregir el dato «Sexo» del certificado de nacimiento. Son los términos que utilizan los [modelos de Chrysallis](https://chrysallis.org/rectificacion-registral-de-la-mencion-relativa-al-sexo/).
+
+## Versión 1.0.2 · 31 de diciembre de 2026
+
+Se ha adaptado la terminología del procedimiento y simplificado el título y las preguntas. El logotipo de Chrysallis sustituye a la ilustración de la portada. Las decisiones y los enlaces de la versión 1.0.1 se conservan. La versión de GitHub Pages está disponible para la revisión de la junta antes de trasladarla al sitio de Chrysallis.
 
 ## Cambiar solo el nombre
 
-Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que cambiar su sexo registral ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el sexo registral. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
+Una persona trans menor de edad con nacionalidad española puede pedir solo el cambio de nombre por identidad sexual. No tiene que rectificar su sexo registral ni comprometerse a hacerlo en el futuro. Una persona no binaria puede elegir esta vía y conservar el sexo registral. Véanse la [Ley 4/2023, art. 48](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-10) y el [art. 51.1 sobre los documentos](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a5-3).
 
 La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/) sobre la prueba de uso previo para todas las edades hasta los 18. El [art. 52 de la Ley del Registro Civil](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a52) regula el cambio por uso habitual. La [instrucción sexta](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#se-2) explica el criterio para menores trans y menciona expresamente a los representantes de menores de 16 años. Con 16 o 17 años, la propia persona puede presentar la solicitud según el [art. 57.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a57).
 
@@ -17,14 +21,14 @@ La guía sigue el [criterio de Chrysallis](https://chrysallis.org/procedimiento-
 La provincia de residencia sirve para mostrar oficinas cercanas y recursos de salud y educación. Para buscar una oficina de otra provincia, usad el directorio nacional que aparece en el paso de entrega. No hace falta cambiar la respuesta sobre dónde vivís.
 
 - **Solo el nombre.** Se puede entregar la solicitud en cualquier oficina del Registro Civil. Otra oficina puede encargarse de decidir. Chrysallis recomienda empezar por la del domicilio. Véanse la [Ley del Registro Civil, art. 20.3](https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a20) y la [orientación de Chrysallis](https://chrysallis.org/procedimiento-de-cambio-de-nombre/).
-- **Cambio de sexo registral desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
-- **Cambio de sexo registral con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
+- **Rectificación del sexo registral desde los 14 años.** La oficina del Registro Civil que recibe la solicitud se encarga del trámite, también si se pide a la vez el cambio de nombre. Véanse la [Ley 4/2023, arts. 44.2 y 45](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366#a4-6) y la [instrucción primera](https://www.boe.es/buscar/act.php?id=BOE-A-2023-13287#pr-2).
+- **Rectificación del sexo registral con 12 o 13 años.** Primero se necesita la autorización del juzgado del domicilio de la persona menor. Si no tiene domicilio en España, cuenta su residencia en España. El juzgado y el Registro Civil pueden compartir edificio. Véase la [Ley 15/2015, art. 26 ter.1](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391#a2-3).
 
 La posibilidad de elegir oficina se refiere a la presentación inicial. Si ya hay una solicitud en marcha, consultad su estado antes de hacer otra gestión. Algunas webs de cita, como la de [Torrejón de Ardoz](https://www.comunidad.madrid/justicia/cita-previa-gratuita-registro-civil-torrejon-ardoz), aplican restricciones de empadronamiento. Conviene llamar antes de desplazarse.
 
 ## Pruebas por territorio
 
-En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere cambiar el nombre y el sexo registral. En casa estáis de acuerdo.
+En la portada, pulsa **Ver un ejemplo**. Se abre un caso ficticio de Madrid. Tu hijo, hija o hije tiene 14 o 15 años, nacionalidad española y DNI. Quiere pedir el cambio de nombre y la rectificación del sexo registral. En casa estáis de acuerdo.
 
 Cambia **Provincia o ciudad del ejemplo** para ver el mismo caso en otro lugar. Se actualizan las instrucciones, los enlaces y el contacto de apoyo. Las casillas se desmarcan al cambiar de provincia. Para probar otra edad u otro trámite, pulsa **Revisar respuestas**. En la versión sin JavaScript, responde directamente a las preguntas.
 
@@ -33,7 +37,7 @@ Para la revisión, elegid una provincia que conozcáis. Comprobad si se entiende
 | Comunidad o ciudad | Ejemplo | Qué comprobar |
 | --- | --- | --- |
 | Andalucía | Málaga | La web de la Junta pide elegir primero la oficina. ¿Se entiende qué poner en el formulario del SAS? |
-| Aragón | Huesca | Comparad la cita para ambos cambios con la de solo nombre. ¿Se distingue el cambio por uso habitual? |
+| Aragón | Huesca | Comparad la cita para ambos trámites con la de solo nombre. ¿Se distingue el cambio por uso habitual? |
 | Asturias | Asturias | Buscad Allande en el directorio. ¿Se entiende por qué aparece Tineo? |
 | Illes Balears | Illes Balears | Buscad Eivissa o Maó. ¿Se distingue lo que se puede hacer por teléfono en Infosalut? |
 | Canarias | Las Palmas | Consultad los modelos por edad y la explicación sobre el padrón. |
@@ -64,10 +68,10 @@ Para repetir algunas pruebas, pulsa **Empezar de nuevo** y elige las respuestas 
 | --- | --- |
 | Como en el ejemplo de Madrid, pero una persona no puede ir a la cita. | Al elegir **Sí, estamos de acuerdo** se ven las mismas doce tareas y una frase para preguntar en la oficina cómo hacerlo. |
 | Tengo la custodia y mi expareja no contesta. | **No me contestan o tengo dudas** indica qué buscar en la sentencia y qué preguntar antes de pedir cita. |
-| Tiene 14 años, quiere cambiar el sexo registral y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
-| Tiene 11 años y quiere hacer los dos cambios. | Puede elegir si quiere empezar por el nombre o esperar. |
+| Tiene 14 años, quiere rectificar el sexo registral y en casa hay desacuerdo. | **No hay acuerdo** explica qué es un defensor judicial y dónde preguntar. |
+| Tiene 11 años y quiere hacer los dos trámites. | Puede elegir si quiere empezar por el nombre o esperar. |
 | Tiene 16 años y quiere hacer el trámite por su cuenta. | La guía se salta la pregunta sobre el acuerdo familiar. Distingue la cita del Registro de la del DNI. |
-| El cambio ya figura en el certificado de nacimiento. | **El Registro ya ha anotado el cambio** lleva a los pasos para actualizar los documentos. |
+| Los datos actualizados ya figuran en el certificado de nacimiento. | **El Registro ya ha actualizado los datos** lleva a los pasos para actualizar los documentos. |
 
 En una prueba con alguien que nunca haya hecho el trámite, deja que elija sin darle pistas. Pídele que te cuente con sus palabras qué haría mañana, quién tendría que ir y qué llevaría. Anota dónde dudó y qué palabra le hizo detenerse.
 
@@ -96,6 +100,6 @@ La rama `main` contiene las fuentes y las pruebas. GitHub Pages sirve la raíz d
 
 El generador produce también `dist/bloque-sin-js.txt` para un bloque HTML personalizado y `dist/bloque.txt` con navegación opcional. Si el editor filtra etiquetas, integra por separado `contenido.html`, `estilos.css` y, si se desea, `pasos.js` a través del tema. Prueba primero en un entorno de ensayo. Verifica que el editor conserva el formulario, los atributos y los estilos, y que solo hay una instancia por página.
 
-Usa siempre el archivo generado `dist/estilos.css`. Incluye las reglas que muestran u ocultan cada paso según las respuestas. El dibujo de `src/alas.svg` ya está integrado en el HTML. Si modificas el dibujo o los estilos de base, vuelve a generar los archivos. Antes de publicar, comprueba la configuración de indexación y la privacidad de la página de destino.
+Usa siempre el archivo generado `dist/estilos.css`. Incluye las reglas que muestran u ocultan cada paso según las respuestas. El logotipo de Chrysallis (`src/chrysallis-logo.png`, [imagen de su web](https://chrysallis.org/wp-content/uploads/2022/02/LOGOCHRYSALLIS_WEB2.png)) está integrado en el HTML como imagen de datos, sin descargas externas. Si modificas el logotipo o los estilos de base, vuelve a generar los archivos. El SVG de la ilustración anterior se conserva en las fuentes. Antes de publicar, comprueba la configuración de indexación y la privacidad de la página de destino.
 
 Los dos documentos HTML completos indican la URL de Chrysallis como canónica. La indexación también depende de las cabeceras HTTP del sitio. Si se publica mediante un plugin, comprueba la respuesta de la URL pública con la sesión cerrada. La política de referencia sigue siendo `no-referrer`.
